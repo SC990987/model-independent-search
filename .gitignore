@@ -1,0 +1,18 @@
+# Python packages and caches (never committed)
+.python_packages/
+.cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Credentials (never committed)
+x509*
+*.pem
+*proxy*
+
+# Large or generated output (lives on EOS)
+*.root
+*.tar.gz
+*.tgz
+condor_logs/
+output/

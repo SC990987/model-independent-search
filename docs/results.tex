@@ -1,0 +1,42 @@
+\section{Results of the tests, and how to read them}
+\label{sec:results}
+\subsection{Coverage: which NanoAOD information is used}
+NanoAODv9 has 71 collections. 20 are used; the other 51 are listed with a reason in Table~\ref{tab:coverage}. The reasons that matter: photons radiated by muons (\code{FsrPhoton}) are \emph{not} added back, which gives $Z\to\mu\mu$ and $H\to\mu\mu$ a small low-mass tail; detector-noise filters are not applied yet (needed for data); displaced vertices are not used.
+
+\subsection{Bitmask against brute force}
+4000 events each from $t\bar t$, $t\bar tH(bb)$, $ZZ\to4\ell$ and $B\to J/\psi$ (many soft leptons) were checked with the new layout. The bit operations listed 379\,061 combinations; brute-force enumeration gave the same list for every event, and 80\,000 random ``is $C$ in $E$'' tests all agreed. In the first pass the first run of this test failed: the ``is contained'' function mixed signed and unsigned integers when called from Python and was wrong in about 1\% of the cases. It was fixed; the event loop never used that function.
+
+\subsection{Truth: how often is a compound found, how often is the label right?}
+\label{sec:truth}
+\textbf{Efficiency} is the fraction of real decays, with all products reconstructed, that receive the right label. \textbf{Purity} is the fraction of labels that are right. Purity depends on how common the particle is, so it is computed with all processes at their real rates and \emph{without} requiring a trigger.
+\begin{figure}[H]\centering\includegraphics[width=.86\textwidth]{truth}\caption{Efficiency (left) and purity (right) of every compound label. Table~\ref{tab:truth} has all numbers.}\label{fig:truth}\end{figure}
+\begin{howto}Good labels have two long bars: $J/\psi\to\mu\mu$, $Z\to\mu\mu$ and $Z\to ee$ (purity 95\% or better). $H\to\gamma\gamma$ and $H\to\mu\mu$ are found 93--95\% of the time, but nearly all such labels are other processes, because real Higgs bosons are rare. That is normal: a label is a hypothesis, and the scan decides. $H\to ZZ$ now stands out with 54\%, but read the warning in Section~\ref{sec:closure}. For labels made of jets (all $bb$, $qq$, top) the right bar is still almost zero, even with the minimum scores: QCD jets are so common that 1\% of their events outnumber every real decay. \textbf{Do not read ``$H(bb)$'' in a class name as evidence for a Higgs boson.}\end{howto}
+On-shell $Z$ bosons in the Drell-Yan sample are labelled correctly 88\% of the time. The 65\% in the figure is lower because the average includes off-shell $Z^*/\gamma^*$ pairs from $ZZ$ and $WZ$, which do not have the $Z$ mass.
+
+\textbf{What the new classification changed.} First pass $\to$ this pass, for every label:
+\begin{center}\footnotesize\begin{tabular}{lrrrrrr}\toprule &\multicolumn{2}{c}{efficiency}&\multicolumn{2}{c}{purity (raw)}&\multicolumn{2}{c}{purity (real rates)}\\ Label & before & now & before & now & before & now \\\midrule
+\input{tab/oldnew}
+\\\bottomrule\end{tabular}\end{center}
+\begin{howto}Leptonic labels are unchanged, as intended. $H\to ZZ$ went from 0.2\% to 54\% purity at real rates because soft pairs no longer enter. The jet-based labels lost 30--86\% of their efficiency and are 5 to 27 times purer at real rates, which still leaves them mostly wrong. ``Raw'' purity adds all samples without weights, so it says more about ordinary $t\bar t$ or $Z$ events than about QCD.\end{howto}
+
+\textbf{Hadronic taus:} \NTauEff\% of real taus in acceptance are found and \NTauPur\% of selected taus are real (all samples added without weights).
+
+\textbf{Not covered.} $H\to WW$ only in the two-lepton channel and $H\to ZZ$ only with four leptons. $\psi(2S)\to ee$ and $\Upsilon\to ee$ have too few simulated decays for a proper calibration.
+\begin{figure}[H]\centering\includegraphics[width=.5\textwidth]{purity_score}\caption{Purity if only labels above a minimum score are accepted.}\label{fig:score2}\end{figure}
+\begin{howto}If the score were a perfect measure, every line would rise. It does for $Z(\mu\mu)$ and mostly for the hadronic top. For $Z(\tau\tau)$ it \emph{falls}: the highest scores come from pairs of unrelated soft objects in QCD events, so the chance model for taus is wrong at high mass-to-$\pt$ ratio. This is a real defect, not yet fixed.\end{howto}
+
+\subsection{Mass spectra: a check by eye}
+\begin{figure}[H]\centering\includegraphics[width=.95\textwidth]{mass_mumu}\caption{Mass of the leading $\mu^-$ and leading $\mu^+$ in all triggered simulated events, for isolated (left) and soft muons (right). Colours add up (stacked); hatching is the statistical uncertainty of the simulation.}\label{fig:mumu}\end{figure}
+\begin{howto}Both axes are logarithmic. The peaks sit at 3.1\,GeV ($J/\psi$), 9.5--10.4\,GeV (three $\Upsilon$ states) and 91\,GeV ($Z$), as they should. The $Z$ is only in the left plot because soft pairs are limited to masses below 12\,GeV. Two steps are artificial: at 10\,GeV the main Drell-Yan samples begin (left), and at 12\,GeV the selection for soft pairs ends (right). Tall, narrow, hatched spikes are single simulated events with a large weight, not signals.\end{howto}
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{mass_4l}\caption{Masses of four isolated leptons, triggered events.}\label{fig:4l}\end{figure}
+\begin{howto}This is now the picture one expects: $ZZ$ (green), with the $Z\to4\ell$ peak at 91\,GeV and the Higgs (red) at 125\,GeV. In the first pass $Z$ + soft pair (blue, grey) was 10--1000 times higher everywhere. The tall blue bars that remain are single $Z$+jets events with two extra leptons; each stands for about 260 real events. More $Z$+jets simulation will show how large this background really is.\end{howto}
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{mass_ee_gg}\caption{Two-electron and two-photon masses, triggered events.}\end{figure}
+\begin{howto}Left: the $Z$ stands out at 91\,GeV; the step at 10\,GeV has the same origin as for muons. Right: the rise at 90\,GeV is made by the diphoton trigger, which requires a mass above 90\,GeV. The blue bump at 91\,GeV is $Z\to ee$ with both electrons mistaken for photons. $H\to\gamma\gamma$ (red, 125\,GeV) is about 3\% of the events there, so it needs a fit, not the eye. The tall grey bars are single QCD events with a large weight.\end{howto}
+
+\subsection{Do the two finders work on clean spectra?}
+\begin{figure}[H]\centering\includegraphics[width=.86\textwidth]{injection}\caption{Peaks of known size added to a smooth spectrum; each point is the median of 60 pseudo-experiments, the bar their spread.}\label{fig:inj}\end{figure}
+\begin{howto}Points on the dashed line mean that the finder reports what was put in. The region scan is slightly high (5$\sigma$ comes back as 5.2--5.6) because it keeps the best of many windows. The peak finder follows the line within about 10\% from 3.5$\sigma$ up; at 2--3$\sigma$ it reads high for the same reason. Its expected values are lower than the injected 3, 5 and 8$\sigma$ because it must also determine the background from the same data.\end{howto}
+Without any signal, the region scan gives a global p-value below 0.05 in 4.3\% of 400 spectra. The peak finder's local significance exceeds 2$\sigma$ in 2.2--2.9\% of the places tested (2.3\% expected).
+\begin{figure}[H]\centering\includegraphics[width=.72\textwidth]{pybumphunter}\caption{Region scan against the public package pyBumpHunter on 12 identical spectra.}\label{fig:pbh}\end{figure}
+\begin{howto}All points should lie on the line. Both programs chose the same mass range in all 12 spectra; $\ln p$ agrees within 1\% and the global p-values within the noise of 1000 pseudo-experiments.\end{howto}
+\input{null_closure}

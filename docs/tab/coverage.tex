@@ -1,0 +1,71 @@
+boostedTau & 28 & yes & hadronic taus that overlap (not already in Tau) \\
+Electron & 58 & yes & electrons \\
+event & 1 & yes & splits the simulation in halves \\
+FatJet & 58 & yes & boosted W, Z, H, top \\
+fixedGridRhoFastjetAll & 1 & yes & jet resolution \\
+GenPart & 8 & yes & truth and removal of double counting \\
+GenVisTau & 7 & yes & truth for hadronic taus \\
+genWeight & 1 & yes & event weight \\
+HLT & 651 & yes & trigger flag (stored, not required) \\
+Jet & 44 & yes & light, b, c and forward jets \\
+L1PreFiringWeight & 11 & yes & prefiring weight \\
+LHEPart & 8 & yes & removal of double counting \\
+LowPtElectron & 29 & yes & electrons below 5 GeV and any missed by the standard reconstruction \\
+luminosityBlock & 1 & yes & file bookkeeping \\
+Muon & 57 & yes & muons \\
+Photon & 34 & yes & photons \\
+Pileup & 6 & yes & pileup weight \\
+PuppiMET & 15 & yes & missing energy \\
+run & 1 & yes & file bookkeeping \\
+Tau & 30 & yes & hadronic taus \\
+btagWeight & 2 & no & ready-made weights for old taggers \\
+CaloMET & 3 & no & other estimates of the same missing momentum; PuppiMET is used \\
+ChsMET & 3 & no & other estimates of the same missing momentum; PuppiMET is used \\
+CorrT1METJet & 5 & no & low-pT jets only needed to re-derive MET corrections \\
+DeepMETResolutionTune & 2 & no & other estimates of the same missing momentum; PuppiMET is used \\
+DeepMETResponseTune & 2 & no & other estimates of the same missing momentum; PuppiMET is used \\
+fixedGridRhoFastjetCentral & 1 & no & other pileup density estimates \\
+fixedGridRhoFastjetCentralCalo & 1 & no & other pileup density estimates \\
+fixedGridRhoFastjetCentralChargedPileUp & 1 & no & other pileup density estimates \\
+fixedGridRhoFastjetCentralNeutral & 1 & no & other pileup density estimates \\
+Flag & 28 & no & detector-noise filters: needed for data, not applied in simulation yet \\
+FsrPhoton & 6 & no & photon radiated by a muon; NOT added back to the muon, so Z and H masses have a small low tail (known limitation) \\
+GenDressedLepton & 6 & no & generator information not needed for the truth definitions used \\
+Generator & 9 & no & generator information not needed for the truth definitions used \\
+GenIsolatedPhoton & 4 & no & generator information not needed for the truth definitions used \\
+GenJet & 6 & no & generator information not needed for the truth definitions used \\
+GenJetAK8 & 6 & no & generator information not needed for the truth definitions used \\
+GenMET & 2 & no & generator information not needed for the truth definitions used \\
+genTtbarId & 1 & no & generator information not needed for the truth definitions used \\
+GenVtx & 4 & no & generator information not needed for the truth definitions used \\
+HLTriggerFinalPath & 1 & no & trigger bookkeeping \\
+HLTriggerFirstPath & 1 & no & trigger bookkeeping \\
+HTXS & 15 & no & generator information not needed for the truth definitions used \\
+IsoTrack & 15 & no & isolated tracks already covered by leptons and taus; no particle identification \\
+L1 bits & 322 & no & level-1 trigger bits \\
+L1Reco & 1 & no & level-1 trigger bits \\
+L1simulation & 1 & no & level-1 trigger bits \\
+LHE & 11 & no & generator information not needed for the truth definitions used \\
+LHEPdfWeight & 1 & no & generator information not needed for the truth definitions used \\
+LHEReweightingWeight & 1 & no & generator information not needed for the truth definitions used \\
+LHEScaleWeight & 1 & no & generator information not needed for the truth definitions used \\
+LHEWeight & 1 & no & generator information not needed for the truth definitions used \\
+MET & 12 & no & other estimates of the same missing momentum; PuppiMET is used \\
+OtherPV & 1 & no & vertex quality; simulation is already filtered \\
+PSWeight & 1 & no & generator information not needed for the truth definitions used \\
+PV & 8 & no & vertex quality; simulation is already filtered \\
+RawMET & 3 & no & other estimates of the same missing momentum; PuppiMET is used \\
+RawPuppiMET & 3 & no & other estimates of the same missing momentum; PuppiMET is used \\
+SoftActivityJet & 3 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetHT & 1 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetHT10 & 1 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetHT2 & 1 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetHT5 & 1 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetNjets10 & 1 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetNjets2 & 1 & no & hadronic activity from tracks, not an object \\
+SoftActivityJetNjets5 & 1 & no & hadronic activity from tracks, not an object \\
+SubGenJetAK8 & 4 & no & generator information not needed for the truth definitions used \\
+SubJet & 16 & no & parts of a FatJet; using them would count particles twice \\
+SV & 16 & no & displaced vertices: not one of the requested objects (possible extension: displaced signatures, J/psi from b) \\
+TkMET & 3 & no & other estimates of the same missing momentum; PuppiMET is used \\
+TrigObj & 10 & no & trigger-level copies of the same objects 

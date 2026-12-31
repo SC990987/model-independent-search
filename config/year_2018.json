@@ -1,0 +1,58 @@
+{
+ "year": "2018",
+ "lumi_fb": 59.7, "lumi_unc": 0.025,
+ "lumi_source": "59.7 fb-1: arXiv:2110.04836 Sec. 1 and arXiv:2112.13769; 2.5%: CMS-PAS-LUM-18-002 abstract",
+ "corrections": {
+  "btag": "/cvmfs/cms-griddata.cern.ch/cat/metadata/BTV/Run2-2018-UL-NanoAODv9/latest/btagging.json.gz",
+  "ctag": "/cvmfs/cms-griddata.cern.ch/cat/metadata/BTV/Run2-2018-UL-NanoAODv9/latest/ctagging.json.gz",
+  "ak8bb": "/cvmfs/cms-griddata.cern.ch/cat/metadata/BTV/Run2-2018-UL-NanoAODv9/latest/ak8_xbbcc_tagging.json.gz",
+  "jmar": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/jmar.json.gz",
+  "jer": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/jet_jerc.json.gz",
+  "jer_name": "Summer19UL18_JRV3_MC_PtResolution_AK4PFchs",
+  "fatjer": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/fatJet_jerc.json.gz",
+  "fatjer_name": "Summer19UL18_JRV3_MC_PtResolution_AK8PFPuppi",
+  "pu": "/cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run2-2018-UL-NanoAODv9/latest/puWeights.json.gz",
+  "pu_name": "Collisions18_UltraLegacy_goldenJSON"
+ },
+ "wp": {
+  "_source": "read at run time from the correction files above; names of the working points used are listed here",
+  "btag": "M", "ctag": "M", "xbb": "M", "vqq": "1p0", "top": "0p5"
+ },
+ "wp_missing": {
+  "LowPtElectron_ID": "MISSING: no published NanoAODv9 working point found. The threshold is derived from simulation by scripts/calibrate.py and stored in config/shapes_2018.json with its measured efficiency and misidentification rate."
+ },
+ "objects": {
+  "_source": "analysis choices, except met_object (100 GeV, MUSiC arXiv:2010.02984 Sec. 4) and cleaning order (MUSiC Sec. 4, extended with taus and large-radius jets)",
+  "mu_pt": 3.0, "mu_eta": 2.4, "mu_iso": 0.15,
+  "el_pt": 5.0, "el_eta": 2.5, "lowptel_pt": 1.0,
+  "softpair_mmax": 12.0,
+  "tau_pt": 20.0, "tau_eta": 2.3, "tau_vsjet": 16, "tau_vse": 2, "tau_vsmu": 8, "tau_dms": [0, 1, 10, 11],
+  "btau_pt": 40.0, "btau_eta": 2.3, "btau_iso_bit": 16,
+  "pho_pt": 20.0, "pho_eta": 2.5,
+  "jet_pt": 30.0, "jet_eta": 2.5, "fwd_eta": 4.7,
+  "fat_pt": 200.0, "fat_eta": 2.4, "fat_msd": 40.0,
+  "met_object": 100.0, "met_w": 30.0,
+  "dr_clean": 0.4, "dr_fat": 0.8
+ },
+ "triggers": {
+  "_source": "path names present in NanoAODv9 2018 simulation; that each path was unprescaled in 2018 is NOT verified (needs brilcalc, data phase)",
+  "SingleMu": ["IsoMu24", "Mu50"],
+  "SingleEl": ["Ele32_WPTight_Gsf", "Ele115_CaloIdVT_GsfTrkIdT"],
+  "DoubleMu": ["Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_Mass3p8", "TripleMu_12_10_5"],
+  "DoubleEl": ["Ele23_Ele12_CaloIdL_TrackIdL_IsoVL"],
+  "MuEl": ["Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL", "Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ"],
+  "Quarkonia": ["Dimuon25_Jpsi", "Dimuon20_Jpsi_Barrel_Seagulls", "DoubleMu4_3_Jpsi", "Dimuon12_Upsilon_y1p4", "Dimuon18_PsiPrime"],
+  "Photon": ["Photon200", "Diphoton30_22_R9Id_OR_IsoCaloId_AND_HE_R9Id_Mass90"],
+  "Tau": ["DoubleMediumChargedIsoPFTauHPS35_Trk1_eta2p1_Reg"],
+  "Jet": ["PFHT1050", "PFJet500", "AK8PFJet400_TrimMass30", "AK8PFJet500"],
+  "MET": ["PFMET120_PFMHT120_IDTight"]
+ },
+ "pdg": {
+  "_source": "PDG 2024 mass_width_2024.txt and Summary Listings (branching fractions)",
+  "Jpsi": [3.0969, 9.26e-05], "Psi2S": [3.686097, 2.93e-04],
+  "Ups1S": [9.4604, 5.40e-05], "Ups2S": [10.0234, 3.20e-05], "Ups3S": [10.3551, 2.03e-05],
+  "Z": [91.188, 2.4955], "W": [80.369, 2.08], "H": [125.20, 0.0037], "t": [172.57, 1.42],
+  "tau": [1.77693, 0.0], "mu": [0.1056583755, 0.0], "e": [0.00051099895, 0.0],
+  "BR_W_lnu": 0.1086, "BR_W_had": 0.6741
+ }
+}

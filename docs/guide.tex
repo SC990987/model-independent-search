@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}\usepackage{float,amsmath,booktabs,longtable,graphicx,xcolor,enumitem,microtype,array,caption}\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{fig/}}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\captionsetup{font=small,labelfont=bf}\setlist{itemsep=2pt,topsep=2pt}
+% boxes made with standard LaTeX only (the host has no tcolorbox)
+\newsavebox{\boxcontent}\setlength{\fboxsep}{6pt}
+\newenvironment{colourbox}[3]{\colorlet{boxedge}{#1}\colorlet{boxfill}{#2}\par\smallskip\noindent\begin{lrbox}{\boxcontent}\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}\setlength{\parskip}{4pt}\raggedright\textbf{#3}\par}{\end{minipage}\end{lrbox}\fcolorbox{boxedge}{boxfill}{\usebox{\boxcontent}}\par\smallskip}
+\newenvironment{howto}{\begin{colourbox}{blue!35!black}{blue!4}{\small How to read it}\small}{\end{colourbox}}
+\newcommand{\pt}{p_T}\newcommand{\met}{p_T^{\mathrm{miss}}}\newcommand{\invfb}{\,\mathrm{fb}^{-1}}\newcommand{\code}[1]{\texttt{\small #1}}
+\input{tab/macros}
+\title{Model-independent search: study guide\\[2pt]\large Version 2: new classification, 2018 simulation only}\author{}\date{30 December 2026}
+\begin{document}\maketitle
+\input{summary}
+\newpage
+\tableofcontents
+\newpage
+\section{Background: what you need to know first}
+\subsection{Collisions, particles and what the detector records}
+The LHC collides protons at a centre-of-mass energy of 13\,TeV. In one collision, two constituents of the protons (quarks or gluons) interact, and heavy particles such as a $Z$, a $W$, a top quark or a Higgs boson can appear. They decay at once, so CMS never sees them. It sees what they decay into: electrons, muons, photons, hadronically decaying taus, and jets (sprays of particles that come from a quark or gluon).
+
+\textbf{Coordinates.} Momentum transverse to the beam is $\pt$. The direction is given by the azimuth $\phi$ and the pseudorapidity $\eta=-\ln\tan(\theta/2)$: $\eta=0$ is perpendicular to the beam, large $|\eta|$ is close to it. The distance between two objects is $\Delta R=\sqrt{\Delta\eta^2+\Delta\phi^2}$.
+
+\textbf{Missing transverse momentum.} Before the collision there is no net momentum transverse to the beam. If the visible objects do not balance, something invisible escaped, usually a neutrino. The imbalance is $\met$. Nothing is known about the invisible momentum along the beam.
+
+\textbf{Invariant mass.} For a set of objects, $M=\sqrt{(\sum E)^2-|\sum\vec p\,|^2}$. If they all come from one particle, $M$ is that particle's mass, smeared by the detector resolution and by the particle's natural width. Unrelated objects give a broad, smooth distribution. This difference is the basis of the whole project: a real particle makes a \emph{peak}, chance does not.
+
+\textbf{Transverse mass.} With a neutrino the full mass cannot be computed. The transverse mass uses only the transverse components, $M_T=\sqrt{(\sum E_T)^2-|\sum\vec p_T|^2}$, and has an upper edge near the particle's mass instead of a peak.
+
+\textbf{Resolution.} How wide a peak is depends on the objects. Measured here in simulation (68\% half-width): $J/\psi\to\mu\mu$ 33\,MeV (1.1\%), $H\to\gamma\gamma$ 2.3\,GeV (1.8\%), $W\to qq$ 12\,GeV (15\%). Leptons and photons are precise, jets are not. Most differences between what works and what fails below follow from this one fact.
+
+\subsection{Simulation, cross sections and event weights}
+A cross section $\sigma$ says how often a process happens. With integrated luminosity $L$ the expected number of events is $N=\sigma L$; here $L=59.7\invfb$, the 2018 data set. A sample of $n$ simulated events stands for these $N$ events, so each simulated event has a \textbf{weight} $w=\sigma L/n$ (more precisely, generator weight divided by the sum of generator weights).
+
+Weights below 1 are good: there is more simulation than data. Weights far above 1 mean that \emph{one} simulated event stands for many real ones. For the most common QCD jet events in this first pass, one simulated event stands for up to seven million. The statistical uncertainty of a simulated yield is $\sqrt{\sum w^2}$. If a heavy-weight process has \emph{no} event in some region by chance, the simulation gives neither a yield nor an uncertainty there. \textbf{This is the main limitation of this first version}, and it comes back in Section~\ref{sec:null}.
+
+\subsection{Statistics: p-values, significance and looking in many places}
+Counting experiments fluctuate. If $b$ events are expected, the number seen follows a Poisson distribution. The \textbf{local p-value} is the probability that background alone gives at least as many events as seen. It is often quoted in standard deviations: $3\sigma$ is $p=1.35\times10^{-3}$ and $5\sigma$ is $p=2.9\times10^{-7}$ (one-sided).
+
+If you look in 1000 places, one of them will show a 1-in-1000 fluctuation. This is the \textbf{look-elsewhere effect}. The \textbf{global p-value} corrects for it: generate many pseudo-experiments with background only, repeat the whole scan on each, and count how often the best place looks at least as good as the one in the data. A search like this one looks in tens of thousands of places, so only global p-values mean anything.
+
+A correct method has flat global p-values when there is no signal: 5\% of them below 0.05, 1\% below 0.01, and so on. That is how the method is checked in Section~\ref{sec:null}.
+
+\textbf{Systematic uncertainties} do not shrink with more data. Examples: the luminosity (2.5\%) and the cross sections (2--50\%). In pseudo-experiments each one shifts all bins together.
+
+\subsection{Earlier searches of this kind}
+\textbf{Sleuth} (D0, hep-ex/0011067) sorted events into final states and searched the high-$\pt$ tails with an algorithm that corrected for the number of regions tried. \textbf{MUSiC} (CMS, arXiv:2010.02984) sorted 2016 data into event classes and compared three distributions per class with simulation: $S_T$ (the scalar sum of all $\pt$), the mass (or $M_T$), and $\met$. The region scan here follows MUSiC. New here: compound objects ($J/\psi$, $Z$, $W$, top, Higgs) are identified inside each event, objects go to much lower $\pt$, taus and boosted jets are included, and a second finder needs no simulated background.
+
+\section{What was built, step by step}
+\subsection{Step 1: samples and normalisation}
+\label{sec:samples}
+All samples are 2018 ``UL'' NanoAODv9. The newer v15 lacks the $\Upsilon$ and $B\to J/\psi$ samples, so v9 was used. A list of 142 datasets was built with \code{dasgoclient}; every one was read, up to 8 files or 1.5 million events each. Table~\ref{tab:samples} lists the processes.
+
+\textbf{Cross sections} come from published values where they exist (top quark, single top, Higgs) and otherwise from running CMS's GenXSecAnalyzer on each sample. Uncertainties: published ones where available; 50\% for leading-order samples (MUSiC, Table 8); 10\% for next-to-leading-order samples. \textbf{The 10\% has no source and is an assumption.}
+
+\textbf{A unit error was found and fixed.} The eight $gg\to ZZ$ samples were made with MCFM, whose manual states that it reports cross sections in femtobarns. The CMS tool read them as picobarns, a factor 1000 too large. The sign was that $gg\to ZZ\to2e2\mu$ alone came out larger than all of $q\bar q\to ZZ\to4\ell$.
+
+\textbf{Double counting.} The same physics is sometimes simulated twice, for example a photon radiated in a $Z$ event ($Z$+jets sample) and the dedicated $Z\gamma$ sample. The generator record of each event decides which sample keeps it. Out of \NEvents{} million events read, \NKept{} million were kept.
+
+\subsection{Step 2: objects, each particle counted once}
+\label{sec:objects}
+One particle can appear in several NanoAOD collections: an electron is also a photon candidate and a jet. Objects are accepted in the order muon, electron, photon, tau, tagged large-radius jet, jet; anything within $\Delta R<0.4$ (0.8 for large jets) of an object already accepted is dropped. Every drop is counted with its reason (Table~\ref{tab:drops}).
+
+\begin{center}\small\begin{tabular}{lp{11.2cm}}\toprule Object & Requirement \\\midrule
+Muon & $\pt>3$\,GeV, $|\eta|<2.4$; isolated with medium identification, \emph{or} loosely identified with an opposite-charge partner of mass below 12\,GeV (needed for $J/\psi$ and $\Upsilon$) \\
+Electron & $\pt>5$\,GeV, $|\eta|<2.5$, same two options; dedicated low-$\pt$ electrons from 1\,GeV, only in low-mass pairs \\
+Photon & $\pt>20$\,GeV, $|\eta|<2.5$, 90\% efficiency identification \\
+Hadronic tau & $\pt>20$\,GeV, $|\eta|<2.3$, DeepTau; boosted taus from 40\,GeV \\
+Jet & $\pt>30$\,GeV, $|\eta|<4.7$; b and c tags within 2.5, ``forward'' beyond \\
+Large-radius jet & $\pt>200$\,GeV, tagged as top, $H/Z\to bb$ or $W/Z\to qq$ \\
+$\met$ & an object of its own above 100\,GeV; used for neutrinos above 30\,GeV \\\bottomrule\end{tabular}\end{center}
+The b- and c-tag, top, $W/Z$ and $H/Z\to bb$ thresholds are read from the CMS correction files, not typed in. No published threshold was found for low-$\pt$ electrons in NanoAODv9, so one was derived from simulation (50\% efficiency, 14\% misidentification).
+
+\textbf{Isolated and soft leptons are different types (new in version 2).} A lepton is \emph{isolated} if little other energy surrounds it, as for leptons from $Z$, $W$ or Higgs decays. A lepton that is not isolated is kept only if it has an opposite-charge partner with a pair mass below 12\,GeV. It is now called \emph{soft} and counted separately. Before, a $Z$ plus a soft pair from a b quark looked the same as four isolated leptons, and this hid $H\to4\ell$. Soft leptons can form only $J/\psi$, $\psi(2S)$ and $\Upsilon$, not $Z$, $W$, top or Higgs. No object is dropped by this change.
+
+\subsection{Step 3: compound objects}
+\label{sec:grouping}
+For every group of objects that could come from a known particle, a \textbf{score} is computed:
+\[ \text{score}=\ln S(m)-\ln B(m)-\ln N . \]
+$S(m)$ is the probability density of finding mass $m$ if the particle is real, given the resolution of these very objects. $B(m)$ is the density for \emph{unrelated} objects with the same $\pt$, measured by pairing objects from different events. $N$ is the number of combinations that could have been tried: more tries make a chance match more likely. Leaving the objects separate scores 0, so a group is formed only if the particle hypothesis is the better explanation. Among all sets of groups that do not share an object, the one with the highest total score wins; the second best is stored too. A $W$ can be combined with a b jet into a top, two $Z$ into a Higgs.
+\begin{figure}[H]\centering\includegraphics[width=.86\textwidth]{score_demo}\caption{How the score works. Top: mass density for a real particle ($S$) and for unrelated objects ($B$). Bottom: $\ln S/B$; the pair is labelled where it is positive (shaded).}\label{fig:score}\end{figure}
+\begin{howto}Left: a muon pair is called $Z$ only between 85 and 97\,GeV, and there the $Z$ hypothesis is up to 14 times more likely than chance. Right: jets are measured so poorly that any pair between 52 and 99\,GeV looks like a $W$, and even at the best mass the ratio is only 4. Jet-based labels are therefore weak evidence.\end{howto}
+
+\textbf{Minimum score for labels made of jets (new in version 2).} In the first pass any label better than chance was accepted, and about 40\% of all events with enough jets received one by coincidence. Now a label that contains an ordinary jet needs a minimum score. The rule was fixed before looking at its effect: among events that have the right objects but no such particle, at most 1\% may get the label, with all processes at their real rates. One per cent is the usual ``medium'' working point of CMS taggers. Tagged large-radius jets are exempt because their taggers already have a working point.
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule &&\multicolumn{2}{c}{no such particle [\%]}&\multicolumn{2}{c}{real particle [\%]}\\ Label & minimum score & before & now & before & now \\\midrule
+\input{tab/minscore}
+\\\bottomrule\end{tabular}\end{center}
+{\small ``before'': fraction of events with a score above 0; ``now'': above the minimum. ``Real particle'': events that contain such a decay, whether or not all of its products were reconstructed.}
+\begin{howto}The fourth column is at or below 1\% by construction. The last two columns are the price: many real decays are lost as well, because jets are measured too poorly to tell them from chance. Events that lose a label are not lost; they stay in the class with separate jets.\end{howto}
+
+\subsection{Step 4: one class per event, and the bitmask}
+\label{sec:bitmask}
+Each event has exactly one \textbf{exclusive class}: the list of everything in it, for example ``1 $Z(\mu\mu)$ + 1 $e^-$ + 2 jets''. This is done twice: \emph{ungrouped} (basic objects only) and \emph{grouped} (after step 3).
+
+The list is stored as one 64-bit number with a few bits per object type: the count (up to 7 for jets, 3 for leptons, taus, photons and tagged large jets, 1 for $\met$) and one spare ``guard'' bit. A second number holds the compound objects. With the guard bits set in event $E$, the test ``does $E$ contain combination $C$?'' is one subtraction: $((E\,|\,G)-C)\,\&\,G=G$. If any count in $C$ exceeds that in $E$, the subtraction borrows from the guard bit and the test fails. The same trick lists only the combinations an event really contains.
+
+For each combination three histograms are filled: $S_T$, $M$ (or $M_T$) and $\met$, both \emph{exclusive} (nothing else in the event) and \emph{inclusive} (anything else allowed, using the highest-$\pt$ objects). Bins are 1\% wide in mass (5\% with jets, taus or neutrinos) and 10\% in $S_T$ and $\met$.
+
+\subsection{Step 5: two independent excess finders}
+\label{sec:finders}
+\textbf{Finder 1, region scan} (needs simulated background, follows MUSiC). It tries contiguous ranges of bins and computes for each the probability that the background, with its uncertainty, gives at least the observed count:
+\[ p=\frac{\int_0^\infty d\lambda\; e^{-(\lambda-b)^2/2\sigma^2}\;\sum_{i\ge N}e^{-\lambda}\lambda^i/i!}{\int_0^\infty d\lambda\; e^{-(\lambda-b)^2/2\sigma^2}} . \]
+The smallest $p$ defines the region of interest; pseudo-experiments turn it into a global p-value. Regions where the simulation's statistical uncertainty exceeds 30\% are not scanned. MUSiC says such regions are removed but gives no number; 30\% is the largest value in its Table 8.
+
+\textbf{Finder 2, peak on a smooth fit} (no simulated background). At each mass, a window around it is fitted twice: with a smooth curve (exponential of a polynomial in $\ln m$, order 1--4, a power is added only if the fit clearly improves) and with the curve plus a Gaussian of the expected width. The significance is $Z=\sqrt{2\,\Delta\ln\mathcal L}$. It finds only peaks, but does not care whether the simulation is right.
+
+\textbf{Which finder is trusted where (new in version 2, your decision).} Finder 1 is trusted only in histograms where no simulated event stands for more than about 10 real ones. Everywhere else only finder 2 counts. The simulated background is still scanned everywhere, and the tests below report both numbers, so the effect of the rule stays visible. They show that the rule is not good enough (Section~\ref{sec:null}).
+\input{results}
+\end{document}

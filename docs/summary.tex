@@ -1,0 +1,27 @@
+\begin{colourbox}{black!55}{black!3}{In one page: what works, what fails, what is uncertain}
+\small Simulation only; no collision data was opened. \NEvents{} million simulated events from 142 datasets were read; \NKept{} million remain after removing double counting, and each of them ends in exactly one class. \textbf{New in version 2:} isolated and soft leptons are separate objects, labels made of jets need a minimum score, and finder~1 has a rule for where it is trusted.
+
+\textbf{Works}
+\begin{itemize}
+\item \textbf{Bitmask:} identical to brute-force counting in all 16\,000 events checked.
+\item \textbf{Lepton compounds:} real $J/\psi\to\mu\mu$ and $\Upsilon\to\mu\mu$ decays get the right label in 94--96\% of cases, on-shell $Z\to ee,\mu\mu$ in 88\%.
+\item \textbf{Both finders on clean spectra:} added peaks come back with the right size; the region scan agrees with pyBumpHunter.
+\item \textbf{Peak finder on the full simulation:} false alarms as expected by chance (3.9\% of 1122 spectra below $p=0.05$).
+\item \textbf{Closure:} all four removed processes are found: $WZ$, $J/\psi$, $Z\to\tau\tau$ and, new, $H\to4\ell$ (110 events where 35 are expected). The $WZ$, $J/\psi$ and $Z\to\tau\tau$ signals sit among many false alarms.
+\end{itemize}
+\textbf{Fails}
+\begin{itemize}
+\item \textbf{Null test of the region scan.} With nothing to find, 17--41\% of the triggered histograms have a global $p<0.05$ (statistical uncertainties only; chance: 5\%), because some simulated events stand for thousands to millions of real ones.
+\item \textbf{The rule for trusting the region scan does not cure this:} among trusted histograms it is still 23--32\%. The rule cannot see a heavy sample that happens to have no event in the class.
+\item \textbf{Labels made of jets} ($W/Z\to qq$, $H\to bb$, top) are 5--27 times purer than before but still mostly coincidences at real event rates.
+\item \textbf{Grouping makes false peaks} in the mass of the label itself. The peak finder therefore uses only ungrouped masses.
+\item \textbf{Peak finder and very strong peaks:} its smooth curve absorbs part of them, so their significance and position are unreliable. A separate mistake in its fit was found and fixed.
+\end{itemize}
+\textbf{Uncertain}
+\begin{itemize}
+\item The $Z$+jets background under $H\to4\ell$ is unknown: no simulated event fell there, and each stands for about 260 real ones.
+\item The 10\% uncertainty on next-to-leading-order cross sections has no source. Three $B\to J/\psi,\psi(2S)$ samples have no cross section and are left out of the background.
+\item Energy-scale and efficiency uncertainties are not included yet. Trigger prescales are not checked.
+\end{itemize}
+\textbf{Decisions for you} are listed in Section~\ref{sec:open}.
+\end{colourbox}
