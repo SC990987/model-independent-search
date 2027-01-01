@@ -15,7 +15,8 @@ DEF = [
  ("DiPhoton", "DiPhoton", r"DiPhotonJetsBox_(MGG-80toInf_13TeV|M40_80)-sherpa"),
  ("WJets", "WJets", r"WJetsToLNu_[012]J_TuneCP5_13TeV-amcatnloFXFX-pythia8"),
  ("WJetsQQ", "WJets", r"WJetsToQQ_HT-\d+to(\d+|Inf)_TuneCP5_13TeV-madgraphMLM-pythia8"),
- ("DY_M50", "DY", r"DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8"),
+ # the inclusive sample, and the samples of the same generator binned in the pT of the Z or in the number of partons (joined by mis/overlap.py: share)
+ ("DY_M50", "DY", r"DYJetsToLL_(M-50|LHEFilterPtZ-\d+To(\d+|Inf)_MatchEWPDG20|[012]J)_TuneCP5_13TeV-amcatnloFXFX-pythia8"),
  ("DY_M10to50", "DY", r"DYJetsToLL_M-10to50_TuneCP5_13TeV-amcatnloFXFX-pythia8"),
  ("DY_M4to50_HT", "DY", r"DYJetsToLL_M-4to50_HT-\d+to(\d+|Inf)_TuneCP5_13TeV-madgraphMLM-pythia8"),
  ("ZJetsQQ", "DY", r"ZJetsToQQ_HT-\d+to(\d+|Inf)_TuneCP5_13TeV-madgraphMLM-pythia8"),
@@ -28,7 +29,9 @@ DEF = [
  ("ST", "ST", r"ST_(s-channel_4f_(leptonDecays|hadronicDecays)|t-channel_(top|antitop)_4f_InclusiveDecays|tW_(top|antitop)_5f_inclusiveDecays)_TuneCP5_13TeV-(amcatnlo|powheg-madspin|powheg)-pythia8"),
  ("TTW", "TTV", r"TTWJetsTo(LNu|QQ)_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8"),
  ("TTZ", "TTV", r"TTZTo(LLNuNu_M-10|LL_M-1to10|QQ)_TuneCP5_13TeV-amcatnlo-pythia8"),
- ("TTG", "TTV", r"TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8"),
+ # tt+photon: the LO 2->7 samples, which contain photons from the top decay products too (arXiv:2201.07301 Sec. 3). TTGJets (NLO, photon only
+ # from production and the top quarks) is not used: with it, tt events with a photon from a decay product would be in no sample.
+ ("TTG", "TTV", r"TTGamma_(Dilept|SingleLept|Hadronic)_TuneCP5_13TeV-madgraph-pythia8"),
  ("tZq", "TTV", r"tZq_ll_4f_ckm_NLO_TuneCP5_13TeV-amcatnlo-pythia8"),
  ("TTTT", "TTV", r"TTTT_TuneCP5_13TeV-amcatnlo-pythia8"),
  ("WW", "VV", r"WWTo(2L2Nu_TuneCP5_13TeV-powheg|1L1Nu2Q_4f_TuneCP5_13TeV-amcatnloFXFX|4Q_4f_TuneCP5_13TeV-amcatnloFXFX)-pythia8"),

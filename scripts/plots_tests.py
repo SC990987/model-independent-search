@@ -1,5 +1,6 @@
-"""Figures for the calibration, injection, comparison, truth, null and closure tests (from the JSON files the tests write)."""
-import sys, os, json, glob, numpy as np; sys.path.insert(0, "."); STORE = os.environ.get("STORE", ".cache/merge/p2")
+"""Figures for the calibration, injection, comparison, truth, null and closure tests (from the JSON files the tests write).
+  python scripts/plots_tests.py STORE inj pbh truth null peaks score score_demo closure dimuon grouping nullweight"""
+import sys, os, json, glob, numpy as np; sys.path.insert(0, "."); STORE = sys.argv[1]
 from scipy import stats
 from mis.style import *; from mis.defs import *
 J = lambda n: json.load(open(f".cache/tests_{n}.json"))
@@ -22,11 +23,13 @@ def truth():
     tag(ax[1]); f.tight_layout(); save(f, "truth")
 def _p(a): return np.array([x["p_global"] for x in a if x["scanned"]])
 def null():
+    """Global p-values of the region scan when nothing is there: the method of version 2 on all samples, and the complete floor in the world
+    of samples whose events stand for at most 10 real ones (in the half that serves as background)."""
     f, ax = plt.subplots(1, 2, figsize=(7.4, 3.0), sharey=True); b = np.linspace(0, 1, 21)
-    for a, m, t in zip(ax, ("nullt", "nullst"), ("Baseline", "With zero-event uncertainty")):
+    for a, m, t in zip(ax, ("nullt_0", "nullxft_0_X10"), ("Method of version 2, all samples", "Complete floor, samples up to 10 real/simulated")):
         for l, c, n in (("raw_excl syst", C[0], "ungrouped classes"), ("grouped_excl syst", C[1], "grouped classes")):
-            p = _p(J(f"scan_{m}_0")[l]); h = np.histogram(p, b)[0] / max(len(p), 1) * 20; a.stairs(h, b, color=c, lw=1.8, label=f"{n} ({len(p)})")
-        a.axhline(1, color=INK2, lw=1.3, ls=(0, (5, 3))); a.set_title(t); a.set_xlabel("global p-value of a histogram"); a.legend(loc="upper center")
+            p = _p(J(f"scan_{m}")[l]); h = np.histogram(p, b)[0] / max(len(p), 1) * 20; a.stairs(h, b, color=c, lw=1.8, label=f"{n} ({len(p)})")
+        a.axhline(1, color=INK2, lw=1.3, ls=(0, (5, 3))); a.set_title(t, fontsize=8.5); a.set_xlabel("global p-value of a histogram"); a.legend(loc="upper center")
     ax[0].text(.98, 1.06, "chance: 1", ha="right", fontsize=7.5, color=INK2, transform=ax[0].get_yaxis_transform()); ax[0].set_ylabel("histograms / expected by chance"); ax[0].set_xlim(0, 1); tag(ax[1]); save(f, "null")
 def peaks():
     s = [a for a in J("scan_peaks_0")["peaks"] if a["scanned"]]; p = np.array([a["p_global"] for a in s]); f, ax = plt.subplots(figsize=(4.6, 2.9)); b = np.linspace(0, 1, 21); ax.stairs(np.histogram(p, b)[0], b, color=C[0], fill=True, alpha=.25); ax.stairs(np.histogram(p, b)[0], b, color=C[0]); ax.axhline(len(p) / 20, color=INK2, lw=1.3, ls=(0, (5, 3)))
@@ -47,18 +50,19 @@ def score_demo():
         a, b = ax[:, j]; a.plot(x, S, color=C[0], label=f"S: real {h[0]}, with resolution"); a.plot(x, B, color=C[1], label="B: unrelated objects"); a.set_title(t); a.legend(loc="upper right"); a.set_ylim(0, S.max() * 1.35); z = np.log(S / B); b.plot(x, z, color=INK); b.axhline(0, color=INK2, lw=1.2, ls=(0, (5, 3))); b.fill_between(x, 0, z, where=z > 0, color=C[2], alpha=.25, lw=0); b.set_xlabel("pair mass [GeV]"); b.set_ylim(-4, z.max() + .8); print(h, "max score", z.max(), "score>0 for", x[z > 0][[0, -1]])
     ax[0, 0].set_ylabel("probability per GeV"); ax[1, 0].set_ylabel(r"score $\ln S/B$"); f.tight_layout(); save(f, "score_demo")
 def closure():
-    """The histograms in which removed processes are found (or not): pseudo-data, background, and the flagged region."""
-    from mis.store import Store; S = Store(STORE); c = base
-    P = [("Jpsi", ["JpsiPrompt"], (0, comp("Jpsi(mm)"), "grouped"), "M", r"J/$\psi$ removed: 1 J/$\psi(\mu\mu)$ + anything", (2.8, 3.4)), ("Ztautau", ["DY_M50_tautau"], (c(tm=1, tp=1), 0, "raw_excl"), "M", r"Z$\to\tau\tau$ removed: exactly $\tau^-\tau^+$", (30, 400)),
-         ("WZ", ["WZ"], (c(em=1, ep=1, mm=1), 0, "raw_excl"), "ST", r"WZ removed: exactly $e^-e^+\mu^-$", (60, 900)), ("H4l", ["ggH_ZZ", "VBF_ZZ"], (0, comp("H(ZZ)"), "grouped"), "M", r"H$\to$ZZ removed: 1 H(ZZ) + anything", (110, 140))]
-    R = J("scan_closuret_0"); f, ax = plt.subplots(2, 2, figsize=(7.6, 5.6)); print()
+    """The histograms in which removed processes are found (or not): pseudo-data, background, and the flagged region. World of the samples
+    whose events stand for at most 10 real ones in the background half (the removed process itself is kept), complete floor."""
+    from mis.store import Store; S = Store(STORE); c = base; hv = tuple(sorted({S.proc[S.s2p[j]] for j in range(len(S.samples)) if 2 * S.wevent[j] > 10}))
+    P = [("Jpsi", ["JpsiPrompt"], (0, comp("Jpsi(mm)"), "grouped"), "M", r"J/$\psi$ removed: 1 J/$\psi(\mu\mu)$ + anything", (2.8, 3.4)), ("Ztautau", ["DY_M50_tautau"], (c(mm=1, tp=1), 0, "raw"), "M", r"Z$\to\tau\tau$ removed: $\mu^-\tau^+$ + anything", (20, 300)),
+         ("WZ", ["WZ"], (c(mm=1), comp("Z(mm)"), "grouped"), "M", r"WZ removed: Z($\mu\mu$) + $\mu^-$ + anything", (95, 800)), ("H4l", ["ggH_ZZ", "VBF_ZZ"], (0, comp("H(ZZ)"), "grouped"), "M", r"H$\to$ZZ removed: 1 H(ZZ) + anything", (110, 140))]
+    R = J("scan_closurexft_0_X10"); f, ax = plt.subplots(2, 2, figsize=(7.6, 5.6)); print()
     for a, (n, dr, (b, cc, lay), var, t, (lo, hi)) in zip(ax.flat, P):
-        i = S.find(b, cc, lay); r = [x for x in R[n]["exclusive"] + R[n]["target"] if x["i"] == i and x["var"] == var]
-        A = S.hist(i, var, half=0, trig=1); B = S.hist(i, var, half=1, trig=1, drop=dr); e = S.edges(*A[:2], A[2].shape[1]); eb = S.edges(*B[:2], B[2].shape[1]); lam = np.maximum(A[2].sum(0), 0); N = np.random.default_rng([1, i, {"ST": 0, "M": 1, "MET": 2}[var]]).poisson(lam); y = np.maximum(B[2].sum(0), 0); s = np.sqrt(2 * B[3].sum(0))
+        i = S.find(b, cc, lay); r = [x for x in R[n]["exclusive"] + R[n]["target"] if x["i"] == i and x["var"] == var]; dd = tuple(p for p in hv if p not in dr)
+        A = S.hist(i, var, half=0, trig=1, drop=dd); B = S.hist(i, var, half=1, trig=1, drop=tuple(dr) + dd); e = S.edges(*A[:2], A[2].shape[1]); eb = S.edges(*B[:2], B[2].shape[1]); lam = np.maximum(A[2].sum(0), 0); N = np.random.default_rng([1, i, {"ST": 0, "M": 1, "MET": 2}[var]]).poisson(lam); y = np.maximum(B[2].sum(0), 0); s = np.sqrt(2 * B[3].sum(0))
         a.stairs(y, eb, fill=True, color=C[0], alpha=.35, label="background simulation, process removed"); a.stairs(y + s, eb, baseline=np.maximum(y - s, 1e-9), fill=True, color="none", hatch="////", edgecolor=INK2, lw=0, alpha=.5); x = np.sqrt(e[1:] * e[:-1]); k = N > 0; a.errorbar(x[k], N[k], np.sqrt(N[k]), fmt="o", ms=3, color=INK, lw=.8, label="pseudo-data"); a.set_yscale("log"); a.set_xlim(lo, hi); a.set_title(t, fontsize=8.5); a.set_xlabel("mass [GeV]" if var == "M" else "$S_T$ [GeV]")
         v = np.concatenate([N[(x > lo) & (x < hi)], [1]]); a.set_ylim(max(.3, np.min(v[v > 0]) * .3), v.max() * 40)
-        if hi / lo > 3: a.set_xscale("log"); a.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda q, p: f"{q:g}")); a.set_xticks([q for q in (50, 100, 200, 400, 800) if lo <= q <= hi]); a.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
-        if r and r[0]["scanned"]: a.axvspan(r[0]["x0"], r[0]["x1"], color=C[1], alpha=.18, lw=0, label="region found"); print(n, var, {q: r[0][q] for q in ("x0", "x1", "n", "b", "sb", "p_global", "p_global_is_limit", "removed_in_region", "p_local")})
+        if hi / lo > 3: a.set_xscale("log"); a.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda q, p: f"{q:g}")); a.set_xticks([q for q in (25, 50, 100, 200, 400, 800) if lo <= q <= hi]); a.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+        if r and r[0]["scanned"] and r[0]["lo"] >= 0: a.axvspan(r[0]["x0"], r[0]["x1"], color=C[1], alpha=.18, lw=0, label="region found"); print(n, var, {q: r[0].get(q) for q in ("x0", "x1", "n", "b", "sb", "p_global", "p_global_is_limit", "removed_in_region", "p_local")})
         else: print(n, "not scannable", r[:1])
     ax[0, 0].set_ylabel("events per bin"); ax[1, 0].set_ylabel("events per bin"); h, l = ax[0, 1].get_legend_handles_labels(); f.legend(h, l, ncol=3, loc="lower center", bbox_to_anchor=(.5, 1.0)); f.tight_layout(); tag(ax[1, 1]); save(f, "closure")
 def dimuon():
@@ -86,4 +90,4 @@ def nullweight():
         print(m, [(int(a), round(b, 3)) for a, b in zip(n, y)])
     ax.axhline(.05, color=INK2, lw=1.4, ls=(0, (5, 3))); ax.annotate("chance: 5%", (1, .05), xycoords=("axes fraction", "data"), xytext=(4, 0), textcoords="offset points", va="center", fontsize=8, color=INK2); ax.set_xticks(range(4), lab); ax.grid(axis="x", visible=False); ax.set_xlabel("real events that the heaviest simulated event in the histogram stands for"); ax.set_ylabel("histograms with global p < 0.05"); ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1, decimals=0)); ax.set_ylim(0, .68); ax.legend(loc="upper left"); tag(ax); save(f, "null_weight")
 if __name__ == "__main__":
-    for n in sys.argv[1:]: globals()[n]()
+    for n in sys.argv[2:]: globals()[n]()

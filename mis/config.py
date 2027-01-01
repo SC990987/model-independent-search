@@ -14,5 +14,8 @@ def load(year="2018"):
     c["cut_xbb"] = cs["ak8bb"]["particleNetMD_XbbvsQCD_wp_values"].evaluate(W["xbb"])
     c["cut_vqq"] = cs["jmar"]["ParticleNet_W_MD_WP"].evaluate(W["vqq"])
     c["cut_top"] = cs["jmar"]["ParticleNet_Top_Nominal_WP"].evaluate(W["top"])
+    q = f"{ROOT}/config/btag_eff_{year}.json"; c["btag_eff"] = json.load(open(q)) if os.path.exists(q) else None      # tagging efficiencies in simulation (scripts/btag_eff.py)
+    q = f"{ROOT}/config/fakes_{year}.json"; c["fakes"] = json.load(open(q)) if os.path.exists(q) else None            # misidentification factors measured in data (scripts/fake_fit.py)
+    c["golden"] = json.load(open(c["certified_runs"])) if os.path.exists(c.get("certified_runs", "")) else {}
     c["shapes"] = json.load(open(f"{ROOT}/config/shapes_{year}.json")) if os.path.exists(f"{ROOT}/config/shapes_{year}.json") else None
     return c

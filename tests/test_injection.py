@@ -20,7 +20,7 @@ if part in ("peak", "region"):
                     else: r = P.scan(N, e, lambda x: res, ntoy=1); Z.append(r["Z_local"]); M.append(r["mass"])
                 near = np.abs(np.array(M) / m - 1) < 3 * res; Z = np.array(Z); a = zt
                 if part == "peak":
-                    ms = np.array([m]); A = [np.zeros(1) for _ in range(6)]; P.scan_one(B + s * G, e, c, ms, np.array([res]), 8.0, 4, 30, *A); a = float(A[0][0])
+                    ms = np.array([m]); A = [np.zeros(1) for _ in range(6)]; P.scan_one(B + s * G, e, c, ms, np.array([res]), 8.0, 4, 30, *A, np.zeros(len(B), bool)); a = float(A[0][0])
                 out.append(dict(tot=tot, mass=m, injected=zt, signal=float(s), asimov=a, median=float(np.median(Z)), rms=float(Z.std()), right_place=float(near.mean())))
     for r in out: print(json.dumps({k: round(v, 3) for k, v in r.items()}))
 else:

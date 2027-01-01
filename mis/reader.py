@@ -23,10 +23,15 @@ def stage(lfn, retries=2):
     loc = os.path.basename(lfn)
     for k in range(retries):
         for r in REDIR:
-            p = subprocess.run(["xrdcp", "-f", "-s", "--retry", "1", r + lfn, loc], capture_output=True, text=True, timeout=1500)
-            if p.returncode == 0: return loc
+            try:
+                p = subprocess.run(["xrdcp", "-f", "-s", "--retry", "1", r + lfn, loc], capture_output=True, text=True, timeout=1500); why = p.stderr[-200:]
+                if p.returncode == 0:
+                    try: uproot.open(loc)["Events"].num_entries; return loc
+                    except Exception as e: why = f"damaged copy from {r}: {str(e)[:150]}"; print(f"{loc}: {why}; trying another site", flush=True)   # some sites hold empty or zeroed files
+            except subprocess.TimeoutExpired: why = "no answer within 1500 s"          # a copy that hangs is a failed copy: try the next redirector
+            if os.path.exists(loc): os.remove(loc)                                     # half a file must never be read
         time.sleep(30)
-    raise OSError(f"xrdcp failed for {lfn}: {p.stderr[-200:]}")
+    raise OSError(f"xrdcp failed for {lfn}: {why}")
 
 def chunks(lfn, start=0, stop=None, size=50000, retries=3):
     """Yield NanoEvents chunks. A chunk that fails to read is retried on the next redirector before giving up."""

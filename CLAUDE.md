@@ -5,7 +5,8 @@ Higgs candidates), histogram every combination that occurs, and scan all of it f
 These rules come from the project owner. Follow them unless they change them.
 
 ## Hard limits
-- **Simulation only.** Do not open collision data until the owner says so. Later: search Run 2, confirm in Run 3.
+- **Simulation only, with one exception.** Do not open collision data until the owner says so. Exception (owner, 2026-12-31: "measure QCD in data control regions"): the
+  regions in `docs/control_regions.md`, and the prediction made from them (`mis/fakes.py`). Never look at, print or store the search classes of collision data. Later: search Run 2, confirm in Run 3.
 - **Write only** to this repo and to `/store/user/scampbel/model-independent-search` on `cmseos.fnal.gov`.
   Everything else is read-only. **Never delete anything on EOS.** Large outputs go on EOS, not in the repo.
 - Ask before overwriting anything already in the repo.
@@ -79,13 +80,51 @@ J/psi (direct and from b), psi(2S), Upsilon. Remove events counted twice between
 - 2026-12-30: owner's decisions: isolated and soft leptons are separate types; jet-based labels need a minimum score; the region scan is trusted only where
   no simulated event stands for more than about 10 real ones. All three are built (EOS: `pass2`, 143 jobs, 166 M events; test results in `.cache/results_p2`,
   first pass in `.cache/results_p1`). The third rule does not stop the false alarms, see `docs/guide.pdf`.
-- Next: independent audit with Claude Fable 5.2 (`docs/audit_prompt.md`) BEFORE scaling up. Scaling up (about 3,100 jobs) is the owner's decision.
-  Committed on branch `first-working-version`. Commit or push only when the owner asks.
+- 2026-12-31: independent audit by Claude Fable 5.2 done: `docs/audit.md` (23 findings; verdict and open decisions at its top and in its Section 5),
+  guide updated to version 3. Final outputs on EOS: `pass6` (144 jobs, all samples, up to 8 files each) and `dyfull2` + `dyfull2b` (all 204 files of
+  Drell-Yan M-50). Local stores: `.cache/merge/p6` (pass6) and `.cache/merge/p6dy` (pass6 with the full Drell-Yan); test results in `.cache/results_p6`.
+  Earlier audit passes on EOS (kept, superseded): `pass3cal`, `pass3`, `pass4`, `dyfull`, `pass5cal`, `pass6cal`.
+- Audit outcome in one line each: the jobs are ready; the region scan is sound only with the "complete floor" and then scans almost nothing because of the QCD
+  samples; H->4l is not found once Z+jets is measured (2.8 sigma); jet labels and tau-pair scores stay weak; data-phase inputs (scale factors, JES/JER, trigger
+  thresholds) are not in the jobs and force a second full pass.
+- 2026-12-31: owner's decisions: add the unused Z+jets samples and rerun H->4l; measure QCD in data control regions; add the data-phase inputs to the jobs; leave out the
+  four samples without a cross section (effect negligible); report Upsilon(2S) separately; use unprescaled triggers only; then the reduced scale-up. Corrections to the audit:
+  `docs/audit.md` Section 6.
+- 2026-12-31 (after the decisions above): built and tested: QCD factors from data (`config/fakes_2018.json`, `docs/control_regions.md`), data-phase inputs, unprescaled triggers only, all ten
+  Z+jets samples. EOS: `dyj1` (Z+jets, complete), `pass7` + `pass7b` (small pass), `side1` + `side1b` (sideband prediction from all 36 data sets; of `side1b` only EGamma_2018D 336:348 is used),
+  `ctl1`-`ctl4` (control regions). Local store `.cache/merge/p7` (inputs `.cache/merge/p7_in/in`), results `.cache/results_p7`.
+  H->4l: 3.1 sigma as simulated (`docs/null_closure.tex`). Strict region scan with QCD from data: no false alarms, but it scans almost nothing because W+jets and low-mass Drell-Yan are still too heavy.
+- 2026-12-31: reduced scale-up started, 896 jobs in three stages (`condor/scaleup_w0.1/stage1.txt` 350, `stage2.txt` 320, `stage3.txt` 226; tags `full1`, `full2`, `full3`), one test job (`test14`) passed. It replaces
+  `pass7`; Z+jets above 50 GeV (`.cache/merge/dyj1sum`) and the data (`.cache/merge/side1sum`) are complete and are not run again. Check the EOS space (`eosquota`; about 125 GB needed) before each stage.
+- 2027-01-01: reduced scale-up complete: 896 jobs, 4.93 billion simulated events in 198 data sets (EOS: `full1`-`full3`, `fullr2` for two lines whose input file is damaged at some sites, `jpsi2t` + `jpsi2` for J/psi). Sums in
+  `.cache/merge/full/in`, links in `.cache/merge/full_in/in`, store `.cache/merge/p8`, results `.cache/results_p8`. Found with it: the J/psi and Upsilon cross sections lacked the probability of the forced decay to two muons (17 and 40-52 times
+  too large in everything before this date, `docs/audit.md` Section 6); use `jpsi2t` + `jpsi2`, never the J/psi outputs of `full1`.
+- 2027-01-01, full-size results: strict region scan (all processes, QCD from data) has no false alarm in the null test and can look at 2,752 ungrouped + 3,915 grouped classes in a real search; Z->tautau and top pairs are found with it; classes with e/mu pairs, soft
+  leptons or only jets/photons are not covered (`mis/store.py: covered`). H->4l 3.2 sigma. 22 false narrow peaks in 26,360 spectra. Guide is version 5. Results before the last correction: `.cache/results_p8_before_model`, before the J/psi correction: `.cache/results_p8_before_br`.
+  Next obstacle for the strict scan: the J/psi sample (68 real events per simulated one). Not remade: tau-pair scores (5% J/psi and Upsilon with the old weights inside).
+- Before 2026-12-31 (partly superseded): owner's decisions, `docs/audit.md` Section 5: scale up now or after adding the data-phase inputs; all events (`condor/full`, 1,267 jobs) or the
+  reduced lists (`condor/full_w0.1`, 883 jobs); confirm the MET-filter list; what finder 1 may assume about QCD; keep the minimum-score rule and jet labels.
+  Nothing of the audit is committed (branch `first-working-version`, working tree). Commit or push only when the owner asks.
 
 ## Running it
-- `./env.sh CMD` runs CMD in the container. Submit: `condor/submit.py --tag NEWTAG ...` (never reuse a tag; each batch keeps its own copy of the job script).
-- `scripts/fetch.sh TAG [DIR]`, `scripts/merge.sh STORE INPUTDIR`, `scripts/run_tests.sh STORE`, then `scripts/plots_*.py`, `scripts/guide_tables.py`, `docs/build.sh`.
-- `condor/submit.py --jobs condor/pass_small.txt` repeats the 143-job small pass. `scripts/min_score.py` must be rerun after `scripts/calibrate.py`.
-- Tests without the merged store: `tests/test_bitmask.py`, `test_scan_region.py`, `test_scan_peak.py`, `test_peak_fit.py`, `test_injection.py`, `test_coverage.py`.
-- Samples with many objects (TTTT, ttW) need fewer events per job: 1.5 M events exceeded 6 GB of memory.
-- Drell-Yan M-50 must be run as two parts (`--select tautau`, `--select notautau`); never merge them with an unsplit output.
+- `./env.sh CMD` runs CMD in the container. Submit: `python3 condor/submit.py --tag NEWTAG --jobs LIST [--memory MB] [--max-bins N]` (never reuse a tag;
+  each batch keeps its own copy of the job script). A line of LIST: `sample first:last max-events [tautau|notautau|-] [events to skip]`.
+- `--max-bins 12000000` makes a job write several outputs (`x.npz`, `x.p1.npz`, ...) instead of exceeding 6 GB: needed for whole files of TTTT, ttZ, ttW, ttH.
+- A job that could not read one of its files ends with exit code 3 and the word INCOMPLETE in its `.out`; resubmit those lines under a new tag.
+- `scripts/fetch.sh TAG [DIR]`, `scripts/merge.sh STORE INPUTDIR`, `scripts/run_tests.sh STORE INPUTDIR`, then `scripts/guide_tables.py STORE DYSTORE`,
+  `scripts/plots_spectra.py STORE`, `scripts/plots_tests.py STORE NAME...`, `scripts/plots_h4l.py DYSTORE`, `scripts/h4l.py DYSTORE 117 128`, `docs/build.sh`.
+- Large batches: `./env.sh python scripts/fetch_sum.py OUT TAG [TAG...]` fetches finished data sets from EOS, adds them up one at a time and keeps only the sums (`.cache/merge/OUT/in`); run it again until nothing is
+  waiting. Then `JOINS=2 ROUNDS=4 scripts/merge.sh STORE INPUTDIR` (a quarter of the disk space for the split files). Never more than two joins at once (memory).
+- `docs/dataphase.tex` explains the control regions; `scripts/sideband_vs_sim.py STORE` compares the prediction with simulated QCD; scan tests with suffix `d` use the prediction, `y` adds shape uncertainties.
+- `scripts/run_tests_data.sh STORE`: only the tests with QCD from data (about 15 minutes). `tests/scan_test.py STORE closuredft 0/1 6 - TT,ST,WW`: closure test with other processes. `scripts/strict_cover.py STORE`: what the strict scan can look at.
+  Never edit a shell script while it runs.
+- Small pass: `condor/pass_small.txt` (144 jobs, `--memory 6000`). All of Drell-Yan M-50: `condor/dy_full.txt` (68 jobs). Scale-up lists: `condor/full/` and `condor/full_w0.1/`
+  (made by `condor/make_full.py PASSDIR OUTDIR [--weight W] [--skip REGEX]`; Drell-Yan M-50 is left out because it is complete). At full size, add the outputs of
+  each dataset with `./env.sh python -m mis.merge sum --inp DIR --out DIR2` before `scripts/merge.sh` (disk).
+- Calibration order, each step needs a complete small pass made with the previous one: `scripts/tt_chance.py`, `scripts/calibrate.py`, `scripts/tt_cond.py build`,
+  `scripts/min_score.py DIR --write`. Check with `scripts/label_roc.py DIR OUT.json`.
+- Tests without the merged store: `tests/test_bitmask.py`, `test_scan_region.py`, `test_scan_floor.py`, `test_scan_shape.py`, `test_companion.py`, `test_datapath.py`, `test_scan_peak.py`, `test_peak_fit.py`, `test_search_p.py`,
+  `test_injection.py`, `test_coverage.py`, `test_overlap.py`, `test_fsr.py`, `test_threshold.py`, `test_sideband.py`, `test_bad_weights.py`, `test_forced.py`.
+- Drell-Yan M-50 must be run as two parts (`tautau`, `notautau`); never merge them with an unsplit output. A merged store must not mix a partial and a full copy of
+  the same dataset.
+- Each merged store takes about 25 GB in `.cache/merge`; the `/uscms_data` quota is 200 GB. Remove old local stores before merging (never anything on EOS).

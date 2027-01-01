@@ -1,57 +1,79 @@
 \section{What is missing, and decisions for you}
 \label{sec:open}
-\subsection{Not done or not perfect}
+\subsection{What still fails or is not done}
 \begin{itemize}
-\item \textbf{Global p-value of the whole scan.} Every histogram has its own global p-value. A single number for \emph{all} histograms was planned with pseudo-experiments that respect events shared between inclusive combinations. It is not built: it needs a second pass over the events, and is pointless while the null test fails. For exclusive classes, which share no events, the smallest of $H$ p-values can be corrected with $1-(1-p)^H$; this is slightly conservative because the three histograms of one class share events.
-\item \textbf{Shape uncertainties} (jet energy scale and resolution, identification efficiencies) are not included, only luminosity, cross sections and simulation statistics. Simulation is compared with simulation here, so this does not affect the tests; for data it is essential.
-\item \textbf{Samples without a cross section:} $B\to J/\psi$, $B^+\to\psi(2S)K^+$ and $B_s\to\psi(2S)\phi$. Their parent files are only on tape. They are used for efficiencies, not as background; $J/\psi$ from b quarks still enters through the QCD samples.
-\item \textbf{Samples that do not exist in NanoAODv9 2018:} $J/\psi$, $\psi(2S)$, $\Upsilon\to ee$; inclusive prompt $\psi(2S)$; Drell-Yan below 10\,GeV without extra jet activity ($H_T<70$\,GeV).
-\item \textbf{Tau score} rises for wrong $Z(\tau\tau)$ pairs (Section~\ref{sec:truth}).
-\item \textbf{Peak finder and very strong peaks:} the smooth curve can absorb part of a very strong peak (Section~\ref{sec:null}).
-\item \textbf{Counts are limited} to 7 for jets, 3 for leptons, taus, photons, tagged large jets and compounds, and very crowded events are grouped with a limited number of objects (Table~\ref{tab:limits}).
-\item \textbf{Triggers:} the list is taken from the path names in the simulation. That each was unprescaled in 2018 has not been checked.
-\item \textbf{Numbers without a source:} the 10\% uncertainty of next-to-leading-order cross sections (assumption), and the object thresholds in Section~\ref{sec:objects} other than the tagger working points and the 100\,GeV $\met$ threshold (choices).
+\item \textbf{Region scan (finder 1).} With the complete floor and QCD from data it is statistically sound and covers \NCovRawS{} ungrouped and \NCovGrpS{} grouped classes (Section~\ref{sec:null}). It does not cover rare classes (fewer than roughly 300 expected events), classes with only jets and photons, and classes with a pair of electrons or muons. For pairs, a prediction of $J/\psi$ and virtual-photon pairs from data would be needed.
+\item \textbf{$H\to4\ell$} is visible but not found at the threshold of the search once the $Z$+jets background is known (Section~\ref{sec:h4l}). All ten $Z$+jets samples that exist are now read completely (850 million events). More simulation does not exist; what is left is a better rejection of misidentified leptons.
+\item \textbf{Tau pairs.} The purity now rises with the score for $\ell\tau_h$ pairs, for $e\mu$ only above 1.5; it is weak evidence; for $\tau_h\tau_h$ the purity falls above a score of 1; labels $H\to\tau\tau$ are right in less than 1\% of cases and take 18\% of the real $Z\to\tau\tau$ decays (Section~\ref{sec:truth}).
+\item \textbf{Labels made of jets} are mostly coincidences at real event rates. No threshold can change that: a real $W\to qq$ is one in $10^3$--$10^4$ multijet events, and the mass of two jets cannot separate better than about a factor 20.
+\item \textbf{Peak finder:} local significances about 0.3$\sigma$ too high near 3$\sigma$; peaks at the maximum of a jet spectrum ($W\to qq$, top) not found; \NPeakFalse{} false narrow peaks above 5$\sigma$ in \NPeakAllN{} spectra (Section~\ref{sec:null}). Possible repairs: leave out the last bins below a limit that the selection sets itself, take the shape of the $Z$ and $J/\psi$ from simulation, and allow more flexible curves where a spectrum has very many events.
+\item \textbf{One p-value for the whole search} exists now (number of histograms times the smallest global p-value). It is valid for any correlation between histograms and conservative: with 3000 histograms a search-wide 5$\sigma$ needs a local excess of about 7$\sigma$.
+\item \textbf{Inputs for the comparison with data (added in version 4, Section~\ref{sec:samples} ff.):} efficiency corrections, energy scales and resolutions, scale and PDF variations per histogram, trigger thresholds, bad detector regions and the 2018 HEM failure are in the jobs. No official corrections exist for soft leptons, low-$p_T$ electrons and boosted taus (missing).
+\item \textbf{QCD from data:} the uncertainty is 50\% for muons and taus and 100\% for electrons. Weakest: endcap electrons of 10--15\,GeV and leptons above 50\,GeV that fired the trigger. Not described: pairs of electrons or muons from one source, soft leptons, photons.
+\item \textbf{$J/\psi$ and $\Upsilon$ rates} come from a leading-order calculation with an uncertainty of 50\%. $\Upsilon(1S)$ is about twice the CMS measurement, more than the uncertainty allows. I did not scale it, because the measurement covers only part of the range.
+\item \textbf{Triggers (solved after version 3):} a \emph{prescaled} trigger keeps only one out of every $N$ events that pass it. CMS does this for processes that are too frequent to record. Its events cannot be used for a search without losing a factor $N$ of the data. I looked up the prescales of all paths in 16 runs spread over 2018. One path of the list, \code{DoubleMu4\_3\_Jpsi}, had $N=10$ all year and was removed. The others were never prescaled.
+\item \textbf{Detector-noise filters:} the list of flags was written from memory and needs your check against the JetMET recommendation.
+\item \textbf{No cross section (left out of the background, your decision):} $B\to J/\psi$, $B^+\to\psi(2S)K^+$, $B_s\to\psi(2S)\phi$ and hadronic $t\bar t\gamma$. The effect is negligible: the $B$ decays are already in the QCD simulation, and hadronic $t\bar t\gamma$ is covered by hadronic $t\bar t$ events with a radiated photon, except for up to about 8\% in classes with a photon, at least five jets and a b jet. The $t\bar t\gamma$ samples are leading order and no correction factor to next-to-leading order is applied (its value is not printed in the papers I could read).
+\item \textbf{Samples that do not exist in NanoAODv9 2018:} $J/\psi$, $\psi(2S)$, $\Upsilon\to ee$; prompt $\psi(2S)$; prompt $J/\psi$ below 8\,GeV; QCD below $H_T=50$\,GeV; photon+jets below $H_T=40$\,GeV; diphotons below a pair mass of 40\,GeV; Drell-Yan below 10\,GeV with $H_T<70$\,GeV.
+\item \textbf{Photons radiated by electrons} are not added back (NanoAODv9 stores such photons for muons only).
+\item \textbf{Two descriptions of the same events} (for example $W$+jets with a radiated photon and the $W\gamma$ sample) differ in rate by 20--30\%. This modelling uncertainty is not in the scan.
+\item \textbf{Counts are limited} to 7 for jets and 3 for leptons, taus, photons, tagged large jets and compounds; very crowded events are grouped with a limited number of objects (Table~\ref{tab:limits}).
 \end{itemize}
-\subsection{Decisions}
-\textbf{Taken by you on 30 December 2026, and done in this version:}
+\subsection{Your three decisions of 30 December, after the audit}
 \begin{itemize}
-\item \emph{Separate isolated leptons from soft pairs:} done, and it works: $H\to4\ell$ is found.
-\item \emph{Minimum score for jet-based labels:} done. Fewer and purer labels, but still mostly coincidences at real rates.
-\item \emph{Trust finder 1 only where no simulated event stands for more than about 10 real ones:} done, and it does \emph{not} do its job (Section~\ref{sec:null}).
+\item \emph{Isolated and soft leptons are separate types:} kept. It works.
+\item \emph{Minimum score for jet-based labels:} kept, with a new rule for the value (Section~\ref{sec:grouping}). The 1\% rule cut where it gained nothing.
+\item \emph{Trust finder 1 only where no simulated event stands for more than about 10 real ones:} the idea is right, the implementation could not work, because it looked only at events present in the histogram. Applied to all samples of the model it becomes the complete floor.
 \end{itemize}
-Two details were chosen without asking you: soft leptons may form only $J/\psi$, $\psi(2S)$ and $\Upsilon$, and the minimum scores allow 1\% coincidences.
-
-\textbf{Open:}
+\subsection{Your decisions of 31 December, and what came of them}
+\begin{itemize}
+\item \emph{Add the unused $Z$+jets samples and repeat $H\to4\ell$:} done, \NHzzZnow$\sigma$ (Section~\ref{sec:h4l}).
+\item \emph{Measure QCD in data control regions:} done (Section~\ref{sec:qcddata}).
+\item \emph{Add the inputs for the comparison with data:} done.
+\item \emph{Leave out the four samples without a cross section:} done.
+\item \emph{Report $\Upsilon(2S)$ separately:} done (Section~\ref{sec:null}).
+\item \emph{Use only triggers that are not prescaled:} done; one path was removed.
+\item \emph{Then the reduced scale-up:} done. 896 jobs, 4.93 billion simulated events in 198 dataset parts, nothing missing and nothing counted twice. Two input files were damaged at the sites that the jobs tried first; they were read again from other sites. One event with invalid theory weights had spoiled a whole sample; such events now keep their normal weight.
+\end{itemize}
+\subsection{Open decisions}
 \begin{enumerate}
-\item \textbf{An independent audit before scaling up.} Recommended.\\ The prompt is in \code{docs/audit\_prompt.md}.
-\item \textbf{Scale up the simulation?} All 4.7 billion available events would need about 3\,100 jobs of the present size, far above the 200 that need your permission. Wait for the audit: a change to objects, labels or classes means running every job again. Most useful first: $Z$+jets (needed for $H\to4\ell$), $W$+jets, $t\bar t$ and photon+jets.
-\item \textbf{Are jet-based labels worth keeping?} A real $Z\to qq$ or $W\to qq$ now gets its label in only 2--4\% of the events that contain one.
+\item \textbf{When to open the search classes of the data.} The simulation and the strict scan are now ready for the \NCovRawS{} + \NCovGrpS{} classes listed above. My advice: first confirm the noise filters (item 3), fix which classes, cuts and thresholds are used, write that down, and only then look.
+\item \textbf{Keep the minimum-score rule and the jet-based labels?} Both are inside the jobs.
+\item \textbf{Confirm the list of detector-noise filters} (\code{config/year\_2018.json}).
+\item \textbf{Extend the strict scan?} The two steps with the largest effect would be a prediction of $J/\psi$ and low-mass pairs from data, and the repairs of the peak finder listed above.
+\item \textbf{Space on EOS.} Your area is 97\% full. That is enough for now, but not for another large batch. The outputs of earlier passes that are no longer used take about 45\,GB; only you can delete them.
 \end{enumerate}
+The audit report with every finding, its evidence and its file and line is \code{docs/audit.md}.
 
 \section{How to run it again}
 Everything runs from the repository; \code{./env.sh} starts the container.
-\begin{center}\small\begin{tabular}{p{8.3cm}p{7cm}}\toprule Command & What it does \\\midrule
+\begin{center}\footnotesize\begin{tabular}{p{9.3cm}p{5.9cm}}\toprule Command & What it does \\\midrule
 \code{./env.sh python -m mis.run --sample NAME --files 0:1 --max-events 10000 --out x.npz} & classify a few events of one sample \\
-\code{python3 condor/submit.py --tag NEW} \code{--jobs condor/pass\_small.txt --memory 6000} & the 143 jobs of this pass; output goes to EOS under the tag \\
-\code{./env.sh python scripts/min\_score.py DIR --write} & minimum scores from job outputs; needed again after \code{calibrate.py} \\
-\code{./env.sh python scripts/finder\_plan.py STORE} & which finder covers which class \\
+\code{python3 condor/submit.py --tag NEW --jobs condor/pass\_small.txt --memory 6000} & the 144 jobs of the small pass; output goes to EOS under the tag (never reuse a tag) \\
+\code{... --jobs condor/scaleup\_w0.1/stage1.txt --memory 6000 --max-bins 12000000} & first stage of the scale-up; \code{--max-bins} splits large outputs \\
 \code{scripts/fetch.sh TAG DIR} & copy the outputs from EOS \\
-\code{scripts/merge.sh STORE INPUTDIR} & normalise and merge \\
-\code{scripts/run\_tests.sh STORE} & all tests that need the merged simulation \\
+\code{./env.sh python scripts/fetch\_sum.py OUT TAG} & fetch and add the outputs of a large batch, one dataset at a time \\
+\code{scripts/merge.sh STORE DIR} & normalise and merge \\
+\code{scripts/run\_tests.sh STORE DIR} & all tests that need the merged simulation \\
+\code{./env.sh python scripts/h4l.py STORE 117 128} & $H\to4\ell$ window: background by process \\
+\code{./env.sh python scripts/min\_score.py DIR --write} & minimum scores (last step of the calibration, see \code{CLAUDE.md}) \\
+\code{./env.sh python scripts/guide\_tables.py STORE DYSTORE} & tables of this guide; then the \code{plots\_*.py} scripts \\
 \code{docs/build.sh} & build this PDF \\\bottomrule\end{tabular}\end{center}
-The code is in \code{mis/}: \code{objects.py} (step 2), \code{grouping.py} (step 3), \code{combos.py} (step 4), \code{scan\_region.py} and \code{scan\_peak.py} (step 5), \code{core.py} (the event loop that calls them).
+A job that could not read one of its files ends with exit code 3 and the word INCOMPLETE in its output; submit those lines again under a new tag. The code is in \code{mis/}: \code{overlap.py} (step 1), \code{objects.py} (step 2), \code{grouping.py} (step 3), \code{combos.py} (step 4), \code{scan\_region.py} and \code{scan\_peak.py} (step 5), \code{core.py} (the event loop that calls them).
 
 \appendix
 \section{Tables}
-\begin{table}[H]\centering\small\caption{Truth test. Efficiency 1: of decays with all products reconstructed; efficiency 2: of decays in the detector acceptance. Runner-up: right answer was second best. Purity (raw): all samples added without weights; purity (real): all processes at their real rates.}\label{tab:truth}
+\begin{table}[H]\centering\footnotesize\caption{Truth test. Efficiency 1: of decays with all products reconstructed; efficiency 2: of decays in the detector acceptance. Runner-up: right answer was second best. Purity (raw): all samples added without weights; purity (real): all processes at their real rates.}\label{tab:truth}
 \begin{tabular}{lrrrrrrr}\toprule Label & decays & reconstructed & eff.\ 1 & eff.\ 2 & runner-up & purity (raw) & purity (real) \\\midrule
 \input{tab/truth}
 \\\bottomrule\end{tabular}\end{table}
-\begin{table}[H]\centering\footnotesize\caption{Null test: percentage of scanned histograms with a global p-value below the given value. Chance would give 32, 5, 1 and 0.135.}\label{tab:null}
-\setlength{\tabcolsep}{4.5pt}\begin{tabular}{llrrrrrrr}\toprule Events, method & classes & syst. & histograms & scannable & $<0.32$ & $<0.05$ & $<0.01$ & $<0.00135$ \\\midrule
+\begin{table}[H]\centering\footnotesize\caption{Null test: percentage of scanned histograms with a global p-value below the given value. Chance would give 32, 5, 1 and 0.135. One eighth of the exclusive classes, triggered events. ``Weights up to 10'': a world without the samples in which one simulated event stands for more than 10 real ones in the half used as background.}\label{tab:null}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lllrrrrrr}\toprule Samples in the world & method & classes & syst. & scanned & $<0.32$ & $<0.05$ & $<0.01$ & $<0.00135$ \\\midrule
 \input{tab/null}
-\\\midrule \multicolumn{9}{l}{\emph{Only histograms that the weight rule trusts}} \\\midrule
-\input{tab/nulltrust}
+\\\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small\caption{The weight rule of version 2 (no simulated event \emph{present in the histogram} stands for more than 10 real ones): histograms with a global $p<0.05$ among those the rule trusts, and split by the heaviest event in the pseudo-data half, which a real search cannot know (light: up to 10). Statistical uncertainties only; chance would give 5\%.}\label{tab:trust}
+\begin{tabular}{llrrr}\toprule Method & classes & trusted by the rule & pseudo-data light & pseudo-data heavy \\\midrule
+\input{tab/trust}
 \\\bottomrule\end{tabular}\end{table}
 \begin{table}[H]\centering\small\caption{Objects dropped, by reason, over all \NKept{} million kept events. One particle can be counted more than once because it can appear in several collections.}\label{tab:drops}
 \begin{tabular}{lr}\toprule Reason & objects \\\midrule
@@ -71,9 +93,10 @@ The code is in \code{mis/}: \code{objects.py} (step 2), \code{grouping.py} (step
 
 \section{Sources}
 \begin{itemize}\small
-\item MUSiC: arXiv:2010.02984. Sleuth: hep-ex/0011067. CMS $H\to4\ell$ selection: arXiv:2103.04956.
+\item MUSiC: arXiv:2010.02984. Sleuth: hep-ex/0011067. CMS $H\to4\ell$ selection: arXiv:2103.04956; photons radiated by leptons: arXiv:1706.09936, Section~4.
 \item Luminosity: 59.7\,fb$^{-1}$, arXiv:2110.04836 and arXiv:2112.13769; 2.5\%, CMS-PAS-LUM-18-002.
 \item Top cross sections: LHC Top Working Group, TtbarNNLO and SingleTopNNLORef. Higgs: LHC Higgs Working Group, Yellow Report 4. Masses, widths, branching fractions: PDG 2024.
 \item $gg\to ZZ$ (K factor 1.7) and $q\bar q\to ZZ$ (1.1): arXiv:2009.01186. MCFM units: MCFM manual, \url{https://mcfm.fnal.gov/manual.pdf}.
+\item Uncertainties of generator cross sections (scale, PDF, $\alpha_s$): the PDF4LHC recommendation, Section~6.2 of arXiv:1510.03865. \item Samples for $t\bar t\gamma$: arXiv:2107.01508.
 \item Peak shape: Thompson, Cox, Hastings, J.\ Appl.\ Cryst.\ 20 (1987) 79. Cross-check of the region scan: pyBumpHunter 0.5.2.
 \end{itemize}

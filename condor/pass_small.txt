@@ -65,16 +65,17 @@ ST_t-channel_antitop_4f_InclusiveDecays_TuneCP5_13TeV-powheg-madspin-pythia8 0:8
 ST_t-channel_top_4f_InclusiveDecays_TuneCP5_13TeV-powheg-madspin-pythia8 0:8 1500000
 ST_tW_antitop_5f_inclusiveDecays_TuneCP5_13TeV-powheg-pythia8 0:8 1500000
 ST_tW_top_5f_inclusiveDecays_TuneCP5_13TeV-powheg-pythia8 0:8 1500000
-TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8 0:8 1500000
-TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8_ext1 0:8 1500000
+TTGamma_Dilept_TuneCP5_13TeV-madgraph-pythia8 0:8 1500000
+TTGamma_Hadronic_TuneCP5_13TeV-madgraph-pythia8 0:8 1500000
+TTGamma_SingleLept_TuneCP5_13TeV-madgraph-pythia8 0:8 1500000
 TTTT_TuneCP5_13TeV-amcatnlo-pythia8 0:8 80000
 TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8 0:8 1500000
 TTToHadronic_TuneCP5_13TeV-powheg-pythia8 0:8 1500000
 TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8 0:8 1500000
 TTWJetsToLNu_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8 0:8 400000
 TTWJetsToQQ_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8 0:8 1500000
-TTZToLLNuNu_M-10_TuneCP5_13TeV-amcatnlo-pythia8 0:8 900000
-TTZToLL_M-1to10_TuneCP5_13TeV-amcatnlo-pythia8 0:8 1500000
+TTZToLLNuNu_M-10_TuneCP5_13TeV-amcatnlo-pythia8 0:8 600000
+TTZToLL_M-1to10_TuneCP5_13TeV-amcatnlo-pythia8 0:8 600000
 TTZToQQ_TuneCP5_13TeV-amcatnlo-pythia8 0:8 900000
 Upsilon1SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen 0:8 1500000
 Upsilon1SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen_ext1 0:8 1500000
@@ -139,5 +140,23 @@ ZZTo4Q_5f_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000
 ZZZ_TuneCP5_13TeV-amcatnlo-pythia8 0:8 1500000
 ZZZ_TuneCP5_13TeV-amcatnlo-pythia8_ext1 0:8 1500000
 tZq_ll_4f_ckm_NLO_TuneCP5_13TeV-amcatnlo-pythia8 0:8 1500000
-ttHToNonbb_M125_TuneCP5_13TeV-powheg-pythia8 0:8 900000
-ttHTobb_M125_TuneCP5_13TeV-powheg-pythia8 0:8 900000
+ttHToNonbb_M125_TuneCP5_13TeV-powheg-pythia8 0:8 600000
+ttHTobb_M125_TuneCP5_13TeV-powheg-pythia8 0:8 600000
+DYJetsToLL_0J_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_0J_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_1J_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_1J_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_2J_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_2J_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_LHEFilterPtZ-0To50_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_LHEFilterPtZ-0To50_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_LHEFilterPtZ-100To250_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_LHEFilterPtZ-100To250_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_LHEFilterPtZ-400To650_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_LHEFilterPtZ-400To650_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_LHEFilterPtZ-50To100_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_LHEFilterPtZ-50To100_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau
+DYJetsToLL_LHEFilterPtZ-650ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 notautau
+DYJetsToLL_LHEFilterPtZ-650ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8 0:8 1500000 tautau

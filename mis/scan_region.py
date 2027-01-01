@@ -148,6 +148,14 @@ def toys(B, V, S, ri, rj, rb, rs, T, off, ntoy, seed):
         out[t] = best(N, ri, rj, rb, rs, T, off)[0]
     return out
 
+def trials(q):
+    """Effective number of independent regions of one histogram, from its pseudo-experiments (q = largest -ln p of each): the number T for
+    which 1-(1-p)^T reproduces the fraction of pseudo-experiments beyond the 95% point (the tail is what matters for small p).
+    Used to extend the global p-value below 1/(number of pseudo-experiments): p_global = 1-(1-p_local)^T (mis/scan.py, search_wide)."""
+    q = np.sort(np.asarray(q, float)); x = q[int(0.95 * len(q))] if len(q) >= 100 else (q[len(q) // 2] if len(q) else 0.0)
+    f = float((q >= x).mean()) if len(q) else 1.0; p = np.exp(-x)
+    return float(max(1.0, np.log1p(-min(f, 0.999)) / np.log1p(-min(p, 0.999)))) if p > 0 else 1.0
+
 def scan(N, B, V, S, ntoy=1000, minbins=1, minexp=0.1, maxmc=MAXMC, seed=1, maxtoy=None):
     """Scan one histogram. Returns None if no region is usable, else the most significant region with local and global p."""
     N = np.asarray(N, np.int64); B, V = np.asarray(B, float), np.maximum(np.asarray(V, float), 0); S = np.atleast_2d(np.asarray(S, float)) if len(S) else np.zeros((1, len(B)))
@@ -156,7 +164,7 @@ def scan(N, B, V, S, ntoy=1000, minbins=1, minexp=0.1, maxmc=MAXMC, seed=1, maxt
     T, off = tables(rb, rs); lp, r = best(N, ri, rj, rb, rs, T, off); q = toys(B, V, S, ri, rj, rb, rs, T, off, ntoy, seed); k = int((q >= lp).sum()); n = ntoy
     if maxtoy and k < 10 and maxtoy > ntoy: k += int((toys(B, V, S, ri, rj, rb, rs, T, off, maxtoy - ntoy, seed + 1) >= lp).sum()); n = maxtoy
     d = dict(lnp=float(lp), p_local=float(np.exp(-lp)), lo=-1, hi=-1, n=0, b=0.0, sb=0.0) if r < 0 else dict(lnp=float(lp), p_local=float(np.exp(-lp)), lo=int(ri[r]), hi=int(rj[r]), n=int(N[ri[r]:rj[r]].sum()), b=float(rb[r]), sb=float(rs[r]))
-    return dict(d, p_global=max(k, 1) / n, p_global_is_limit=k == 0, ntoy=n, nregions=len(ri))
+    return dict(d, p_global=max(k, 1) / n, p_global_is_limit=k == 0, ntoy=n, nregions=len(ri), trials=trials(q))
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 # Variant "samples": the baseline above only knows the simulated events that exist. A sample whose events each stand for many real
@@ -166,11 +174,16 @@ def scan(N, B, V, S, ntoy=1000, minbins=1, minexp=0.1, maxmc=MAXMC, seed=1, maxt
 ZERO = -log(1 - 0.6827)          # 68.27% upper limit on a Poisson mean when no event is seen: 1.148 events
 
 @nb.njit(cache=True)
-def regions_s(C, w, S, mult, minbins, minexp, maxmc):
-    """As regions(), with C[sample, bin] event counts and w[sample] event weights; mult = 2 if the data themselves come from equally sized simulation."""
-    ns, n = C.shape; cN = np.zeros((ns, n + 1)); cS = np.zeros((S.shape[0], n + 1)); W = []; x = 1
+def regions_s(C, w, S, mult, minbins, minexp, maxmc, floor2, Vs, wz):
+    """As regions(), with C[sample, bin] event counts and w[sample] event weights; mult = 2 if the data themselves come from equally sized simulation.
+    floor2: sum over the samples that have no event anywhere in this histogram of (68% upper limit on their yield)^2. Such a sample is
+    absent from every region, and nothing but its event weight is known about what it could contribute.
+    Vs[sample, bin]: sum of squared weights. It is the variance of a sample wherever the sample has events; counts times weight squared
+    would be wrong for samples with negative weights, where few net events can hide many simulated ones.
+    wz[sample]: what one simulated event adds, for the zero-event limit (w is the effective weight, larger when weights have both signs)."""
+    ns, n = C.shape; cN = np.zeros((ns, n + 1)); cV = np.zeros((ns, n + 1)); cS = np.zeros((S.shape[0], n + 1)); W = []; x = 1
     for i in range(n):
-        for s in range(ns): cN[s, i + 1] = cN[s, i] + C[s, i]
+        for s in range(ns): cN[s, i + 1] = cN[s, i] + C[s, i]; cV[s, i + 1] = cV[s, i] + Vs[s, i]
         for k in range(S.shape[0]): cS[k, i + 1] = cS[k, i] + S[k, i]
     while x <= n:
         W.append(x); x = x + 1 if (n <= 60 or x < 4) else (x // 2 * 3 if bin_is_pow2(x) else x // 3 * 4)
@@ -180,8 +193,8 @@ def regions_s(C, w, S, mult, minbins, minexp, maxmc):
         if x < minbins: continue
         for i in range(0, n - x + 1, 1 if n <= 60 else max(1, x // 4)):
             j = i + x; b = v = 0.0
-            for s in range(ns): q = cN[s, j] - cN[s, i]; b += w[s] * q; v += w[s] * w[s] * (q if q > 0 else ZERO * ZERO)
-            v *= mult
+            for s in range(ns): q = cN[s, j] - cN[s, i]; vv = cV[s, j] - cV[s, i]; b += w[s] * q; v += vv if vv > 0 else wz[s] * wz[s] * ZERO * ZERO
+            v = (v + floor2) * mult
             if b < minexp or v > (maxmc * b) ** 2: continue
             for k in range(S.shape[0]): v += (cS[k, j] - cS[k, i]) ** 2
             ri.append(i); rj.append(j); rb.append(b); rs.append(sqrt(v))
@@ -204,28 +217,45 @@ def spread(C, k=10):
     return out
 
 @nb.njit(cache=True)
-def toys_s(D, w, grp, unc, lumi, mult, ri, rj, rb, rs, T, off, ntoy, seed):
-    """Pseudo-experiments: redraw each sample's events, shift cross sections (grp = process of a sample) and luminosity, draw Poisson counts."""
-    np.random.seed(seed); out = np.empty(ntoy); ns, n = D.shape; N = np.empty(n, np.int64); g = np.empty(len(unc))
+def toys_s(D, w, grp, unc, lumi, mult, ri, rj, rb, rs, T, off, ntoy, seed, floor, H):
+    """Pseudo-experiments: redraw each sample's events, shift cross sections (grp = process of a sample) and luminosity, draw Poisson counts.
+    H[source, bin]: detector and theory shape shifts, added with one Gaussian per source. They are part of sigma in every region, so the
+    pseudo-experiments must contain them too (tests/test_scan_shape.py shows what happens otherwise).
+    floor: uncertainty from the samples without any event in the histogram. It is part of sigma in every region, so the pseudo-experiments
+    must contain it too, or they would fluctuate less than sigma says and every small excess in the data would look rare. An absent sample
+    can only add events, and all in one place: one bin, drawn in proportion to the expected yield, gets |Gaussian| x floor."""
+    np.random.seed(seed); out = np.empty(ntoy); ns, n = D.shape; N = np.empty(n, np.int64); g = np.empty(len(unc)); cD = np.zeros(n)
+    for i in range(n):
+        for s in range(ns): cD[i] += w[s] * D[s, i]
+        if i > 0: cD[i] += cD[i - 1]
     for t in range(ntoy):
         L = np.zeros(n); gl = 1 + lumi * np.random.normal()
+        if floor > 0 and cD[n - 1] > 0: L[min(np.searchsorted(cD, np.random.random() * cD[n - 1]), n - 1)] += abs(np.random.normal()) * floor
         for k in range(len(unc)): g[k] = max(1 + unc[k] * np.random.normal(), 0.0) * gl
         for s in range(ns):
             f = mult * w[s] * g[grp[s]]
             for i in range(n):
                 if D[s, i] > 0: L[i] += f * np.random.poisson(D[s, i] / mult)
+        for k in range(H.shape[0]):
+            h = np.random.normal()
+            for i in range(n): L[i] += h * H[k, i]
         for i in range(n): N[i] = np.random.poisson(L[i]) if L[i] > 0 else 0
         out[t] = best(N, ri, rj, rb, rs, T, off)[0]
     return out
 
-def scan_samples(N, C, w, S, grp, unc, lumi, mult=1.0, ntoy=1000, minbins=1, minexp=0.1, maxmc=MAXMC, seed=1, maxtoy=None):
-    N = np.asarray(N, np.int64); S = np.atleast_2d(np.asarray(S, float)) if len(S) else np.zeros((1, len(N)))
-    ri, rj, rb, rs = regions_s(C, w, S, mult, minbins, minexp, maxmc)
+def scan_samples(N, C, w, S, grp, unc, lumi, mult=1.0, ntoy=1000, minbins=1, minexp=0.1, maxmc=MAXMC, seed=1, maxtoy=None, floor2=0.0, Vs=None, wz=None, shape=None):
+    """S: every shift that enters sigma (normalisations and shapes). The pseudo-experiments build the normalisation shifts from grp, unc and lumi; the shape
+    shifts, the last rows of S, must be given again as `shape`."""
+    N = np.asarray(N, np.int64); H = np.zeros((0, len(N))) if shape is None else np.ascontiguousarray(np.asarray(shape, float).reshape(-1, len(N))); S = np.atleast_2d(np.asarray(S, float)) if len(S) else np.zeros((1, len(N)))
+    w = np.asarray(w, float); C = np.ascontiguousarray(C, dtype=np.float64)
+    if Vs is None: Vs = C * (w ** 2)[:, None]
+    if wz is None: wz = w
+    ri, rj, rb, rs = regions_s(C, w, S, mult, minbins, minexp, maxmc, floor2, np.ascontiguousarray(Vs, dtype=np.float64), np.asarray(wz, float))
     if not len(ri): return None
-    T, off = tables(rb, rs); lp, r = best(N, ri, rj, rb, rs, T, off); D = spread(C); q = toys_s(D, w, grp, unc, lumi, mult, ri, rj, rb, rs, T, off, ntoy, seed); k = int((q >= lp).sum()); n = ntoy
-    if maxtoy and k < 10 and maxtoy > ntoy: k += int((toys_s(D, w, grp, unc, lumi, mult, ri, rj, rb, rs, T, off, maxtoy - ntoy, seed + 1) >= lp).sum()); n = maxtoy
+    T, off = tables(rb, rs); lp, r = best(N, ri, rj, rb, rs, T, off); D = spread(C); fl = sqrt(floor2 * mult); q = toys_s(D, w, grp, unc, lumi, mult, ri, rj, rb, rs, T, off, ntoy, seed, fl, H); k = int((q >= lp).sum()); n = ntoy
+    if maxtoy and k < 10 and maxtoy > ntoy: k += int((toys_s(D, w, grp, unc, lumi, mult, ri, rj, rb, rs, T, off, maxtoy - ntoy, seed + 1, fl, H) >= lp).sum()); n = maxtoy
     d = dict(lnp=float(lp), p_local=float(np.exp(-lp)), lo=-1, hi=-1, n=0, b=0.0, sb=0.0) if r < 0 else dict(lnp=float(lp), p_local=float(np.exp(-lp)), lo=int(ri[r]), hi=int(rj[r]), n=int(N[ri[r]:rj[r]].sum()), b=float(rb[r]), sb=float(rs[r]))
-    return dict(d, p_global=max(k, 1) / n, p_global_is_limit=k == 0, ntoy=n, nregions=len(ri))
+    return dict(d, p_global=max(k, 1) / n, p_global_is_limit=k == 0, ntoy=n, nregions=len(ri), trials=trials(q))
 
 @nb.njit(cache=True)
 def asimov(L, ri, rj, rb, rs):

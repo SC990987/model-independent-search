@@ -4,7 +4,7 @@ import multiprocessing as mp
 from mis.store import Store
 O = sys.argv[1]; S = Store(O); edges = [0, 1, 3, 10, 100, 1000, 1e9]; out = {}
 def wmax(a):
-    i, v, tr = a; h = S.hist(i, v, trig=tr, by="sample"); m = h[2].sum(1) > 0; W, V = h[2][m].sum(1), h[3][m].sum(1); return float((V / W).max()), float(h[2].sum())
+    i, v, tr = a; h = S.hist(i, v, trig=tr, by="sample"); m = h[3].sum(1) > 0; return float(S.wevent[m].max()), float(h[2].sum())      # weight of one event of the heaviest sample present (not sum w2 / sum w: wrong with negative weights)
 for m, tr in (("nullt", 1), ("nullst", 1)):
     D = json.load(open(f".cache/tests_scan_{m}_0.json"))
     for k in ("raw_excl stat", "grouped_excl stat", "raw_excl syst", "grouped_excl syst"):

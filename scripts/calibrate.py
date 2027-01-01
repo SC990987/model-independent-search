@@ -68,8 +68,15 @@ T = np.zeros((NT, NM)); me = np.linspace(MLO, MHI, NM + 1); fatq = np.concatenat
 src = [R[(R[:, 0] == H_ZTT) & (R[:, 3] == c), 1] for c in (10, 11, 12)] + [R[(R[:, 0] == H_HTT) & (R[:, 3] == c), 1] for c in (10, 11, 12)]
 src += [W1[(W1[:, 0] >= H_WEM) & (W1[:, 0] <= H_WTP), 1], R[np.isin(R[:, 0], [H_TLM, H_TLP]) & (R[:, 3] == 0), 1], R[R[:, 0] == H_HWW, 1]]
 src += [R[(R[:, 0] == h) & (R[:, 3] == 2), 1] for h in (H_WQQ, H_ZQQ, H_ZBB, H_HBB, H_THAD)] + [fatq[fatq[:, 0] == t, 1] for t in (FV, FB, FT)]
+# chance shapes of the tau-pair labels: mass spectra at real rates of pairs that are no tau pair, from a complete small pass (scripts/tt_chance.py)
+TC = np.load(".cache/calib/tt_chance.npy", allow_pickle=True).item(); T_w = [None] * len(src)
+for c in range(3): src.append(np.exp(TC["lnm"])); T_w.append(np.maximum(TC["pb"][c, 0], 0.0))
+SIG = {len(src) - 3: 5.0, len(src) - 2: 2.0, len(src) - 1: 2.0}      # smoothing in template bins (0.05 in ln m): the two-tau spectrum rests on few heavy QCD events
 for i, v in enumerate(src):
-    h = np.histogram(np.log(np.maximum(v, 1.0)), me)[0].astype(float); s = 1.5 if len(v) > 3000 else 3.0
-    h = gaussian_filter1d(h, s) + 1e-4 * max(h.sum(), 1); T[i] = h / h.sum() / (me[1] - me[0]); rep.setdefault("templates", {})[TPL[i]] = dict(entries=len(v), median=float(np.median(v)) if len(v) else None)
-json.dump(dict(_source="derived from 2018 simulation by scripts/calibrate.py from the samples in 'inputs'", inputs=list(D), lowptel_id_cut=cut, report=rep, res_scale=ks.tolist(), mass_shift=ds.tolist(), chance_lnx_density=F.tolist(), lnm_templates=T.tolist()), open("config/shapes_2018.json", "w"))
+    wv = T_w[i] if i < len(T_w) else None
+    h = np.histogram(np.log(np.maximum(v, 1.0)), me, weights=wv)[0].astype(float); s = SIG.get(i, 1.5 if len(v) > 3000 else 3.0)
+    h = gaussian_filter1d(h, s) + 1e-4 * max(h.sum(), 1); T[i] = h / h.sum() / (me[1] - me[0]); rep.setdefault("templates", {})[TPL[i]] = dict(entries=len(v), median=float(np.median(v)) if len(v) else None) if wv is None else dict(source=TC["source"], simulated_pairs=int(TC["n"][i - len(src) + 3, 0].sum()), rate_pb=float(wv.sum()), median=float(v[np.searchsorted(np.cumsum(wv), wv.sum() / 2)]))
+old = json.load(open("config/shapes_2018.json")) if os.path.exists("config/shapes_2018.json") else {}
+if "tt_cond" in old: print("kept the key tt_cond (scripts/tt_cond.py); rerun scripts/tt_cond.py build if the objects changed")
+json.dump(dict(**({"tt_cond": old["tt_cond"]} if "tt_cond" in old else {}), _source="derived from 2018 simulation by scripts/calibrate.py from the samples in 'inputs'", inputs=list(D), lowptel_id_cut=cut, report=rep, res_scale=ks.tolist(), mass_shift=ds.tolist(), chance_lnx_density=F.tolist(), lnm_templates=T.tolist()), open("config/shapes_2018.json", "w"))
 print(json.dumps(rep["lowpt_electron"])); [print(f"{k:12s}", v) for k, v in fit.items()]; print(rep["chance"]); [print(f"{k:14s}", v) for k, v in rep["templates"].items()]

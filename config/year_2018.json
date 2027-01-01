@@ -1,6 +1,7 @@
 {
  "year": "2018",
- "lumi_fb": 59.7, "lumi_unc": 0.025,
+ "lumi_fb": 59.7,
+ "lumi_unc": 0.025,
  "lumi_source": "59.7 fb-1: arXiv:2110.04836 Sec. 1 and arXiv:2112.13769; 2.5%: CMS-PAS-LUM-18-002 abstract",
  "corrections": {
   "btag": "/cvmfs/cms-griddata.cern.ch/cat/metadata/BTV/Run2-2018-UL-NanoAODv9/latest/btagging.json.gz",
@@ -12,47 +13,518 @@
   "fatjer": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/fatJet_jerc.json.gz",
   "fatjer_name": "Summer19UL18_JRV3_MC_PtResolution_AK8PFPuppi",
   "pu": "/cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run2-2018-UL-NanoAODv9/latest/puWeights.json.gz",
-  "pu_name": "Collisions18_UltraLegacy_goldenJSON"
+  "pu_name": "Collisions18_UltraLegacy_goldenJSON",
+  "mu_z": "/cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run2-2018-UL-NanoAODv9/latest/muon_Z.json.gz",
+  "mu_jpsi": "/cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run2-2018-UL-NanoAODv9/latest/muon_JPsi.json.gz",
+  "el": "/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run2-2018-UL-NanoAODv9/latest/electron.json.gz",
+  "pho": "/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run2-2018-UL-NanoAODv9/latest/photon.json.gz",
+  "tau": "/cvmfs/cms-griddata.cern.ch/cat/metadata/TAU/Run2-2018-UL-NanoAODv9/latest/tau.json.gz",
+  "met": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/met.json.gz",
+  "veto": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/jetvetomaps.json.gz",
+  "jes_name": "Summer19UL18_V5_MC_Total_AK4PFchs",
+  "jersf_name": "Summer19UL18_JRV3_MC_ScaleFactor_AK4PFchs",
+  "jerun_name": "Summer19UL18_JRV3_MC_SFUncertainty_AK4PFchs",
+  "fatjes_name": "Summer19UL18_V5_MC_Total_AK8PFPuppi",
+  "fatjersf_name": "Summer19UL18_JRV3_MC_ScaleFactor_AK8PFPuppi",
+  "fatjerun_name": "Summer19UL18_JRV3_MC_SFUncertainty_AK8PFPuppi",
+  "veto_name": "Summer19UL18_V1"
  },
  "wp": {
   "_source": "read at run time from the correction files above; names of the working points used are listed here",
-  "btag": "M", "ctag": "M", "xbb": "M", "vqq": "1p0", "top": "0p5"
+  "btag": "M",
+  "ctag": "M",
+  "xbb": "M",
+  "vqq": "1p0",
+  "top": "0p5"
  },
  "wp_missing": {
   "LowPtElectron_ID": "MISSING: no published NanoAODv9 working point found. The threshold is derived from simulation by scripts/calibrate.py and stored in config/shapes_2018.json with its measured efficiency and misidentification rate."
  },
  "objects": {
   "_source": "analysis choices, except met_object (100 GeV, MUSiC arXiv:2010.02984 Sec. 4) and cleaning order (MUSiC Sec. 4, extended with taus and large-radius jets)",
-  "mu_pt": 3.0, "mu_eta": 2.4, "mu_iso": 0.15,
-  "el_pt": 5.0, "el_eta": 2.5, "lowptel_pt": 1.0,
+  "mu_pt": 3.0,
+  "mu_eta": 2.4,
+  "mu_iso": 0.15,
+  "el_pt": 5.0,
+  "el_eta": 2.5,
+  "lowptel_pt": 1.0,
   "softpair_mmax": 12.0,
-  "tau_pt": 20.0, "tau_eta": 2.3, "tau_vsjet": 16, "tau_vse": 2, "tau_vsmu": 8, "tau_dms": [0, 1, 10, 11],
-  "btau_pt": 40.0, "btau_eta": 2.3, "btau_iso_bit": 16,
-  "pho_pt": 20.0, "pho_eta": 2.5,
-  "jet_pt": 30.0, "jet_eta": 2.5, "fwd_eta": 4.7,
-  "fat_pt": 200.0, "fat_eta": 2.4, "fat_msd": 40.0,
-  "met_object": 100.0, "met_w": 30.0,
-  "dr_clean": 0.4, "dr_fat": 0.8
+  "tau_pt": 20.0,
+  "tau_eta": 2.3,
+  "tau_vsjet": 16,
+  "tau_vse": 2,
+  "tau_vsmu": 8,
+  "tau_dms": [
+   0,
+   1,
+   10,
+   11
+  ],
+  "btau_pt": 40.0,
+  "btau_eta": 2.3,
+  "btau_iso_bit": 16,
+  "pho_pt": 20.0,
+  "pho_eta": 2.5,
+  "jet_pt": 30.0,
+  "jet_eta": 2.5,
+  "fwd_eta": 4.7,
+  "fat_pt": 200.0,
+  "fat_eta": 2.4,
+  "fat_msd": 40.0,
+  "met_object": 100.0,
+  "met_w": 30.0,
+  "dr_clean": 0.4,
+  "dr_fat": 0.8,
+  "fsr_drovert2": 0.012,
+  "fsr_iso": 1.8,
+  "_source_fsr": "FSR photon selection of the CMS H->4l analyses, arXiv:1706.09936 Sec. 4 (read 2026-12-30): PF photons with pT > 2 GeV, |eta| < 2.4, relative isolation < 1.8, dR(photon, lepton)/pT^2 < 0.012 GeV^-2 and dR < 0.5; the photon with the lowest dR/pT^2 of each lepton is kept and taken out of the isolation sums. Differences here: dR < 0.4 instead of 0.5 (0.4 is the muon isolation cone and the distance inside which photon objects are removed next to a lepton, so no photon is used twice); muons only, because NanoAODv9 provides FSR photons for muons only (FsrPhoton_muonIdx).",
+  "el_sideband_id": {
+   "_source": "measured in simulated QCD: where the control triggers (CaloIdM_TrackIdM) lose half of their efficiency for failing electrons, scripts/electron_trigger_id.py; no published values found",
+   "sieie": [
+    0.013,
+    0.034
+   ],
+   "hoe": [
+    0.11,
+    0.11
+   ],
+   "einvp_min": [
+    -0.06,
+    -0.03
+   ]
+  }
  },
  "triggers": {
-  "_source": "path names present in NanoAODv9 2018 simulation; that each path was unprescaled in 2018 is NOT verified (needs brilcalc, data phase)",
-  "SingleMu": ["IsoMu24", "Mu50"],
-  "SingleEl": ["Ele32_WPTight_Gsf", "Ele115_CaloIdVT_GsfTrkIdT"],
-  "DoubleMu": ["Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_Mass3p8", "TripleMu_12_10_5"],
-  "DoubleEl": ["Ele23_Ele12_CaloIdL_TrackIdL_IsoVL"],
-  "MuEl": ["Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL", "Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ"],
-  "Quarkonia": ["Dimuon25_Jpsi", "Dimuon20_Jpsi_Barrel_Seagulls", "DoubleMu4_3_Jpsi", "Dimuon12_Upsilon_y1p4", "Dimuon18_PsiPrime"],
-  "Photon": ["Photon200", "Diphoton30_22_R9Id_OR_IsoCaloId_AND_HE_R9Id_Mass90"],
-  "Tau": ["DoubleMediumChargedIsoPFTauHPS35_Trk1_eta2p1_Reg"],
-  "Jet": ["PFHT1050", "PFJet500", "AK8PFJet400_TrimMass30", "AK8PFJet500"],
-  "MET": ["PFMET120_PFMHT120_IDTight"]
+  "_source": "paths: never prescaled in 16 runs over the whole of 2018 (scripts/prescales.py, brilcalc); DoubleMu4_3_Jpsi was removed because it had a prescale of 10 all year; minima: 95% of the plateau in simulation (scripts/trigger_turnon.py); lumi: luminosity fraction from run 315974, where the path entered the menu (brilcalc)",
+  "single_mu": "IsoMu24",
+  "order": [
+   "SingleMuon",
+   "EGamma",
+   "DoubleMuon",
+   "MuonEG",
+   "Tau",
+   "Charmonium",
+   "MuOnia",
+   "JetHT",
+   "MET"
+  ],
+  "paths": {
+   "IsoMu24": {
+    "pd": "SingleMuon",
+    "need": [
+     [
+      "mu",
+      1,
+      26.0
+     ]
+    ]
+   },
+   "Mu50": {
+    "pd": "SingleMuon",
+    "need": [
+     [
+      "mu",
+      1,
+      52.0
+     ]
+    ]
+   },
+   "Ele32_WPTight_Gsf": {
+    "pd": "EGamma",
+    "need": [
+     [
+      "el",
+      1,
+      43.0
+     ]
+    ]
+   },
+   "Ele115_CaloIdVT_GsfTrkIdT": {
+    "pd": "EGamma",
+    "need": [
+     [
+      "el",
+      1,
+      140.0
+     ]
+    ]
+   },
+   "Ele23_Ele12_CaloIdL_TrackIdL_IsoVL": {
+    "pd": "EGamma",
+    "need": [
+     [
+      "el",
+      1,
+      29.0
+     ],
+     [
+      "el",
+      2,
+      20.0
+     ]
+    ]
+   },
+   "Photon200": {
+    "pd": "EGamma",
+    "need": [
+     [
+      "gam",
+      1,
+      240.0
+     ]
+    ]
+   },
+   "Diphoton30_22_R9Id_OR_IsoCaloId_AND_HE_R9Id_Mass90": {
+    "pd": "EGamma",
+    "need": [
+     [
+      "gam",
+      1,
+      60.0
+     ],
+     [
+      "gam",
+      2,
+      47.0
+     ]
+    ]
+   },
+   "Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_Mass3p8": {
+    "pd": "DoubleMuon",
+    "need": [
+     [
+      "mu",
+      1,
+      20.0
+     ],
+     [
+      "mu",
+      2,
+      12.0
+     ]
+    ]
+   },
+   "TripleMu_12_10_5": {
+    "pd": "DoubleMuon",
+    "need": [
+     [
+      "mu",
+      1,
+      12.0
+     ],
+     [
+      "mu",
+      2,
+      11.0
+     ],
+     [
+      "mu",
+      3,
+      8.0
+     ]
+    ]
+   },
+   "Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL": {
+    "pd": "MuonEG",
+    "need": [
+     [
+      "mu",
+      1,
+      26.0
+     ],
+     [
+      "el",
+      1,
+      19.0
+     ]
+    ]
+   },
+   "Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ": {
+    "pd": "MuonEG",
+    "need": [
+     [
+      "mu",
+      1,
+      11.0
+     ],
+     [
+      "el",
+      1,
+      33.0
+     ]
+    ]
+   },
+   "Dimuon25_Jpsi": {
+    "pd": "Charmonium",
+    "need": [
+     [
+      "mumu",
+      [
+       2.9,
+       3.3
+      ],
+      26.0
+     ]
+    ]
+   },
+   "Dimuon20_Jpsi_Barrel_Seagulls": {
+    "pd": "Charmonium",
+    "need": [
+     [
+      "mumu",
+      [
+       2.9,
+       3.3
+      ],
+      22.0
+     ]
+    ]
+   },
+   "Dimuon18_PsiPrime": {
+    "pd": "Charmonium",
+    "need": [
+     [
+      "mumu",
+      [
+       3.35,
+       4.05
+      ],
+      19.0
+     ]
+    ]
+   },
+   "Dimuon12_Upsilon_y1p4": {
+    "pd": "MuOnia",
+    "need": [
+     [
+      "mumu",
+      [
+       8.5,
+       11.5
+      ],
+      14.0
+     ]
+    ],
+    "lumi": 0.9114
+   },
+   "Dimuon24_Upsilon_noCorrL1": {
+    "pd": "MuOnia",
+    "need": [
+     [
+      "mumu",
+      [
+       8.5,
+       11.5
+      ],
+      24.0
+     ]
+    ]
+   },
+   "DoubleMediumChargedIsoPFTauHPS35_Trk1_eta2p1_Reg": {
+    "pd": "Tau",
+    "need": [
+     [
+      "tau",
+      1,
+      58.0
+     ],
+     [
+      "tau",
+      2,
+      50.0
+     ]
+    ]
+   },
+   "PFHT1050": {
+    "pd": "JetHT",
+    "need": [
+     [
+      "ht",
+      1,
+      1195.0
+     ]
+    ]
+   },
+   "PFJet500": {
+    "pd": "JetHT",
+    "need": [
+     [
+      "jet",
+      1,
+      580.0
+     ]
+    ]
+   },
+   "AK8PFJet500": {
+    "pd": "JetHT",
+    "need": [
+     [
+      "fat",
+      1,
+      590.0
+     ]
+    ]
+   },
+   "AK8PFJet400_TrimMass30": {
+    "pd": "JetHT",
+    "need": [
+     [
+      "fat",
+      1,
+      510.0
+     ]
+    ]
+   },
+   "PFMET120_PFMHT120_IDTight": {
+    "pd": "MET",
+    "need": [
+     [
+      "met",
+      1,
+      210.0
+     ]
+    ]
+   }
+  }
  },
  "pdg": {
   "_source": "PDG 2024 mass_width_2024.txt and Summary Listings (branching fractions)",
-  "Jpsi": [3.0969, 9.26e-05], "Psi2S": [3.686097, 2.93e-04],
-  "Ups1S": [9.4604, 5.40e-05], "Ups2S": [10.0234, 3.20e-05], "Ups3S": [10.3551, 2.03e-05],
-  "Z": [91.188, 2.4955], "W": [80.369, 2.08], "H": [125.20, 0.0037], "t": [172.57, 1.42],
-  "tau": [1.77693, 0.0], "mu": [0.1056583755, 0.0], "e": [0.00051099895, 0.0],
-  "BR_W_lnu": 0.1086, "BR_W_had": 0.6741
+  "Jpsi": [
+   3.0969,
+   9.26e-05
+  ],
+  "Psi2S": [
+   3.686097,
+   0.000293
+  ],
+  "Ups1S": [
+   9.4604,
+   5.4e-05
+  ],
+  "Ups2S": [
+   10.0234,
+   3.2e-05
+  ],
+  "Ups3S": [
+   10.3551,
+   2.03e-05
+  ],
+  "Z": [
+   91.188,
+   2.4955
+  ],
+  "W": [
+   80.369,
+   2.08
+  ],
+  "H": [
+   125.2,
+   0.0037
+  ],
+  "t": [
+   172.57,
+   1.42
+  ],
+  "tau": [
+   1.77693,
+   0.0
+  ],
+  "mu": [
+   0.1056583755,
+   0.0
+  ],
+  "e": [
+   0.00051099895,
+   0.0
+  ],
+  "BR_W_lnu": 0.1086,
+  "BR_W_had": 0.6741
+ },
+ "met_filters": {
+  "_source": "CMS JetMET recommendation for UL 2017/2018 data and simulation (TWiki MissingETOptionalFiltersRun2; the page needs a CMS login and was NOT re-read in the audit of 2026-12-30: the list is from memory of that page and must be confirmed by the owner). All nine branches exist in NanoAODv9.",
+  "flags": [
+   "goodVertices",
+   "globalSuperTightHalo2016Filter",
+   "HBHENoiseFilter",
+   "HBHENoiseIsoFilter",
+   "EcalDeadCellTriggerPrimitiveFilter",
+   "BadPFMuonFilter",
+   "BadPFMuonDzFilter",
+   "eeBadScFilter",
+   "ecalBadCalibFilter"
+  ]
+ },
+ "hem": {
+  "_source": "luminosity fraction: brilcalc, runs of the Legacy 2018 certification, PHYSICS normtag: 38,588 of 59,561 /pb recorded from run 319077 (start of the HCAL HEM15/16 failure)",
+  "first_run": 319077,
+  "fraction": 0.6479
+ },
+ "certified_runs": "/cvmfs/cms-griddata.cern.ch/cat/metadata/DC/Collisions18/latest/13TeV/Legacy_2018/Cert_314472-325175_13TeV_Legacy2018_Collisions18_JSON.txt",
+ "forced_decays": {"_source": "J/psi sample: '443:onMode = off', '443:onIfMatch = 13 -13' (generator settings stored in its MiniAOD); branching fraction PDG 2024, 5.961(33)%. See mis/overlap.py: forced", "JpsiPrompt": {"pdg": 443, "daughter": 13, "br": 0.05961}},
+ "stitch": {
+  "DY_M50": {
+   "_source": "lumi: effective luminosity in 1/fb, events x (1-2f)^2 / cross section; events: DAS; f and cross sections: GenXSecAnalyzer (f of the 0-50 GeV range: 300,000 events of the NanoAOD)",
+   "name": "DYJetsToLL_M-50_joined",
+   "inclusive": "DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8",
+   "samples": {
+    "DYJetsToLL_0J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 10.8971,
+     "np": 0
+    },
+    "DYJetsToLL_1J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 21.4907,
+     "np": 1
+    },
+    "DYJetsToLL_2J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 11.7244,
+     "np": 2
+    },
+    "DYJetsToLL_LHEFilterPtZ-0To50_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 8.5967,
+     "pt": [
+      0.0,
+      50.0
+     ]
+    },
+    "DYJetsToLL_LHEFilterPtZ-100To250_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 133.7489,
+     "pt": [
+      100.0,
+      250.0
+     ]
+    },
+    "DYJetsToLL_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 1142.1076,
+     "pt": [
+      250.0,
+      400.0
+     ]
+    },
+    "DYJetsToLL_LHEFilterPtZ-400To650_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 1499.2609,
+     "pt": [
+      400.0,
+      650.0
+     ]
+    },
+    "DYJetsToLL_LHEFilterPtZ-50To100_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 53.0618,
+     "pt": [
+      50.0,
+      100.0
+     ]
+    },
+    "DYJetsToLL_LHEFilterPtZ-650ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 18116.9553,
+     "pt": [
+      650.0,
+      1000000000.0
+     ]
+    },
+    "DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+     "lumi": 13.7142
+    }
+   }
+  }
  }
 }

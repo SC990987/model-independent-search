@@ -8,7 +8,8 @@ from mis.scan import WTRUST
 S = Store(sys.argv[1]); I = S.index; key = {(int(l), int(a), int(b)): i for i, (l, a, b) in enumerate(zip(I["layer"], I["a"], I["b"])) if l in (0, 1)}
 def heavy(h):
     if h is None: return 0.0
-    w = h[2].sum(1); v = h[3].sum(1); m = w > 0; return float((v[m] / w[m]).max() * 2) if m.any() else 0.0      # x2: one half stands for all events
+    m = h[3].sum(1) > 0; return float(2 * S.wevent[m].max()) if m.any() else 0.0      # what one event of the heaviest sample present stands for when one half stands for all events
+    # (until the audit: 2 * sum w2 / sum w of a half that Store.hist had already scaled by two, so every weight was doubled, and inflated further by negative weights)
 def one(a):
     i, v = a; j = key.get((int(I["layer"][i]) - 2, int(I["a"][i]), int(I["b"][i])))
     return heavy(S.hist(i, v, half=0, trig=1, by="sample")), heavy(S.hist(j, v, half=1, trig=1, by="sample")) if j is not None else np.nan, heavy(S.hist(i, v, half=1, by="sample"))

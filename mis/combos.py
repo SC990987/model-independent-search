@@ -9,7 +9,7 @@ CSH, CFM = (np.arange(NC) * CB).astype(np.uint64), np.full(NC, CMAX, np.uint64) 
 VAR = ["ST", "M", "MET", "yield"]
 LMIN, DL = np.log(0.2), 0.01                                        # 1% bins in ln(x) from 0.2 GeV
 NBIN = 1200
-# small key: bin(11) | var(2)<<11 | half(1)<<13 | trig(1)<<14 | grouped(1)<<15 | exclusive(1)<<16
+# small key: bin(11) | var(2)<<11 | half(1)<<13 | trig(1)<<14 | grouped(1)<<15 | exclusive(1)<<16 | not real(1)<<17 | sideband prediction(1)<<18
 
 @nb.njit(cache=True, inline="always")
 def contains(E, C):
@@ -57,8 +57,8 @@ def _hash(a, b, c):
     h ^= h >> U(31); h *= U(0xBF58476D1CE4E5B9); h ^= h >> U(29)
     return h
 
-def new_table(n=1 << 20):
-    return np.zeros((n, 3), np.uint64), np.zeros((n, 3)), np.zeros(n, np.bool_), np.zeros(1, np.int64)
+def new_table(n=1 << 20, ncol=3, dtype=np.float64):
+    return np.zeros((n, 3), np.uint64), np.zeros((n, ncol), dtype), np.zeros(n, np.bool_), np.zeros(1, np.int64)
 
 @nb.njit(cache=True)
 def add(K, V, used, cnt, a, b, c, w):
@@ -69,6 +69,17 @@ def add(K, V, used, cnt, a, b, c, w):
     else:
         used[h] = True; K[h, 0] = a; K[h, 1] = b; K[h, 2] = c; cnt[0] += 1
     V[h, 0] += w; V[h, 1] += w * w; V[h, 2] += 1
+
+@nb.njit(cache=True)
+def addv(K, V, used, cnt, a, b, c, ws, c0):
+    """Add the values ws to the columns c0, c0+1, ... of the row with key (a, b, c)."""
+    mask = U(len(used) - 1); h = _hash(a, b, c) & mask
+    while used[h]:
+        if K[h, 0] == a and K[h, 1] == b and K[h, 2] == c: break
+        h = (h + U(1)) & mask
+    else:
+        used[h] = True; K[h, 0] = a; K[h, 1] = b; K[h, 2] = c; cnt[0] += 1
+    for q in range(len(ws)): V[h, c0 + q] += ws[q]
 
 @nb.njit(cache=True)
 def rehash(K, V, used, K2, V2, u2, cnt2):
@@ -84,7 +95,7 @@ def grow(T, need):
     n = len(T[2]); want = n
     while 2 * (T[3][0] + need) > want: want *= 2
     if want == n: return T
-    T2 = new_table(want); rehash(*T[:3], T2[0], T2[1], T2[2], T2[3]); return T2
+    T2 = new_table(want, T[1].shape[1], T[1].dtype); rehash(*T[:3], T2[0], T2[1], T2[2], T2[3]); return T2
 
 @nb.njit(cache=True)
 def fill_objects(oX, oN, E_b, E_c, w, small0, coarse_types, K, V, used, cnt, needc):

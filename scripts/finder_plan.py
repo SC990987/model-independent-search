@@ -14,7 +14,7 @@ def one(i):
     for v in ("ST", "M", "MET"):
         h = S.hist(int(i), v, trig=1, by="sample")
         if h is None: continue
-        B = np.maximum(h[2].sum(0), 0); V = h[3].sum(0); w = heaviest(h[2], h[3]); y = max(y, float(B.sum())); wm = max(wm, w); n += 1
+        B = np.maximum(h[2].sum(0), 0); V = h[3].sum(0); w = heaviest(h[3], S.wevent); y = max(y, float(B.sum())); wm = max(wm, w); n += 1
         s = len(R.regions(B, V, np.zeros((1, len(B))), 3 if v != "M" else 1, 0.1, R.MAXMC)[0]) > 0; scannable += s; light += w <= WTRUST; ok += s and w <= WTRUST
     return int(i), y, wm, n, scannable, light, ok
 def peak(i):

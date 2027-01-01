@@ -22,6 +22,14 @@ HYP = ["Jpsi(ee)", "Jpsi(mm)", "psi2S(ee)", "psi2S(mm)", "Ups(ee)", "Ups(mm)", "
 NC, CB = 27, 2
 # labels that contain a jet: they need a minimum score (config/shapes_<year>.json, scripts/min_score.py)
 JETHYP = (H_ZQQ, H_ZBB, H_WQQ, H_TLM, H_TLP, H_THAD, H_HBB)
+# Working-point slots. A label whose mass shape is broad (jets or neutrinos) gets a minimum score; the tau-pair labels get one per channel
+# (two hadronic taus / lepton + hadronic tau / e mu), because their backgrounds differ by orders of magnitude. Slot = label index, except
+# for the lepton+tau and e-mu channels of Z(tautau) and H(tautau), which use the four extra slots.
+NK = NC + 4
+SLOT_NAME = HYP + ["Z(tautau) l+tau", "Z(tautau) e+mu", "H(tautau) l+tau", "H(tautau) e+mu"]
+SLOT_HYP = np.array(list(range(NC)) + [H_ZTT, H_ZTT, H_HTT, H_HTT])
+WPHYP = JETHYP + (H_ZTT, H_HTT, H_WEM, H_WEP, H_WMM, H_WMP, H_WTM, H_WTP, H_HWW)       # labels with a working point
+WPSLOT = tuple(k for k in range(NK) if SLOT_HYP[k] in WPHYP)
 # truth particle behind each hypothesis (PDG id)
 HYP_PDG = np.array([443, 443, 100443, 100443, 553, 553, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 6, 6, 6, 25, 25, 25, 25, 25, 25])
 

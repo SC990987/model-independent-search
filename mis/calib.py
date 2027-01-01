@@ -9,7 +9,8 @@ U = np.uint64
 
 @nb.njit(cache=True)
 def collect(off, typ, X, iso, met, gen, metmin):
-    """Rows (hyp, m, sigma, code) for truth-matched compounds. code: 0 resolved pair/quad mass, 1 mT with MET, 2 merged jet mass."""
+    """Rows (hyp, m, sigma, code) for truth-matched compounds. code: 0 resolved pair/quad mass, 1 mT with MET, 2 merged jet mass,
+    10/11/12 tau pair (two hadronic, lepton + hadronic, e mu); for tau pairs the third column is pT1 x pT2, not a resolution."""
     goff, pdg, mom, flags, gpt, geta, gphi, voff, vmom, vX = gen; out = []; H = np.empty(40, np.int64); NL = np.empty(40, np.int64); LV = np.empty((40, ML, 5))
     fat = []; one = U(1)
     for i in range(len(off) - 1):
@@ -37,7 +38,8 @@ def collect(off, typ, X, iso, met, gen, metmin):
                         if typ[idx[z]] == JB: ib = idx[z]
                     s = 0.5 * m * np.sqrt(X[ib, 5] ** 2 + 0.5 * (r2 - X[ib, 5] ** 2))
                 c = 0.0
-                if h in (H_ZTT, H_HTT): f0, f1 = typ[idx[0]] // 2, typ[idx[1]] // 2; c = 10.0 if (f0 == 2 and f1 == 2) else (11.0 if (f0 == 2 or f1 == 2) else 12.0)
+                if h in (H_ZTT, H_HTT):         # tau pairs: channel in the code, and pT1 x pT2 in place of the resolution (scripts/tt_cond.py)
+                    f0, f1 = typ[idx[0]] // 2, typ[idx[1]] // 2; c = 10.0 if (f0 == 2 and f1 == 2) else (11.0 if (f0 == 2 or f1 == 2) else 12.0); s = X[idx[0], 0] * X[idx[1], 0]
                 out.append((float(h), m, s, c))
         for r in range(a, min(b, a + 62)):
             if FV <= typ[r] <= FT and not (usedfat >> U(r - a)) & one: fat.append((float(typ[r]), X[r, 3]))

@@ -23,6 +23,102 @@
   "rel_unc": null,
   "source": "MISSING: MiniAOD not readable (tape only) and no published value found"
  },
+ "DYJetsToLL_0J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 5125.0,
+  "genxsec_stat": 5.853,
+  "filter_counts": [
+   "681584",
+   "681584"
+  ],
+  "xsec_pb": 5125.0,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_1J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 957.3,
+  "genxsec_stat": 3.586,
+  "filter_counts": [
+   "381164",
+   "381164"
+  ],
+  "xsec_pb": 957.3,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_2J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 357.6,
+  "genxsec_stat": 2.266,
+  "filter_counts": [
+   "357873",
+   "357873"
+  ],
+  "xsec_pb": 357.6,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_LHEFilterPtZ-0To50_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": null,
+  "genxsec_stat": null,
+  "filter_counts": null,
+  "xsec_pb": 5936.42257,
+  "rel_unc": 0.1,
+  "source": "inclusive sample minus the other five pT(Z) ranges, all GenXSecAnalyzer; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_LHEFilterPtZ-100To250_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 96.09,
+  "genxsec_stat": 0.4574,
+  "filter_counts": [
+   "247334",
+   "662582"
+  ],
+  "xsec_pb": 96.09,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 3.737,
+  "genxsec_stat": 0.01913,
+  "filter_counts": [
+   "178109",
+   "335592"
+  ],
+  "xsec_pb": 3.737,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_LHEFilterPtZ-400To650_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 0.5032,
+  "genxsec_stat": 0.001829,
+  "filter_counts": [
+   "308201",
+   "478985"
+  ],
+  "xsec_pb": 0.5032,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_LHEFilterPtZ-50To100_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 397.2,
+  "genxsec_stat": 1.573,
+  "filter_counts": [
+   "347185",
+   "1.21046e+06"
+  ],
+  "xsec_pb": 397.2,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
+ "DYJetsToLL_LHEFilterPtZ-650ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
+  "genxsec_pb": 0.04723,
+  "genxsec_stat": 0.0002143,
+  "filter_counts": [
+   "173063",
+   "273285"
+  ],
+  "xsec_pb": 0.04723,
+  "rel_unc": 0.1,
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+ },
  "DYJetsToLL_M-10to50_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 20500.0,
   "genxsec_stat": 42.69,
@@ -32,7 +128,7 @@
   ],
   "xsec_pb": 20500.0,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_M-4to50_HT-100to200_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 190.4,
@@ -43,7 +139,7 @@
   ],
   "xsec_pb": 190.4,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "DYJetsToLL_M-4to50_HT-200to400_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 42.7,
@@ -54,7 +150,7 @@
   ],
   "xsec_pb": 42.7,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "DYJetsToLL_M-4to50_HT-400to600_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 4.083,
@@ -65,7 +161,7 @@
   ],
   "xsec_pb": 4.083,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "DYJetsToLL_M-4to50_HT-600toInf_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 1.203,
@@ -76,7 +172,7 @@
   ],
   "xsec_pb": 1.203,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "DYJetsToLL_M-4to50_HT-70to100_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 316.9,
@@ -87,7 +183,7 @@
   ],
   "xsec_pb": 316.9,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 6434.0,
@@ -98,7 +194,7 @@
   ],
   "xsec_pb": 6434.0,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DiPhotonJetsBox_M40_80-sherpa": {
   "genxsec_pb": 306.8,
@@ -109,7 +205,7 @@
   ],
   "xsec_pb": 306.8,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "DiPhotonJetsBox_MGG-80toInf_13TeV-sherpa": {
   "genxsec_pb": 84.67,
@@ -120,7 +216,7 @@
   ],
   "xsec_pb": 84.67,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "GJets_DR-0p4_HT-100To200_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 5033.0,
@@ -131,7 +227,7 @@
   ],
   "xsec_pb": 5033.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "GJets_DR-0p4_HT-200To400_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 1128.0,
@@ -142,7 +238,7 @@
   ],
   "xsec_pb": 1128.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "GJets_DR-0p4_HT-400To600_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 126.2,
@@ -153,7 +249,7 @@
   ],
   "xsec_pb": 126.2,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "GJets_DR-0p4_HT-40To100_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 15620.0,
@@ -164,7 +260,7 @@
   ],
   "xsec_pb": 15620.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "GJets_DR-0p4_HT-600ToInf_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 41.33,
@@ -175,7 +271,7 @@
   ],
   "xsec_pb": 41.33,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "GluGluHToBB_M-125_TuneCP5_MINLO_NNLOPS_13TeV-powheg-pythia8": {
   "genxsec_pb": 28.08,
@@ -257,7 +353,7 @@
   ],
   "xsec_pb": 0.0055964,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo2e2nu_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 17.73,
@@ -268,7 +364,7 @@
   ],
   "xsec_pb": 0.030140999999999998,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo2e2tau_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 3.294,
@@ -279,7 +375,7 @@
   ],
   "xsec_pb": 0.0055998,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo2mu2nu_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 17.73,
@@ -290,7 +386,7 @@
   ],
   "xsec_pb": 0.030140999999999998,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo2mu2tau_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 3.294,
@@ -301,7 +397,7 @@
   ],
   "xsec_pb": 0.0055998,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo4e_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 1.619,
@@ -312,7 +408,7 @@
   ],
   "xsec_pb": 0.0027523,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo4mu_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 1.608,
@@ -323,7 +419,7 @@
   ],
   "xsec_pb": 0.0027336,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "GluGluToContinToZZTo4tau_TuneCP5_13TeV-mcfm701-pythia8": {
   "genxsec_pb": 1.626,
@@ -334,7 +430,7 @@
   ],
   "xsec_pb": 0.0027641999999999996,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; fb->pb unit correction (MCFM manual); K=1.7 (arXiv:2009.01186)"
  },
  "JpsiToMuMu_JpsiPt8_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 877800.0,
@@ -343,9 +439,9 @@
    "1.26354e+06",
    "2.39706e+08"
   ],
-  "xsec_pb": 877800.0,
+  "xsec_pb": 52325.658,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; x B(mu mu) = 0.05961 (PDG 2024), not contained in the generator's cross section"
  },
  "QCD_HT1000to1500_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 1126.0,
@@ -356,7 +452,7 @@
   ],
   "xsec_pb": 1126.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT100to200_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 23600000.0,
@@ -367,7 +463,7 @@
   ],
   "xsec_pb": 23600000.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT1500to2000_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 108.2,
@@ -378,7 +474,7 @@
   ],
   "xsec_pb": 108.2,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT2000toInf_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 21.9,
@@ -389,7 +485,7 @@
   ],
   "xsec_pb": 21.9,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT200to300_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 1545000.0,
@@ -400,7 +496,7 @@
   ],
   "xsec_pb": 1545000.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT300to500_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 324700.0,
@@ -411,7 +507,7 @@
   ],
   "xsec_pb": 324700.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT500to700_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 30420.0,
@@ -422,7 +518,7 @@
   ],
   "xsec_pb": 30420.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT50to100_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 186000000.0,
@@ -433,7 +529,7 @@
   ],
   "xsec_pb": 186000000.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_HT700to1000_TuneCP5_PSWeights_13TeV-madgraph-pythia8": {
   "genxsec_pb": 6434.0,
@@ -444,7 +540,7 @@
   ],
   "xsec_pb": 6434.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-1000_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 1.078,
@@ -455,7 +551,7 @@
   ],
   "xsec_pb": 1.078,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-120To170_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 21180.0,
@@ -466,7 +562,7 @@
   ],
   "xsec_pb": 21180.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 2804000.0,
@@ -477,7 +573,7 @@
   ],
   "xsec_pb": 2804000.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-170To300_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 7013.0,
@@ -488,7 +584,7 @@
   ],
   "xsec_pb": 7013.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-20To30_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 2525000.0,
@@ -499,7 +595,7 @@
   ],
   "xsec_pb": 2525000.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-300To470_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 620.0,
@@ -510,7 +606,7 @@
   ],
   "xsec_pb": 620.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-30To50_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 1365000.0,
@@ -521,7 +617,7 @@
   ],
   "xsec_pb": 1365000.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-470To600_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 59.11,
@@ -532,7 +628,7 @@
   ],
   "xsec_pb": 59.11,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-50To80_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 377600.0,
@@ -543,7 +639,7 @@
   ],
   "xsec_pb": 377600.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-600To800_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 18.25,
@@ -554,7 +650,7 @@
   ],
   "xsec_pb": 18.25,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-800To1000_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 3.273,
@@ -565,7 +661,7 @@
   ],
   "xsec_pb": 3.273,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt-80To120_MuEnrichedPt5_TuneCP5_13TeV-pythia8": {
   "genxsec_pb": 88620.0,
@@ -576,7 +672,7 @@
   ],
   "xsec_pb": 88620.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt_15to20_bcToE_TuneCP5_13TeV_pythia8": {
   "genxsec_pb": 186900.0,
@@ -587,7 +683,7 @@
   ],
   "xsec_pb": 186900.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt_170to250_bcToE_TuneCP5_13TeV_pythia8": {
   "genxsec_pb": 2124.0,
@@ -598,7 +694,7 @@
   ],
   "xsec_pb": 2124.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt_20to30_bcToE_TuneCP5_13TeV_pythia8": {
   "genxsec_pb": 305400.0,
@@ -609,7 +705,7 @@
   ],
   "xsec_pb": 305400.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt_250toInf_bcToE_TuneCP5_13TeV_pythia8": {
   "genxsec_pb": 563.2,
@@ -620,7 +716,7 @@
   ],
   "xsec_pb": 563.2,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt_30to80_bcToE_TuneCP5_13TeV_pythia8": {
   "genxsec_pb": 361100.0,
@@ -631,7 +727,7 @@
   ],
   "xsec_pb": 361100.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "QCD_Pt_80to170_bcToE_TuneCP5_13TeV_pythia8": {
   "genxsec_pb": 33760.0,
@@ -642,7 +738,7 @@
   ],
   "xsec_pb": 33760.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "ST_s-channel_4f_hadronicDecays_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 7.104,
@@ -710,27 +806,35 @@
   "rel_unc": 0.0366,
   "source": "LHC Top WG TWiki SingleTopNNLORef, half of t+tbar"
  },
- "TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8": {
-  "genxsec_pb": 3.774,
-  "genxsec_stat": 0.01618,
+ "TTGamma_Dilept_TuneCP5_13TeV-madgraph-pythia8": {
+  "genxsec_pb": 1.501,
+  "genxsec_stat": 0.0008234,
   "filter_counts": [
-   "230556",
-   "230556"
+   "234000",
+   "234000"
   ],
-  "xsec_pb": 3.774,
+  "xsec_pb": 1.501,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
- "TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8_ext1": {
-  "genxsec_pb": 3.78,
-  "genxsec_stat": 0.01681,
+ "TTGamma_Hadronic_TuneCP5_13TeV-madgraph-pythia8": {
+  "genxsec_pb": null,
+  "genxsec_stat": null,
+  "filter_counts": null,
+  "xsec_pb": null,
+  "rel_unc": null,
+  "source": "MISSING: MiniAOD not readable (tape only) and no published value found"
+ },
+ "TTGamma_SingleLept_TuneCP5_13TeV-madgraph-pythia8": {
+  "genxsec_pb": 5.092,
+  "genxsec_stat": 0.002438,
   "filter_counts": [
-   "206734",
-   "206734"
+   "230000",
+   "230000"
   ],
-  "xsec_pb": 3.78,
+  "xsec_pb": 5.092,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "TTTT_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.008091,
@@ -741,7 +845,7 @@
   ],
   "xsec_pb": 0.008091,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 687.1,
@@ -785,7 +889,7 @@
   ],
   "xsec_pb": 0.2161,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "TTWJetsToQQ_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8": {
   "genxsec_pb": 0.4375,
@@ -796,7 +900,7 @@
   ],
   "xsec_pb": 0.4375,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "TTZToLLNuNu_M-10_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.2439,
@@ -807,7 +911,7 @@
   ],
   "xsec_pb": 0.2439,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "TTZToLL_M-1to10_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.0537,
@@ -818,7 +922,7 @@
   ],
   "xsec_pb": 0.0537,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "TTZToQQ_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.5113,
@@ -829,7 +933,7 @@
   ],
   "xsec_pb": 0.5113,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Upsilon1SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen": {
   "genxsec_pb": 95110.0,
@@ -838,9 +942,9 @@
    "585150",
    "9.38069e+06"
   ],
-  "xsec_pb": 95110.0,
+  "xsec_pb": 2358.728,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; x B(mu mu) = 0.0248 (PDG 2024), not contained in the generator's cross section"
  },
  "Upsilon1SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen_ext1": {
   "genxsec_pb": 94870.0,
@@ -849,9 +953,9 @@
    "571758",
    "9.18642e+06"
   ],
-  "xsec_pb": 94870.0,
+  "xsec_pb": 2352.776,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; x B(mu mu) = 0.0248 (PDG 2024), not contained in the generator's cross section"
  },
  "Upsilon2SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen": {
   "genxsec_pb": 15210.0,
@@ -860,9 +964,9 @@
    "903910",
    "9.0714e+07"
   ],
-  "xsec_pb": 15210.0,
+  "xsec_pb": 293.553,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; x B(mu mu) = 0.0193 (PDG 2024), not contained in the generator's cross section"
  },
  "Upsilon3SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen": {
   "genxsec_pb": 16190.0,
@@ -871,9 +975,9 @@
    "440936",
    "4.157e+07"
   ],
-  "xsec_pb": 16190.0,
+  "xsec_pb": 352.942,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; x B(mu mu) = 0.0218 (PDG 2024), not contained in the generator's cross section"
  },
  "Upsilon3SToMuMu_Pt5_TuneCP5_13TeV_pythia8-EvtGen_ext1": {
   "genxsec_pb": 16250.0,
@@ -882,9 +986,9 @@
    "466596",
    "4.38106e+07"
   ],
-  "xsec_pb": 16250.0,
+  "xsec_pb": 354.25,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4; x B(mu mu) = 0.0218 (PDG 2024), not contained in the generator's cross section"
  },
  "VBFHToBB_M-125_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 3.873,
@@ -961,7 +1065,7 @@
   ],
   "xsec_pb": 191.3,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WJetsToLNu_0J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 53260.0,
@@ -972,7 +1076,7 @@
   ],
   "xsec_pb": 53260.0,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WJetsToLNu_1J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 8966.0,
@@ -983,7 +1087,7 @@
   ],
   "xsec_pb": 8966.0,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WJetsToLNu_2J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 3334.0,
@@ -994,7 +1098,7 @@
   ],
   "xsec_pb": 3334.0,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WJetsToQQ_HT-200to400_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 2560.0,
@@ -1005,7 +1109,7 @@
   ],
   "xsec_pb": 2560.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "WJetsToQQ_HT-400to600_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 278.1,
@@ -1016,7 +1120,7 @@
   ],
   "xsec_pb": 278.1,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "WJetsToQQ_HT-600to800_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 59.37,
@@ -1027,7 +1131,7 @@
   ],
   "xsec_pb": 59.37,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "WJetsToQQ_HT-800toInf_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 28.74,
@@ -1038,7 +1142,7 @@
   ],
   "xsec_pb": 28.74,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "WWG_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.3369,
@@ -1049,7 +1153,7 @@
   ],
   "xsec_pb": 0.3369,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWTo1L1Nu2Q_4f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 50.84,
@@ -1060,7 +1164,7 @@
   ],
   "xsec_pb": 50.84,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 11.09,
@@ -1071,7 +1175,7 @@
   ],
   "xsec_pb": 11.09,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWTo4Q_4f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 51.7,
@@ -1082,7 +1186,7 @@
   ],
   "xsec_pb": 51.7,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWW_4F_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.2158,
@@ -1093,7 +1197,7 @@
   ],
   "xsec_pb": 0.2158,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWW_4F_TuneCP5_13TeV-amcatnlo-pythia8_ext1": {
   "genxsec_pb": 0.2158,
@@ -1104,7 +1208,7 @@
   ],
   "xsec_pb": 0.2158,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWZ_4F_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.1707,
@@ -1115,7 +1219,7 @@
   ],
   "xsec_pb": 0.1707,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WWZ_4F_TuneCP5_13TeV-amcatnlo-pythia8_ext1": {
   "genxsec_pb": 0.1707,
@@ -1126,7 +1230,7 @@
   ],
   "xsec_pb": 0.1707,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZG_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.07876,
@@ -1137,7 +1241,7 @@
   ],
   "xsec_pb": 0.07876,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZTo1L1Nu2Q_4f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 9.172,
@@ -1148,7 +1252,7 @@
   ],
   "xsec_pb": 9.172,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZTo1L3Nu_4f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 3.404,
@@ -1159,7 +1263,7 @@
   ],
   "xsec_pb": 3.404,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZTo2Q2L_mllmin4p0_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 6.416,
@@ -1170,7 +1274,7 @@
   ],
   "xsec_pb": 6.416,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZTo2Q2Nu_4f_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8": {
   "genxsec_pb": 10.25,
@@ -1181,7 +1285,7 @@
   ],
   "xsec_pb": 10.25,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZTo3LNu_mllmin4p0_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 4.664,
@@ -1192,7 +1296,7 @@
   ],
   "xsec_pb": 4.664,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZTo4Q_4f_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8": {
   "genxsec_pb": 23.47,
@@ -1203,7 +1307,7 @@
   ],
   "xsec_pb": 23.47,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZZ_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.05709,
@@ -1214,7 +1318,7 @@
   ],
   "xsec_pb": 0.05709,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WZZ_TuneCP5_13TeV-amcatnlo-pythia8_ext1": {
   "genxsec_pb": 0.05709,
@@ -1225,7 +1329,7 @@
   ],
   "xsec_pb": 0.05709,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "WminusH_HToBB_WToLNu_M-125_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 0.177,
@@ -1258,7 +1362,7 @@
   ],
   "xsec_pb": 17.33,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z1JetsToNuNu_M-50_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 1.976,
@@ -1269,7 +1373,7 @@
   ],
   "xsec_pb": 1.976,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z1JetsToNuNu_M-50_LHEFilterPtZ-400ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 0.2172,
@@ -1280,7 +1384,7 @@
   ],
   "xsec_pb": 0.2172,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z1JetsToNuNu_M-50_LHEFilterPtZ-50To150_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 579.9,
@@ -1291,7 +1395,7 @@
   ],
   "xsec_pb": 579.9,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z2JetsToNuNu_M-50_LHEFilterPtZ-150To250_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 28.85,
@@ -1302,7 +1406,7 @@
   ],
   "xsec_pb": 28.85,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z2JetsToNuNu_M-50_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 4.984,
@@ -1313,7 +1417,7 @@
   ],
   "xsec_pb": 4.984,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z2JetsToNuNu_M-50_LHEFilterPtZ-400ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 0.8132,
@@ -1324,7 +1428,7 @@
   ],
   "xsec_pb": 0.8132,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "Z2JetsToNuNu_M-50_LHEFilterPtZ-50To150_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 315.6,
@@ -1335,7 +1439,7 @@
   ],
   "xsec_pb": 315.6,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZGTo2NuG_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 30.39,
@@ -1346,7 +1450,7 @@
   ],
   "xsec_pb": 30.39,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZGToLLG_01J_5f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 51.35,
@@ -1357,7 +1461,7 @@
   ],
   "xsec_pb": 51.35,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZGToLLG_01J_5f_lowMLL_lowGPt_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 173.5,
@@ -1368,7 +1472,7 @@
   ],
   "xsec_pb": 173.5,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZGToLLG_01J_5f_lowMLL_lowGPt_TuneCP5_13TeV-amcatnloFXFX-pythia8_ext1": {
   "genxsec_pb": 173.5,
@@ -1379,7 +1483,7 @@
   ],
   "xsec_pb": 173.5,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZH_HToBB_ZToLL_M-125_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 0.07977,
@@ -1401,7 +1505,7 @@
   ],
   "xsec_pb": 1011.0,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "ZJetsToQQ_HT-400to600_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 114.1,
@@ -1412,7 +1516,7 @@
   ],
   "xsec_pb": 114.1,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "ZJetsToQQ_HT-600to800_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 25.4,
@@ -1423,7 +1527,7 @@
   ],
   "xsec_pb": 25.4,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "ZJetsToQQ_HT-800toInf_TuneCP5_13TeV-madgraphMLM-pythia8": {
   "genxsec_pb": 12.92,
@@ -1434,7 +1538,7 @@
   ],
   "xsec_pb": 12.92,
   "rel_unc": 0.5,
-  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Table 8"
+  "source": "GenXSecAnalyzer on MiniAOD parent; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4"
  },
  "ZZTo2L2Nu_TuneCP5_13TeV_powheg_pythia8": {
   "genxsec_pb": 0.9738,
@@ -1445,7 +1549,7 @@
   ],
   "xsec_pb": 0.9738,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZZTo2Nu2Q_5f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 4.552,
@@ -1456,7 +1560,7 @@
   ],
   "xsec_pb": 4.552,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZZTo2Q2L_mllmin4p0_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 3.697,
@@ -1467,7 +1571,7 @@
   ],
   "xsec_pb": 3.697,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZZTo4L_TuneCP5_13TeV_powheg_pythia8": {
   "genxsec_pb": 1.325,
@@ -1478,7 +1582,7 @@
   ],
   "xsec_pb": 1.4575,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found; K=1.1 (arXiv:2009.01186)"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them; K=1.1 (arXiv:2009.01186)"
  },
  "ZZTo4Q_5f_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 3.288,
@@ -1489,7 +1593,7 @@
   ],
   "xsec_pb": 3.288,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZZZ_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.01476,
@@ -1500,7 +1604,7 @@
   ],
   "xsec_pb": 0.01476,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ZZZ_TuneCP5_13TeV-amcatnlo-pythia8_ext1": {
   "genxsec_pb": 0.01476,
@@ -1511,7 +1615,7 @@
   ],
   "xsec_pb": 0.01476,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "tZq_ll_4f_ckm_NLO_TuneCP5_13TeV-amcatnlo-pythia8": {
   "genxsec_pb": 0.07561,
@@ -1522,7 +1626,7 @@
   ],
   "xsec_pb": 0.07561,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. The 10% uncertainty is an ASSUMPTION: no source found"
+  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "ttHToNonbb_M125_TuneCP5_13TeV-powheg-pythia8": {
   "genxsec_pb": 0.5013,
