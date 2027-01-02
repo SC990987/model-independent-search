@@ -113,11 +113,12 @@ J/psi (direct and from b), psi(2S), Upsilon. Remove events counted twice between
   `mis/scan.py: fake_shifts`; 195 jobs: EOS `side3` + `test19` = all data sets, prediction identical to `side2`; `fac1` + `fac2` = partial simulation, only for shares, never for yields); (2) the peak finder fits close peaks together (`mis/scan_peak.py: resolve`;
   `tests/test_resolve.py` still fails for step edges and faint triplets); (3) every joined Z+jets sample has the inclusive cross section of its range (`scripts/make_xsec.py`). Store `.cache/merge/p10` (inputs `.cache/merge/refit_in/in`, shifts `fakeunc.npy`),
   results `.cache/results_p10`; the rows of store `p9` are deleted. Classes with one muon and jets at S_T 150-400 GeV: valid, but nearly blind (F of central muons above 50 GeV: 440%).
-  Results: strict scan no false alarm, 2,738 + 3,861 classes; top pairs and Z->tautau found; H->4l 3.5 sigma; 28 false narrow peaks in 28,107 spectra (27 also with the old finder on the same pseudo-data). Not repaired: in e+e- with millions of events the peak finder gives every excess below
-  about 28 sigma a global p-value of 1 (kink of the background curve beside the Z).
+  Results: strict scan no false alarm, 2,738 + 3,861 classes; top pairs and Z->tautau found; H->4l 3.5 sigma; 31 false narrow peaks in 28,107 spectra (27 also with the old finder on the same pseudo-data).
+- 2027-01-02, later: the peak finder is no longer blind beside a very strong peak (pseudo-experiments leave out the regions under removed peaks; `docs/audit2.md` Section 8, end); peak tests of it: `.cache/results_p10b`, everything else `.cache/results_p10`. `tests/test_strong_peak.py` fails one of four conditions (34 of 40, limit 36).
+  Open: the simulated e+e- spectrum jumps by about 30% at 50 GeV, where two Drell-Yan samples meet (false peak at 51.9 GeV). The owner deleted the old local inputs (`.cache/merge/full`, `pass7`, `pass7b`, `dyj1sum`, `side1sum`) except the 47 files that `refit_in` links to; the rest is on EOS. Committed on branch `first-working-version`.
 - Before 2026-12-31 (partly superseded): owner's decisions, `docs/audit.md` Section 5: scale up now or after adding the data-phase inputs; all events (`condor/full`, 1,267 jobs) or the
   reduced lists (`condor/full_w0.1`, 883 jobs); confirm the MET-filter list; what finder 1 may assume about QCD; keep the minimum-score rule and jet labels.
-  Nothing of the audit is committed (branch `first-working-version`, working tree). Commit or push only when the owner asks.
+  Commit or push only when the owner asks.
 
 ## Running it
 - `./env.sh CMD` runs CMD in the container. Submit: `python3 condor/submit.py --tag NEWTAG --jobs LIST [--memory MB] [--max-bins N]` (never reuse a tag;
@@ -139,7 +140,7 @@ J/psi (direct and from b), psi(2S), Upsilon. Remove events counted twice between
   `scripts/min_score.py DIR --write`. Check with `scripts/label_roc.py DIR OUT.json`.
 - Tests without the merged store: `tests/test_bitmask.py`, `test_scan_region.py`, `test_scan_floor.py`, `test_scan_shape.py`, `test_companion.py`, `test_datapath.py`, `test_scan_peak.py`, `test_peak_fit.py`, `test_search_p.py`,
   `test_injection.py`, `test_coverage.py`, `test_overlap.py`, `test_fsr.py`, `test_threshold.py`, `test_sideband.py`, `test_bad_weights.py`, `test_forced.py`, `test_stitch.py`, `test_search_peak.py` (4 minutes), `test_acceptance.py`,
-  `test_factor_unc.py` (3 minutes), `test_resolve.py` (fails, see `docs/audit2.md` Section 8).
+  `test_factor_unc.py` (3 minutes), `test_resolve.py` and `test_strong_peak.py` (4 minutes; both fail, see `docs/audit2.md` Section 8).
 - Drell-Yan M-50 must be run as two parts (`tautau`, `notautau`); never merge them with an unsplit output. A merged store must not mix a partial and a full copy of
   the same dataset.
 - Each merged store takes about 25 GB in `.cache/merge`; the `/uscms_data` quota is 200 GB. Remove old local stores before merging (never anything on EOS).

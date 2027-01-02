@@ -4,7 +4,8 @@ At each mass m a window of +-W resolutions is fitted twice with a binned Poisson
   background only: exp(polynomial in ln x), and background + s * Gaussian(m, resolution).
 The polynomial order (1..max) is the smallest one a likelihood-ratio test accepts, tested so that a real peak cannot raise it (see _order):
 on the sidebands where the resolution is better than 3% (leptons, photons), on the fit with the Gaussian included elsewhere.
-Local significance Z = sqrt(2 (lnL_sb - lnL_b)) for s > 0. Global p: background-only pseudo-experiments drawn from the smooth fit.
+Local significance Z = sqrt(2 (lnL_sb - lnL_b)) for s > 0. Global p: background-only pseudo-experiments drawn from the smooth fit, without the
+regions under the peaks found (see scan).
 
 A spectrum can hold several peaks. Where the resolution is better than LISTRES = 3% (leptons, photons), the bins within 3 widths of the
 strongest peak are taken out of every fit and the scan is repeated, up to MAXPEAKS times or until nothing above Z = 3 is left. (With a
@@ -591,11 +592,21 @@ def scan(N, edges, resfun, ntoy=200, W=8.0, pmax=4, minn=30, step=0.5, seed=1, m
     # (Broad resolution: nothing is masked, the curve follows the data, and a real peak makes its own p-value larger: conservative.)
     # For this curve the masks are widened by NEARW resolutions: the tails of a strong peak reach beyond its mask, and a curve that follows them
     # on both sides and runs straight in between has a plateau that pseudo-experiments would find as a peak.
-    B = smooth(N, x, c, ms, r, W, pmax, minn, maskn); B[mask0] = 0.0; q = toymax(B, x, c, ms, r, W, pmax, minn, ntoy, seed, mask0); n = ntoy
-    if maxtoy and int((q >= peaks[0]["Z"]).sum()) < 5 and maxtoy > ntoy: q = np.concatenate([q, toymax(B, x, c, ms, r, W, pmax, minn, maxtoy - ntoy, seed + 1, mask0)]); n = maxtoy
+    # Under the widened masks the curve is only a straight bridge. Beside a very strong peak it has a corner at each end of the bridge (the tails rise up to it), which pseudo-experiments find
+    # with many sigma (e+e- with 5.6 million events: 28 sigma at 76 GeV, so that every weaker excess had global p = 1; until 2027-01-02). Nothing is known about the background there, so the
+    # pseudo-experiments leave the bridges out. The masses lost are made up for: with `share` = masses tested in the data / masses tested in the pseudo-experiments, p -> 1 - (1 - p)^share (independent
+    # masses are equally dense in ln m), from `share` times as many pseudo-experiments (at most 5 times), so that the smallest possible p-value stays the same.
+    B = smooth(N, x, c, ms, r, W, pmax, minn, maskn); B[mask0] = 0.0; share = 1.0; maskt = mask0
+    if (maskn & ~mask0).any():
+        A = [np.zeros(T) for _ in range(6)]; scan_one(B, x, c, ms, r, W, pmax, minn, *A, maskn); left = int((A[4] >= 0).sum())
+        if left: share = max(1.0, int((CH0 >= 0).sum()) / left); maskt = maskn
+        else: B[:] = 0.0                                  # nothing left outside the bridges: treated as "no smooth curve" below
+    more = min(share, 5.0); n = int(np.ceil(ntoy * more)); q = toymax(B, x, c, ms, r, W, pmax, minn, n, seed, maskt); full = int(np.ceil((maxtoy or 0) * more))
+    if full > n and int((q >= peaks[0]["Z"]).sum()) < 5: q = np.concatenate([q, toymax(B, x, c, ms, r, W, pmax, minn, full - n, seed + 1, maskt)]); n = full
     nonull = B[~mask0].sum() <= 0                         # no smooth curve could be fitted: no statement
     for p in peaks:
         k = int((q >= p["Z"]).sum()); p["p_global"] = (k + 1) / (n + 1) if k == 0 else k / n; p["p_global_is_limit"] = k == 0
+        if share > 1: p["p_global"] = float(1 - (1 - p["p_global"]) ** share)
         # no background left outside the peaks: pseudo-experiments from an empty curve say nothing. Then: local p-value times the number of masses tested (an upper bound).
         if nonull: p["p_global"] = float(min(1.0, 0.5 * erfc(p["Z"] / sqrt(2)) * max(int((CH0 >= 0).sum()), 1))); p["p_global_is_limit"] = False
         j = int(np.argmin(np.abs(c - p["mass"]))); a = b = j                 # extent of the masked structure this peak belongs to
@@ -607,6 +618,7 @@ def scan(N, edges, resfun, ntoy=200, W=8.0, pmax=4, minn=30, step=0.5, seed=1, m
         for p in peaks[old:]: q0 = min(peaks[:old], key=lambda v: abs(v["mass"] - p["mass"])); p["lo"], p["hi"] = q0["lo"], q0["hi"]
     if lists and len(peaks) > 1:                          # peaks hidden between two others: common fit
         for p in companions(N, x, peaks, mask0, resfun, W, pmax): q0 = min(peaks, key=lambda v: abs(v["mass"] - p["mass"])); p["lo"], p["hi"] = q0["lo"], q0["hi"]; peaks.append(p)
-    p = peaks[0]
+    p = peaks[0]; tl = tail(q)
+    if tl: tl[1] *= share
     return dict(mass=p["mass"], Z_local=p["Z"], p_local=float(0.5 * erfc(p["Z"] / sqrt(2))), signal=p["signal"], signal_err=p["signal_err"], bkg_in_peak=p["bkg_in_peak"], chi2ndf=p["chi2ndf"], order=p["order"], kind=p["kind"], width_ratio=p["width_ratio"],
-                p_global=p["p_global"], p_global_is_limit=p["p_global_is_limit"], ntoy=n, trials=_trials(q), tail=tail(q), ntested=int((CH0 >= 0).sum()), nfailed=int((CH0 == -2).sum()), peaks=peaks, profile=(ms, Z0), smooth=B)
+                p_global=p["p_global"], p_global_is_limit=p["p_global_is_limit"], ntoy=n, trials=_trials(q) * share, tail=tl, share=share, ntested=int((CH0 >= 0).sum()), nfailed=int((CH0 == -2).sum()), peaks=peaks, profile=(ms, Z0), smooth=B)

@@ -364,5 +364,15 @@ Store `.cache/merge/p10`, test results `.cache/results_p10`. Simulated events pe
 and e+e-, where the new finder adds a false peak at 109.5 GeV next to the Z. So 27 of the 28 come from the new random draw and the larger pseudo-data, one from the new finder (the old finder gives these 27 the same global p-values, `.cache/tmp/fac/pglob.py`).
 Counted are peaks with a global p-value at the limit of the pseudo-experiments (<= 0.006). Narrow, above 5 sigma locally and not at a known mass are 108 in 28,107 spectra (version 6: 87 in 26,430).
 
-**Found at the end, not repaired:** in the e+e- spectrum of the peak test (5.6 million events) the smooth curve has a kink beside the removed Z peak; pseudo-experiments drawn from it show 27-29 sigma near 76 GeV. Every weaker excess that the joint fit does not handle gets global p = 1:
-14.8 sigma at 51.9 GeV, but also the real Upsilon (6.8 sigma) and J/psi (4.0 sigma). The finder is nearly blind there.
+**Found at the end, repaired the same day (below):** in the e+e- spectrum of the peak test (5.6 million events) the smooth curve has a kink beside the removed Z peak; pseudo-experiments drawn from it show 27-29 sigma near 76 GeV. Every weaker excess that the joint fit does not handle gets global p = 1:
+14.8 sigma at 51.9 GeV, but also the real Upsilon (6.8 sigma) and J/psi (4.0 sigma). The finder was nearly blind there.
+
+**Repair.** Cause: the curve follows the tails of the Z up to the mask and runs straight under it; its slope jumps from +8.7 to -1.8 at 76.5 GeV and from -1.8 to -9.6 at 107 GeV. `mis/scan_peak.py: scan` now leaves the regions under the (widened) masks out of the pseudo-experiments and replaces p by
+1 - (1 - p)^share, share = masses tested in the data / masses tested in the pseudo-experiments, with up to 5 times as many pseudo-experiments. Test `tests/test_strong_peak.py`, limits fixed before the first run: largest Z of the pseudo-experiments beside a strong peak 18.3 -> 2.85 (2.77 without the peak);
+background alone p < 0.05 in 2.3%; **one condition FAILS**: second peak of nominally 6 sigma reported in 34 of 40 draws (limit 36; before 1; without the strong peak 39). Reasons in its docstring.
+
+Peak and grouping tests repeated on the same pseudo-data (`.cache/results_p10b`): 154 of 28,107 spectra changed, none with a resolution above 3%. Upsilon -> ee global p 1 -> 0.0005, psi(2S) -> mumu 0.19 -> 0.0005, J/psi -> ee 1 -> 0.26. False narrow peaks 28 -> 31: 51.9 GeV in e+e-, 10.6 and 10.7 GeV in
+an electron + soft electron (limit of the selection at 12 GeV); all three were above 5 sigma before, with a global p that was too large. Global p < 0.05: 1.71% (before 1.66%) of the spectra of all processes. `test_companion`, `test_search_p`, `test_search_peak`, `test_peak_fit`, `test_injection peak` as before;
+`test_resolve` fails as before, with 22 and 23 instead of 18 and 21 false peaks at a 50% step, because their global p-values are smaller now.
+
+**Open, found with it:** the e+e- spectrum jumps by about 30% between 49.7 and 50.7 GeV, where DYJetsToLL_M-10to50 ends and M-50 begins (`.cache/tmp/fac/m52.py`). Not studied: cross section, generator order or the M-4to50 HT samples. It makes the false peak at 51.9 GeV.
