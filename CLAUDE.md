@@ -102,6 +102,19 @@ J/psi (direct and from b), psi(2S), Upsilon. Remove events counted twice between
 - 2027-01-01, full-size results: strict region scan (all processes, QCD from data) has no false alarm in the null test and can look at 2,752 ungrouped + 3,915 grouped classes in a real search; Z->tautau and top pairs are found with it; classes with e/mu pairs, soft
   leptons or only jets/photons are not covered (`mis/store.py: covered`). H->4l 3.2 sigma. 22 false narrow peaks in 26,360 spectra. Guide is version 5. Results before the last correction: `.cache/results_p8_before_model`, before the J/psi correction: `.cache/results_p8_before_br`.
   Next obstacle for the strict scan: the J/psi sample (68 real events per simulated one). Not remade: tau-pair scores (5% J/psi and Upsilon with the old weights inside).
+- 2027-01-01, second audit (`docs/audit2.md`) and corrections of its findings 1-5 (its Section 7): Z+jets joining, Z subtraction in the control regions (new `config/fakes_2018.json`), search-wide p-value of the peak finder, truth
+  acceptance, Table 6. Everything that carries the factors was run again: EOS `dyj2` (196 jobs), `full4` (633), `side2` (180), and `test18`, `dyj2r`, `full4r`, `side2r`, `side2s` for the 61 lines of these that failed or hung
+  (EOS did not take the copies at 12:46-12:56; empty or partial files of them remain in the first three folders, `scripts/fetch_sum.py` with all eight tags skips them); job lists `condor/refit/`. Still valid from before: QCD, photon+jets and diphoton outputs of `full1`, `full3`.
+  Superseded: `dyj1`, `full2`, `side1`, `side1b`, `jpsi2`, `jpsi2t`, `fullr2` and the other samples of `full1`; never mix them with the new ones.
+- 2027-01-01, results with these corrections (guide version 6): inputs `.cache/merge/refit_in/in` (links), store `.cache/merge/p9`, test results `.cache/results_p9`; before them: `.cache/results_p8` (the rows of store `p8` are deleted). Strict region scan: no false alarm,
+  2,736 ungrouped + 3,861 grouped classes; Z->tautau and top pairs found; H->4l 3.5 sigma; QCD prediction 10-25% lower in common lepton classes; 13 false narrow peaks in 26,430 spectra. Findings 6-9 (texts) corrected too.
+  New: the peak finder reports all three Upsilon states in only 19 of 40 random draws (a neighbour makes it call a peak "edge"); one draw is not a test. The points left open here are closed by the next entry.
+- 2027-01-02, the three open points of the second audit (owner: "make the change and submit the 200 jobs. also fix problems 2-3"; `docs/audit2.md` Section 8; guide version 7): (1) the region scan uses the uncertainty of every QCD factor (`mis/fakeunc.py`,
+  `mis/scan.py: fake_shifts`; 195 jobs: EOS `side3` + `test19` = all data sets, prediction identical to `side2`; `fac1` + `fac2` = partial simulation, only for shares, never for yields); (2) the peak finder fits close peaks together (`mis/scan_peak.py: resolve`;
+  `tests/test_resolve.py` still fails for step edges and faint triplets); (3) every joined Z+jets sample has the inclusive cross section of its range (`scripts/make_xsec.py`). Store `.cache/merge/p10` (inputs `.cache/merge/refit_in/in`, shifts `fakeunc.npy`),
+  results `.cache/results_p10`; the rows of store `p9` are deleted. Classes with one muon and jets at S_T 150-400 GeV: valid, but nearly blind (F of central muons above 50 GeV: 440%).
+  Results: strict scan no false alarm, 2,738 + 3,861 classes; top pairs and Z->tautau found; H->4l 3.5 sigma; 28 false narrow peaks in 28,107 spectra (27 also with the old finder on the same pseudo-data). Not repaired: in e+e- with millions of events the peak finder gives every excess below
+  about 28 sigma a global p-value of 1 (kink of the background curve beside the Z).
 - Before 2026-12-31 (partly superseded): owner's decisions, `docs/audit.md` Section 5: scale up now or after adding the data-phase inputs; all events (`condor/full`, 1,267 jobs) or the
   reduced lists (`condor/full_w0.1`, 883 jobs); confirm the MET-filter list; what finder 1 may assume about QCD; keep the minimum-score rule and jet labels.
   Nothing of the audit is committed (branch `first-working-version`, working tree). Commit or push only when the owner asks.
@@ -115,6 +128,7 @@ J/psi (direct and from b), psi(2S), Upsilon. Remove events counted twice between
   `scripts/plots_spectra.py STORE`, `scripts/plots_tests.py STORE NAME...`, `scripts/plots_h4l.py DYSTORE`, `scripts/h4l.py DYSTORE 117 128`, `docs/build.sh`.
 - Large batches: `./env.sh python scripts/fetch_sum.py OUT TAG [TAG...]` fetches finished data sets from EOS, adds them up one at a time and keeps only the sums (`.cache/merge/OUT/in`); run it again until nothing is
   waiting. Then `JOINS=2 ROUNDS=4 scripts/merge.sh STORE INPUTDIR` (a quarter of the disk space for the split files). Never more than two joins at once (memory).
+- After merging, before the tests with suffix `d`: `./env.sh python -m mis.fakeunc STORE DATASUMS PARTIALSIM` (now `.cache/merge/side3sum/in` and `.cache/merge/fac1/in`; 5 minutes). Without the table the scan stops with a message. `scripts/factor_impact.py STORE` makes its table and figure.
 - `docs/dataphase.tex` explains the control regions; `scripts/sideband_vs_sim.py STORE` compares the prediction with simulated QCD; scan tests with suffix `d` use the prediction, `y` adds shape uncertainties.
 - `scripts/run_tests_data.sh STORE`: only the tests with QCD from data (about 15 minutes). `tests/scan_test.py STORE closuredft 0/1 6 - TT,ST,WW`: closure test with other processes. `scripts/strict_cover.py STORE`: what the strict scan can look at.
   Never edit a shell script while it runs.
@@ -124,7 +138,8 @@ J/psi (direct and from b), psi(2S), Upsilon. Remove events counted twice between
 - Calibration order, each step needs a complete small pass made with the previous one: `scripts/tt_chance.py`, `scripts/calibrate.py`, `scripts/tt_cond.py build`,
   `scripts/min_score.py DIR --write`. Check with `scripts/label_roc.py DIR OUT.json`.
 - Tests without the merged store: `tests/test_bitmask.py`, `test_scan_region.py`, `test_scan_floor.py`, `test_scan_shape.py`, `test_companion.py`, `test_datapath.py`, `test_scan_peak.py`, `test_peak_fit.py`, `test_search_p.py`,
-  `test_injection.py`, `test_coverage.py`, `test_overlap.py`, `test_fsr.py`, `test_threshold.py`, `test_sideband.py`, `test_bad_weights.py`, `test_forced.py`.
+  `test_injection.py`, `test_coverage.py`, `test_overlap.py`, `test_fsr.py`, `test_threshold.py`, `test_sideband.py`, `test_bad_weights.py`, `test_forced.py`, `test_stitch.py`, `test_search_peak.py` (4 minutes), `test_acceptance.py`,
+  `test_factor_unc.py` (3 minutes), `test_resolve.py` (fails, see `docs/audit2.md` Section 8).
 - Drell-Yan M-50 must be run as two parts (`tautau`, `notautau`); never merge them with an unsplit output. A merged store must not mix a partial and a full copy of
   the same dataset.
 - Each merged store takes about 25 GB in `.cache/merge`; the `/uscms_data` quota is 200 GB. Remove old local stores before merging (never anything on EOS).

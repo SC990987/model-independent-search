@@ -30,9 +30,9 @@
    "681584",
    "681584"
   ],
-  "xsec_pb": 5125.0,
+  "xsec_pb": 5108.28,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.793951 of its generator weights with 0 partons (LHE_NpNLO), all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_1J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 957.3,
@@ -41,9 +41,9 @@
    "381164",
    "381164"
   ],
-  "xsec_pb": 957.3,
+  "xsec_pb": 959.489,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.149128 of its generator weights with 1 partons (LHE_NpNLO), all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_2J_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 357.6,
@@ -52,17 +52,17 @@
    "357873",
    "357873"
   ],
-  "xsec_pb": 357.6,
+  "xsec_pb": 366.23,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.056921 of its generator weights with 2 partons (LHE_NpNLO), all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_LHEFilterPtZ-0To50_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": null,
   "genxsec_stat": null,
   "filter_counts": null,
-  "xsec_pb": 5936.42257,
+  "xsec_pb": 1496.98,
   "rel_unc": 0.1,
-  "source": "inclusive sample minus the other five pT(Z) ranges, all GenXSecAnalyzer; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.232668 of its generator weights with 0 < LHE_Vpt < 50 GeV, all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_LHEFilterPtZ-100To250_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 96.09,
@@ -71,9 +71,9 @@
    "247334",
    "662582"
   ],
-  "xsec_pb": 96.09,
+  "xsec_pb": 98.6123,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.0153267 of its generator weights with 100 < LHE_Vpt < 250 GeV, all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_LHEFilterPtZ-250To400_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 3.737,
@@ -82,9 +82,9 @@
    "178109",
    "335592"
   ],
-  "xsec_pb": 3.737,
+  "xsec_pb": 3.92727,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.000610394 of its generator weights with 250 < LHE_Vpt < 400 GeV, all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_LHEFilterPtZ-400To650_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 0.5032,
@@ -93,9 +93,9 @@
    "308201",
    "478985"
   ],
-  "xsec_pb": 0.5032,
+  "xsec_pb": 0.545733,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 8.48202e-05 of its generator weights with 400 < LHE_Vpt < 650 GeV, all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_LHEFilterPtZ-50To100_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 397.2,
@@ -104,9 +104,9 @@
    "347185",
    "1.21046e+06"
   ],
-  "xsec_pb": 397.2,
+  "xsec_pb": 401.212,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 0.062358 of its generator weights with 50 < LHE_Vpt < 100 GeV, all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_LHEFilterPtZ-650ToInf_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 0.04723,
@@ -115,9 +115,9 @@
    "173063",
    "273285"
   ],
-  "xsec_pb": 0.04723,
+  "xsec_pb": 0.0513948,
   "rel_unc": 0.1,
-  "source": "GenXSecAnalyzer on MiniAOD parent; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
+  "source": "inclusive sample (GenXSecAnalyzer) x fraction 7.98799e-06 of its generator weights with 650 < LHE_Vpt, all files (scripts/dy_cells.py); NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"
  },
  "DYJetsToLL_M-10to50_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
   "genxsec_pb": 20500.0,

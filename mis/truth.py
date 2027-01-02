@@ -110,14 +110,15 @@ def find(ev, a, b, pdg, mom0, flags, pt, eta, phi, voff, vmom, vX, H, NL, LV):
 def match(L, nl, typ, X, a, b):
     """Bitmask of selected objects matched to the leaves (0 if any leaf has no match), and whether all leaves are in acceptance."""
     m = U(0); acc = True
-    for z in range(nl):
+    for z in range(nl):           # all leaves, also those after the first one without a match (docs/audit2.md, finding 4; tests/test_acceptance.py)
         k = int(L[z, 0]); e = abs(L[z, 2]); p = L[z, 1]
         if k == K_E: acc &= p > 5 and e < 2.5
         elif k == K_M: acc &= p > 3 and e < 2.4
         elif k == K_T: acc &= p > 20 and e < 2.3
         elif k == K_G: acc &= p > 20 and e < 2.5
         else: acc &= p > 30 and e < 2.5
-        best = 0.01 if k in (K_E, K_M, K_G) else (0.09 if k == K_T else 0.16); bi = -1
+    for z in range(nl):
+        k = int(L[z, 0]); best = 0.01 if k in (K_E, K_M, K_G) else (0.09 if k == K_T else 0.16); bi = -1
         for i in range(a, min(b, a + 62)):
             t = typ[i]
             ok = (k == K_E and t <= EP) or (k == K_M and (t == MM or t == MP)) or (k == K_T and (t == TM or t == TP)) or (k == K_G and t == GA) or (k == K_Q and (t == JL or t == JC)) or (k == K_B and t == JB)

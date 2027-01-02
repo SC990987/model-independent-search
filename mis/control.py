@@ -78,6 +78,9 @@ NEED = {r: [p for p, _, _ in LEP[r][2]] if r in LEP else [p for p, _ in JETS] if
 def main():
     p = argparse.ArgumentParser(); A = p.add_argument; A("--sample", required=True); A("--files", default="0:1"); A("--max-events", type=int, default=0); A("--out", required=True); A("--year", default="2018"); A("--data", action="store_true"); A("--stage", action="store_true"); A("--chunk", type=int, default=100000); A("--select", default=""); A("--skip-events", type=int, default=0); A("--max-bins", type=int, default=0); a = p.parse_args()
     S = (json.load(open(f"{ROOT}/config/data_{a.year}.json"))["samples"] if a.data else reader.samples(a.year))[a.sample]; i, j = map(int, a.files.split(":")); regions = OF[S["pd"]] if a.data else list(REG); paths = [q for r in regions for q in NEED[r]]; P = Classifier(S["process"], a.year, a.select, a.sample, S["group"], S.get("pd") if a.data else None); C = P.C
+    # Z+jets: only the inclusive sample is used in the control regions, with its full weight. The weight that joins it with the samples binned in pT(Z) and in the number of
+    # partons (overlap.share) is right only when all ten are run; applied to the inclusive sample alone it made the Z subtraction three times too small (docs/audit2.md, finding 2).
+    st = C.get("stitch", {}).get(S["process"]); assert not st or a.sample.split("_ext")[0] == st["inclusive"], (a.sample, "is not used in the control regions: run the inclusive sample", st and st["inclusive"])
     R = []; m = dict(sample=a.sample, group=S["group"], process=S["process"], select=a.select, data=S.get("pd") if a.data else None, events=0, sumgenw=0.0, triggered=0, kept=0, files_done=[], files_failed=[], runs=[]); t0 = time.time(); left = a.max_events or 10**12; bad = False
     for f in S["files"][i:j]:
         loc = None; 
@@ -85,7 +88,7 @@ def main():
             loc = reader.stage(f) if a.stage else None; src = loc or f; done = []
             for u, x, y, ev in reader.chunks(src, 0, min(left, reader.open_any(src)[1]), a.chunk):
                 w = np.ones(len(ev)); g = 0.0
-                if not a.data: gw, w = P.weights(ev); w = w * overlap.share(ev, S["process"], a.sample, C); g = gw.sum(); keep = overlap.keep(ev, S["process"], a.sample) & overlap.part(ev, a.select)
+                if not a.data: gw, w = P.weights(ev); g = gw.sum(); keep = overlap.keep(ev, S["process"], a.sample) & overlap.part(ev, a.select)
                 else: keep = P.certified(ev)
                 h = np.zeros(len(ev), bool)
                 for q in paths:

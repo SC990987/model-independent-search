@@ -393,6 +393,17 @@ def _trials(q):
     z = q[int(0.9 * len(q))]; f = float((q >= z).mean()); p = 0.5 * erfc(max(z, 0.0) / sqrt(2))
     return float(max(1.0, np.log1p(-min(f, 0.999)) / np.log1p(-min(p, 0.499)))) if p > 0 else 1.0
 
+def tail(q, top=0.1):
+    """How the chance of a largest Z above z falls beyond the reach of the pseudo-experiments: [z0, p0, a] with p(z) = p0 exp(-a (z^2 - z0^2) / 2). z0 is the point with a part
+    p0 = 10% of the pseudo-experiments above it, a is fitted to those (maximum likelihood) and lowered by its statistical error, and is at most 1. a = 1 is the
+    asymptotic formula for a scan in one variable (Gross and Vitells, arXiv:1005.1891: expected number of upcrossings); the choice of the polynomial order makes the tail longer
+    (a about 0.9). A fixed number of independent masses (_trials) made these p-values 2 to 7 times too small (docs/audit2.md, finding 3; tests/test_search_peak.py)."""
+    q = np.sort(np.asarray(q, float)); k = int(top * len(q))
+    if k < 5 or q[-k - 1] <= 0: return None
+    z0 = float(q[-k - 1]); m = float(((q[-k:] ** 2 - z0 ** 2) / 2).mean()); return [z0, k / len(q), float(min(1 / m, 1.0) * (1 - 1 / sqrt(k)))] if m > 0 else None
+
+def p_tail(t, z): return float(min(1.0, t[1] * np.exp(-t[2] * (z * z - t[0] ** 2) / 2)))
+
 COMPW = 2.0         # a companion must be at least this many resolutions away from both neighbours
 ZWIDE = 5.0         # smallest Z of a companion on the upper side of a peak found wider than the resolution (no second neighbour there)
 
@@ -443,7 +454,7 @@ def companions(N, x, peaks, mask0, resfun, W=8.0, pmax=4, zmin=ZLIST):
             pk = [(m, r, s, True) for m, r, s in known]; F = [fit(k, pk) for k in range(1, pmax + 1)]; k = _pick(np.array([-f[0] / 2 for f in F])) + 1; d0, t0, mu0 = F[k - 1]; best = None; ntest = 0
             ms = sorted(m for m, _, _ in known)
             rng = [(a, b * (1 - COMPW * resfun(b)), zmin) for a, b in zip(ms[:-1], ms[1:])]
-            if wide1 and ms[-1] <= wide1[-1]["mass"] * 1.0001: rng.append((float(t0[k + 1 + 4 * [v[0] for v in known].index(ms[-1]) + 1]), ms[-1] * (1 + 10 * r0), ZWIDE))
+            if wide1: rng.append((float(t0[k + 1 + 4 * [v[0] for v in known].index(ms[-1]) + 1]), wide1[-1]["mass"] * (1 + 10 * r0), ZWIDE))          # also above a companion found there
             for a, b, zc in rng:
                 m = a * (1 + COMPW * resfun(a))
                 while m < b:
@@ -456,6 +467,99 @@ def companions(N, x, peaks, mask0, resfun, W=8.0, pmax=4, zmin=ZLIST):
                               companion_of=[float(v) for v in sorted(ms, key=lambda v: abs(v - m))[:2]], p_global=float(min(1.0, 0.5 * erfc(z / sqrt(2)) * ntest)), p_global_is_limit=False))
             known.append((m, r, s))
     return found
+
+DSPLIT = 25.0       # the narrow peaks must describe the region better than the labelled shapes by this much in 2 lnL, per narrow peak
+SMALL = 0.05        # a further narrow peak must hold at least this share of the largest one (smaller ones cannot be told from its radiative tail)
+
+def resolve(N, x, peaks, mask0, resfun, W=8.0, pmax=4, zmin=ZLIST):
+    """A strong excess called "edge" or "broad" may be a narrow peak with close neighbours: it is classified while the neighbours are still in the spectrum, and the events of
+    Upsilon(2S) and (3S) on one side of Upsilon(1S) look like a step (until 2027-01-02 this hid one of the three states in half of the random draws). Here the whole region is fitted again with all
+    its excesses at once, in two ways, each with exp(polynomial):
+      A  every excess with the shape it was given: narrow peak, wide Gaussian (2 to 8 resolutions), shelf ending or starting at m; positions free; if all are narrow, one
+         wide Gaussian in addition (a hump that the background curve has swallowed);
+      B  narrow peaks only. Narrow peaks have free size and position, and one width scale (0.5-2 resolutions) and one share of a twice as wide Gaussian for all of them (the same objects, so the
+         same relative resolution); the same in A. Peaks are added one at a time where most events are missing, as long as each improves 2 lnL by more than DSPLIT and holds at least SMALL of the largest one.
+    The polynomial of A may have any order up to pmax, that of B only 1 or 2. B is taken only if it still describes the region better than A by more than DSPLIT per narrow peak. A real edge or hump stays what it is: shape A has fewer parameters and fits it.
+    The excess then becomes narrow at the position of the nearest peak of B, and peaks of B that were not in the list are added.
+    Groups with a strong narrow peak (Z >= 2 ZWIDE) are tested too: the curve may have swallowed its neighbours, or it may be two peaks taken as one (Upsilon(1S) and (2S)). Changes `peaks` in place; returns the number of regions changed."""
+    from scipy.optimize import least_squares
+    from scipy.special import ndtr
+    c = np.sqrt(x[1:] * x[:-1]); N = np.asarray(N, float); P = sorted([p for p in peaks if p["Z"] >= zmin and p["kind"] in ("narrow", "edge", "broad")], key=lambda p: p["mass"]); groups = []; changed = 0
+    for p in P:
+        if groups and np.log(p["mass"] / groups[-1][-1]["mass"]) < p["mask"] + groups[-1][-1]["mask"] + 2 * MASKW * p["res"]: groups[-1].append(p)
+        else: groups.append([p])
+    for G in groups:
+        # tested: groups with a strong excess that is not narrow, and groups with a strong narrow peak, whose neighbours the curve may have swallowed. bad: excesses that get a new
+        # position and shape if B is taken; also narrow peaks that came out wider than the resolution (Upsilon(1S) and (2S) taken as one)
+        real = lambda p: p["kind"] == "narrow" and p["near"] is None; odd = [p for p in G if p["kind"] != "narrow" and p["Z"] >= ZWIDE]; nreal = sum(map(real, G)); bad = odd + [p for p in G if real(p) and p["width_ratio"] > 1.0 and p["Z"] >= 2 * ZWIDE]
+        if not odd and not any(real(p) and p["Z"] >= 2 * ZWIDE for p in G): continue
+        r0 = max(resfun(p["mass"]) for p in G); a0, a1 = G[0]["mass"] * (1 - W * r0), G[-1]["mass"] * (1 + W * r0); sel = (c > a0) & (c < a1) & ~mask0
+        for p in P:
+            if all(p is not q for q in G): sel &= np.abs(np.log(c / p["mass"])) > p["mask"]
+        if sel.sum() < 20: continue
+        D = N[sel]; u = np.log(c[sel]); u = 2 * (u - u[0]) / (u[-1] - u[0]) - 1; base0 = np.log(max(np.median(D), 0.5)); cs = c[sel]; dx = np.diff(x)[sel]; lg = np.where(D > 0, D * np.log(np.where(D > 0, D, 1.0)), 0.0)
+        def dev(mu): mu = np.maximum(mu, 1e-9); return np.sign(D - mu) * np.sqrt(np.maximum(2 * (mu - D + lg - D * np.log(mu)), 0.0))
+        def fit(k, q, lo, hi, signal):
+            """k: polynomial order; q, lo, hi: start values and limits of the parameters of signal(t)."""
+            s0 = np.array([base0] + [0.0] * k + list(q), float); lo = np.array([-50.0] * (k + 1) + list(lo), float); hi = np.array([50.0] * (k + 1) + list(hi), float); d = 1e-9 * np.maximum(np.abs(s0), 1e-3)
+            def mu(t):
+                e = np.zeros(len(u))
+                for j in range(k, -1, -1): e = e * u + t[j]
+                return np.exp(np.clip(e, -50, 50)) + signal(t[k + 1:])
+            z = least_squares(lambda t: dev(mu(t)), np.clip(s0, lo + d, hi - d), bounds=(lo, hi), x_scale=np.maximum(np.abs(s0), 1e-2), max_nfev=400); return 2 * z.cost, z.x, mu(z.x)
+        def order(q, lo, hi, signal):
+            F = [fit(k, q, lo, hi, signal) for k in range(1, pmax + 1)]; k = _pick(np.array([-f[0] / 2 for f in F])) + 1; return k, F[k - 1]
+        # A: as labelled. Parameters 0 and 1: width scale and tail share of the narrow peaks, as in B
+        qa, la, ha, fa = [1.0, 0.1], [0.5, 0.0], [2.0, 0.6], []
+        for p in G:
+            m, r, s = p["mass"], p["res"], max(p["signal"], 1.0); j = int(np.argmax(p["shapes"])) if p["shapes"] else 0; w = 2 * r; i = len(qa)
+            if p["kind"] == "narrow": qa += [s, m]; la += [0.0, m * (1 - w)]; ha += [np.inf, m * (1 + w)]; fa.append(lambda t, i=i: t[i] * _template(x, t[i + 1], t[0] * resfun(t[i + 1]), t[1])[sel])
+            elif p["kind"] == "broad": R = max(p["width_ratio"], 2.1); qa += [s, m, R * r]; la += [0.0, m * (1 - R * r), 2 * r]; ha += [np.inf, m * (1 + R * r), 8 * r]; fa.append(lambda t, i=i: t[i] * _template(x, t[i + 1], t[i + 2], 0.0)[sel])
+            else: sg = 1.0 if j == len(RATIO) else -1.0; qa += [s / 3, m, r]; la += [0.0, m * (1 - w), 0.5 * r]; ha += [np.inf, m * (1 + w), 2 * r]; fa.append(lambda t, i=i, sg=sg: t[i] * dx / (t[i + 1] * t[i + 2]) * ndtr(sg * (t[i + 1] - cs) / (t[i + 1] * t[i + 2])))
+        ka, (da, ta, _) = order(qa, la, ha, lambda t: sum(f(t) for f in fa))
+        # B: narrow peaks only. The background order (1 or 2) is chosen on the bins outside the excesses, as in _order, so that the polynomial cannot imitate a peak
+        out = np.ones(len(D), bool); Q = np.stack([u ** q for q in range(3)], 1)
+        for p in G: out &= np.abs(np.log(cs / p["mass"])) > p["mask"]
+        if out.sum() < 5: continue
+        F = [fitb(D[out], Q[out], a + 2) for a in range(2 if out.sum() >= 8 else 1)]; kb = _pick(np.array([f[0] if f[2] else -1e300 for f in F])) + 1; mub = np.exp(np.clip(Q[:, :kb + 1] @ F[kb - 1][1][:kb + 1], -50, 50))
+        def peaksfit(pos):
+            f = lambda t: sum(t[2 + 2 * i] * _template(x, t[3 + 2 * i], t[0] * resfun(t[3 + 2 * i]), t[1]) for i in range(len(pos)))[sel]
+            q = [1.0, 0.1] + [v for m, s in pos for v in (s, m)]; lo = [0.5, 0.0] + [v for m, s in pos for v in (0.0, m * (1 - 1.5 * resfun(m)))]; hi = [2.0, 0.6] + [v for m, s in pos for v in (np.inf, m * (1 + 1.5 * resfun(m)))]
+            return fit(kb, q, lo, hi, f)
+        pos = []; db = dev(mub) @ dev(mub); tb = None; free = lambda t: [(float(t[kb + 4 + 2 * i]), max(float(t[kb + 3 + 2 * i]), 1.0)) for i in range((len(t) - kb - 3) // 2)]
+        while len(pos) < len(G) + 3:
+            best = None; m = a0 * (1 + 2 * r0)                       # where is most missing? matched filter on the differences, then the full fit with a peak there
+            while m < a1 * (1 - 2 * r0):
+                r = resfun(m)
+                if all(abs(np.log(m / v[0])) > COMPW * r for v in pos): g = _template(x, m, r, 0.0)[sel]; v = np.maximum(mub, 1.0); w = float((g * g / v).sum()); z = float((g * (D - mub) / v).sum()) / sqrt(max(w, 1e-12)); best = (z, m, z / sqrt(max(w, 1e-12))) if best is None or z > best[0] else best
+                m *= 1 + 0.25 * r
+            if best is None or best[0] <= 0: break
+            d2, t2, mu2 = peaksfit(pos + [(best[1], max(best[2], 1.0))]); new = free(t2)
+            if db - d2 < DSPLIT or new[-1][1] < SMALL * max(s for _, s in new): break
+            pos, db, tb, mub = new, d2, t2, mu2
+        while len(pos) > 1:                                         # a peak that became useless when later ones were added is taken out
+            T = [peaksfit(pos[:i] + pos[i + 1:]) for i in range(len(pos))]; i = min(range(len(pos)), key=lambda i: T[i][0])
+            if T[i][0] - db >= DSPLIT: break
+            db, tb, mub = T[i]; pos = free(tb)
+        if not pos or (not odd and len(pos) <= nreal): continue
+        if not odd:                                                 # the curve of A may also have swallowed a hump: A gets one wide Gaussian at the centre of the peaks that only B has
+            add = [v for v in pos if all(abs(np.log(v[0] / p["mass"])) > COMPW * r0 for p in G if real(p))] or pos; m = sum(a * b for a, b in add) / sum(b for _, b in add); i = len(qa)
+            da = min(da, order(qa + [sum(b for _, b in add), m, 3 * r0], la + [0.0, m * (1 - 4 * r0), 2 * r0], ha + [np.inf, m * (1 + 4 * r0), 8 * r0], lambda t: sum(f(t) for f in fa) + t[i] * _template(x, t[i + 1], t[i + 2], 0.0)[sel])[1][0])
+        if da - db < DSPLIT * max(len(pos) - nreal, 1): continue
+        changed += 1; w, f = float(tb[kb + 1]), float(tb[kb + 2]); left = list(range(len(pos))); chi = float(((D - mub) ** 2 / np.maximum(mub, 1.0)).sum() / max(len(D) - len(tb), 1))
+        def entry(i):
+            """Peak i of B: significance from the same fit without it; global p-value: local p times the number of masses in the region (bound)."""
+            m, s = pos[i]; rest = pos[:i] + pos[i + 1:]; z = sqrt(max((peaksfit(rest)[0] if rest else float(dev(np.exp(np.clip(Q[:, :kb + 1] @ F[kb - 1][1][:kb + 1], -50, 50))) ** 2 @ np.ones(len(D)))) - db, 0.0)); r = resfun(m); nt = int(np.log(a1 / a0) / (0.5 * r)) + 1
+            b = float(np.maximum(mub - s * _template(x, m, w * r, f)[sel], 0.0)[np.abs(cs - m) < 1.5 * m * r].sum())
+            return dict(mass=m, Z=z, kind="narrow", width_ratio=w, near=None, res=float(r), mask=float(MASKW * r), signal=s, signal_err=s / max(z, 1e-9), bkg_in_peak=b, chi2ndf=chi, order=int(kb), p_global=float(min(1.0, 0.5 * erfc(z / sqrt(2)) * nt)), p_global_is_limit=False, resolved=True, dlnl=float(da - db))
+        for p in sorted(G, key=lambda p: -p["Z"]):                 # every excess of the list gets the nearest peak of B; narrow ones that were not in question stay as they were found
+            j = min(left, key=lambda i: abs(np.log(pos[i][0] / p["mass"])), default=None); close = j is not None and abs(np.log(pos[j][0] / p["mass"])) < 2 * p["res"]
+            if real(p) and all(p is not q for q in bad): left = [i for i in left if not (close and i == j)]
+        for p in sorted(bad, key=lambda p: -p["Z"]):
+            j = min(left, key=lambda i: abs(np.log(pos[i][0] / p["mass"])), default=None)
+            if j is not None: left.remove(j); p.update(entry(j), shape_before=p["kind"], Z_before=p["Z"])
+        for i in left: peaks.append(dict(entry(i), shapes=[], shape_before=None))
+    return changed
 
 def scan(N, edges, resfun, ntoy=200, W=8.0, pmax=4, minn=30, step=0.5, seed=1, maxtoy=None, maxpeaks=MAXPEAKS):
     """Scan one mass histogram (counts N, bin edges). resfun(m) = relative peak width. Returns None if nothing can be fitted.
@@ -498,8 +602,11 @@ def scan(N, edges, resfun, ntoy=200, W=8.0, pmax=4, minn=30, step=0.5, seed=1, m
         while a > 0 and mask[a - 1] and not mask0[a - 1]: a -= 1
         while b < len(c) - 1 and mask[b + 1]: b += 1
         p["lo"], p["hi"] = (float(x[a]), float(x[b + 1])) if mask[j] else (p["mass"], p["mass"])
+    if lists:                                             # strong "edges" and "broad" excesses that are narrow peaks with close neighbours
+        old = len(peaks); resolve(N, x, peaks, mask0, resfun, W, pmax)
+        for p in peaks[old:]: q0 = min(peaks[:old], key=lambda v: abs(v["mass"] - p["mass"])); p["lo"], p["hi"] = q0["lo"], q0["hi"]
     if lists and len(peaks) > 1:                          # peaks hidden between two others: common fit
-        for p in companions(N, x, peaks, mask0, resfun, W, pmax): j = int(np.argmin(np.abs(c - p["mass"]))); q0 = min(peaks, key=lambda v: abs(v["mass"] - p["mass"])); p["lo"], p["hi"] = q0["lo"], q0["hi"]; peaks.append(p)
+        for p in companions(N, x, peaks, mask0, resfun, W, pmax): q0 = min(peaks, key=lambda v: abs(v["mass"] - p["mass"])); p["lo"], p["hi"] = q0["lo"], q0["hi"]; peaks.append(p)
     p = peaks[0]
     return dict(mass=p["mass"], Z_local=p["Z"], p_local=float(0.5 * erfc(p["Z"] / sqrt(2))), signal=p["signal"], signal_err=p["signal_err"], bkg_in_peak=p["bkg_in_peak"], chi2ndf=p["chi2ndf"], order=p["order"], kind=p["kind"], width_ratio=p["width_ratio"],
-                p_global=p["p_global"], p_global_is_limit=p["p_global_is_limit"], ntoy=n, trials=_trials(q), ntested=int((CH0 >= 0).sum()), nfailed=int((CH0 == -2).sum()), peaks=peaks, profile=(ms, Z0), smooth=B)
+                p_global=p["p_global"], p_global_is_limit=p["p_global_is_limit"], ntoy=n, trials=_trials(q), tail=tail(q), ntested=int((CH0 >= 0).sum()), nfailed=int((CH0 == -2).sum()), peaks=peaks, profile=(ms, Z0), smooth=B)

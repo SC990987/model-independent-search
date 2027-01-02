@@ -50,6 +50,21 @@ class Store:
         a = np.array(unpack(self.index["a"][i])); b = np.array(unpack_comp(self.index["b"][i])); names = [HYP[k] for k in np.nonzero(b)[0]]; u = self.unc.copy()
         k = [q for q, n in (("mu", (MM, MP)), ("el", (EM, EP)), ("tau", (TM, TP))) if a[list(n)].any()] + ["mu" if n.endswith(("(mm)", "(mu)")) else "tau" if n.endswith(("(tau)", "(qq)", "(bb)", "(had)", "(gamgam)")) else "el" for n in names]
         u[self.proc.index("NONPROMPT")] = max(self.closure[q] for q in k) if k else max(self.closure.values()); return u
+    @functools.cached_property
+    def fakeunc(self):
+        """Shifts of the sideband prediction per class, 10% bin and factor (mis/fakeunc.py), sorted by class, and the column of the classes; None if the store does not have them."""
+        import os
+        if not os.path.exists(f"{self.path}/fakeunc.npy"): return None
+        F = np.load(f"{self.path}/fakeunc.npy", mmap_mode="r"); return F, np.array(F["i"])
+    def factor_shifts(self, i, var):
+        """{number of the factor: shift of the predicted yield in each 10% bin if the factor is one standard deviation larger}, first bin; None if there are none."""
+        F = self.fakeunc
+        if F is None: return None
+        k = np.int32(i); r = np.array(F[0][np.searchsorted(F[1], k):np.searchsorted(F[1], k, side="right")]); r = r[r["var"] == VARS[var]]
+        if not len(r): return None
+        b0 = int(r["bin"].min()); n = int(r["bin"].max()) - b0 + 1; out = {}
+        for f in np.unique(r["f"]): q = r[r["f"] == f]; out[int(f)] = np.zeros(n); out[int(f)][q["bin"].astype(int) - b0] = q["v"]
+        return b0, out
     def shapes(self, i, var, trig=None):
         """Relative shifts of the total yield, {name: array over 10% bins}, first bin; None if the combination has no systematics rows (only exclusive classes
         of triggered events have them). Detector effects move all processes together; the scale variation is one entry per process (envelope)."""

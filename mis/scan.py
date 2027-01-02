@@ -37,12 +37,24 @@ def shape_shifts(S, i, var, trig, b0, step, B, small=0.002, miss=0.0):
         if np.abs(v).sum() > small * B.sum(): out.append(np.clip(v, -B, B))
     return np.array(out) if out else np.zeros((0, len(B)))
 
+def fake_shifts(S, i, var, b0, step, B, k=1.0, small=0.01):
+    """Absolute shifts per bin of the sideband prediction, one row per measured factor (one standard deviation each), to be added to syst(). Factors below 1% of the largest are lumped
+    together. The table has 10% bins: a finer histogram shares the shift of a 10% bin out in proportion to the background, evenly where there is none. k: luminosity as a fraction of the full one."""
+    q = S.factor_shifts(i, var)
+    if q is None: return np.zeros((0, len(B)))
+    c0, T = q; j = (b0 + np.arange(len(B))) * step // 10; u, inv = np.unique(j, return_inverse=True); b = np.maximum(B, 0); t = np.bincount(inv, b)[inv]; w = np.where(t > 0, b / np.where(t > 0, t, 1.0), 1.0 / np.bincount(inv)[inv])
+    at = j - c0; ok = (at >= 0) & (at < len(next(iter(T.values())))); H = np.array([np.where(ok, v[np.clip(at, 0, len(v) - 1)], 0.0) * w * k for v in T.values()]); s = np.abs(H).sum(1); keep = s > small * max(s.max(), 1e-300)
+    return np.vstack([H[keep], np.sqrt((H[~keep] ** 2).sum(0))[None]]) if (~keep).any() else H
+
 def region_job(a):
     """One histogram: data ~ Poisson(half `dh`), background = the other half without the processes in `drop`.
     o["samples"]: use the variant that accounts for samples with no event in a region. o["model"] = "data": in the classes that the prediction from the collision data
-    sideband describes (Store.covered), it replaces simulated QCD, photon+jets and diphoton events (mis/fakes.py)."""
+    sideband describes (Store.covered), it replaces simulated QCD, photon+jets and diphoton events (mis/fakes.py). Its uncertainty is the flat one of the method (Store.unc_of) and, if the store has
+    them, one independent shift per measured factor (fake_shifts; o["factors"] = False leaves them out)."""
     i, var, o = a; S = _S; k = o.get("lumi", 1.0); by = "sample" if o.get("samples") else "process"; mo = "data" if o.get("model") == "data" and S.covered(i) else "sim"
     if mo == "data" and not S.has_sideband: raise SystemExit("model=data needs a store that holds the sideband prediction from collision data (process NONPROMPT)")
+    fac = mo == "data" and o.get("syst", True) and o.get("factors", True)
+    if fac and S.fakeunc is None: raise SystemExit(f"{S.path} has no fakeunc.npy (uncertainty of every QCD factor): run python -m mis.fakeunc first, or give factors=False to scan without it")
     ref = S.hist(i, var, trig=o.get("trig"), model=mo)
     if ref is None: return None
     b0, step, _, _ = ref; n = ref[2].shape[1]; edges = S.edges(b0, step, n); H = []; nr = len(S.samples if by == "sample" else S.proc)
@@ -56,7 +68,7 @@ def region_job(a):
     # Uncertainties come from the background half only, as in a real search. The pseudo-data mean has the same expected MC variance, so it counts twice (mult = 2).
     # (Using the pseudo-data's own variance would hide excesses: an upward fluctuation would raise its own uncertainty.)
     if by == "process":
-        B = np.maximum(WB.sum(0), 0); sy = syst(WB, S.unc_of(i, mo)) if o.get("syst", True) else []; sy = np.vstack([sy, shape_shifts(S, i, var, o.get("trig"), b0, step, B)]) if o.get("shape") else sy; r = R.scan(N, B, VB.sum(0) * mult, sy, **kw)
+        B = np.maximum(WB.sum(0), 0); sy = syst(WB, S.unc_of(i, mo)) if o.get("syst", True) else []; sy = np.vstack([sy, shape_shifts(S, i, var, o.get("trig"), b0, step, B)]) if o.get("shape") else sy; sy = np.vstack([sy, fake_shifts(S, i, var, b0, step, B, k)]) if fac else sy; r = R.scan(N, B, VB.sum(0) * mult, sy, **kw)
     else:
         # A sample is present if it has simulated events here (sum of squared weights > 0), whatever the sign of their sum.
         # w: effective weight, yield / (yield^2 / variance) units, so that redrawing "counts" reproduces the variance also with negative weights.
@@ -67,7 +79,7 @@ def region_job(a):
         # complete floor: every sample of the model that has no event in this histogram could still contribute up to the 68% limit of zero events.
         # A half holds half of the simulated events, so there each event stands for twice as many real ones.
         dropped = set(o.get("drop", ())) | set(o.get("data_drop", ())); absent = ~m & np.array([S.proc[q] not in dropped for q in S.s2p]) & S.in_model(mo); fl = float(((R.ZERO * S.wevent[absent] * 2.0 * k) ** 2).sum()) if o.get("floor") else 0.0
-        P_ = np.zeros((len(S.proc), n)); np.add.at(P_, g, WB); B = np.maximum(WB.sum(0), 0); sy = syst(P_, u) if o.get("syst", True) else np.zeros((0, n)); sh = shape_shifts(S, i, var, o.get("trig"), b0, step, B) if o.get("shape") else None; sy = np.vstack([sy, sh]) if sh is not None else sy
+        P_ = np.zeros((len(S.proc), n)); np.add.at(P_, g, WB); B = np.maximum(WB.sum(0), 0); sy = syst(P_, u) if o.get("syst", True) else np.zeros((0, n)); sh = shape_shifts(S, i, var, o.get("trig"), b0, step, B) if o.get("shape") else None; sh = np.vstack(([] if sh is None else [sh]) + [fake_shifts(S, i, var, b0, step, B, k)]) if fac else sh; sy = np.vstack([sy, sh]) if sh is not None else sy
         r = R.scan_samples(N, WB / w[:, None], w, sy, g, u, lu, mult=mult, floor2=fl, Vs=VB, wz=wz, shape=sh, **kw)
     if r is None: return dict(i=i, var=var, scanned=False, N=int(N.sum()), B=float(B.sum()), wmax=wm)
     r["wmax"] = wm; r["trusted"] = wm <= WTRUST
@@ -95,7 +107,8 @@ def thinned(W, V, rng, f=None, lose=0.05):
     """Counts per bin after keeping events with probability f*weight, the fraction f of the full luminosity they correspond to, and the yield left out.
     Whole samples with the heaviest events are left out as long as together they hold less than `lose` of the yield; never single bins,
     because that would put steps into the spectrum."""
-    w = np.where(W > 0, V / np.where(W > 0, W, 1), 0.0); y = W.sum(1); m = w.max(1); use = np.ones(len(W), bool); out = 0.0
+    w = np.where(W > 0, V / np.where(W > 0, W, 1), 0.0); w[W < 0.5 * w] = 0.0      # fewer than half an effective event: positive and negative weights cancel, no event is drawn here, and V/W is not the weight of anything
+    y = W.sum(1); m = w.max(1); use = np.ones(len(W), bool); out = 0.0
     for p in np.argsort(-m):
         if out + y[p] > lose * y.sum(): break
         out += y[p]; use[p] = False
@@ -136,13 +149,14 @@ def run(path, jobs, fn, nproc=6):
 
 def search_wide(results):
     """One p-value for a whole scan (many histograms): the chance that ANY of them shows a global p-value as small as the smallest one seen.
-    Per histogram the global p-value comes from pseudo-experiments; below their reach (no pseudo-experiment as extreme) it is extended with
-    the histogram's effective number of independent regions T: p = 1-(1-p_local)^T. Over histograms the bound is n x smallest p
+    Per histogram the global p-value comes from pseudo-experiments; below their reach (no pseudo-experiment as extreme) it is extended: finder 1 with
+    the histogram's effective number of independent regions T, p = 1-(1-p_local)^T; finder 2 with the fitted tail of its pseudo-experiments (scan_peak.tail). Over histograms the bound is n x smallest p
     (Bonferroni): valid whatever the correlations between histograms (classes that share events, the three variables of a class), and
     exact to first order when they are independent. Also returns how many histograms fall below fixed thresholds and how many are expected."""
     s = [a for a in results if a and a.get("scanned")]
     if not s: return dict(n=0, p_search=1.0)
-    pg = np.array([-np.expm1(a.get("trials", 1.0) * np.log1p(-min(a["p_local"], 0.5))) if a["p_global_is_limit"] else a["p_global"] for a in s]); pg = np.where([a["p_global_is_limit"] for a in s], np.minimum(pg, [a["p_global"] for a in s]), pg)
+    ext = lambda a: P.p_tail(a["tail"], a["Z_local"]) if a.get("tail") else -np.expm1(a.get("trials", 1.0) * np.log1p(-min(a["p_local"], 0.5)))
+    pg = np.array([ext(a) if a["p_global_is_limit"] else a["p_global"] for a in s]); pg = np.where([a["p_global_is_limit"] for a in s], np.minimum(pg, [a["p_global"] for a in s]), pg)
     j = int(np.argmin(pg)); out = dict(n=len(s), p_min=float(pg[j]), i=s[j]["i"], var=s[j].get("var", "M"), extended=bool(s[j]["p_global_is_limit"]), p_search=float(min(1.0, len(s) * pg[j])))
     out["counts"] = {f"{x:g}": dict(seen=int((pg < x).sum()), expected=len(s) * x) for x in (0.05, 0.01, 0.00135)}
     return out

@@ -1,6 +1,8 @@
 """Peaks between two others (Upsilon(2S)): the common fit of scan_peak.companions on invented spectra.
 Two outer peaks with the spacing of Upsilon(1S) and (3S) and with tails (a share of the events has twice the width). No middle peak: how
-often is one reported? With a middle peak: is it found, where, and with how many events?   python tests/test_companion.py [seed]"""
+often is one reported? With a middle peak: is it found, where, and with how many events?
+"reported": a narrow peak with global p < 0.05 that is more than 1.5% away from both outer peaks, whatever step of the finder made it (until 2027-01-02 only those of companions() were
+counted, which misses the ones that resolve() finds first).   python tests/test_companion.py [seed]"""
 import sys, json, numpy as np; sys.path.insert(0, ".")
 from scipy import stats
 from mis import scan_peak as P
@@ -10,7 +12,7 @@ for name, n1, n2, n3, nb_ in (("no middle peak", 6000, 0, 2000, 2e4), ("no middl
     B = c ** -2.0 * np.diff(e); B *= nb_ / B.sum(); hit = 0; M = []; S = []; Z = []
     for t in range(nt):
         w = rng.uniform(0.9, 1.2); f = rng.uniform(0.1, 0.4); r = P.scan(rng.poisson(B + n1 * g(9.460, w * res, f) + n2 * g(10.023, w * res, f) + n3 * g(10.355, w * res, f)), e, lambda m: res, ntoy=1)
-        q = [p for p in r["peaks"] if "companion_of" in p and p["p_global"] < 0.05]
+        nar = [p for p in r["peaks"] if p["kind"] == "narrow" and p["p_global"] < 0.05]; q = [p for p in nar if min(abs(p["mass"] / 9.460 - 1), abs(p["mass"] / 10.355 - 1)) > 0.015]
         if q: hit += 1; p = max(q, key=lambda v: v["Z"]); M.append(p["mass"]); S.append(p["signal"]); Z.append(p["Z"])
     o = dict(case=name, spectra=nt, reported=hit, true_events=n2, median_mass=float(np.median(M)) if M else None, median_events=float(np.median(S)) if S else None, median_Z=float(np.median(Z)) if Z else None); out.append(o); print(json.dumps(o), flush=True)
 # one wide peak alone must not be split: a Breit-Wigner of the Z width smeared with the resolution, and a strong double-Gaussian peak

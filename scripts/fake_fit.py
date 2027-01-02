@@ -12,6 +12,8 @@ def load(d, sim=True, drop=()):
     S = json.load(open("config/samples_2018.json"))["samples"]; X = json.load(open("config/xsec_2018.json")); L = json.load(open("config/year_2018.json"))["lumi_fb"]; L = L["value"] if isinstance(L, dict) else L; F = {f: json.loads(str(np.load(f)["meta"])) for f in sorted(glob.glob(f"{d}/*.npz"))}; tot = {}
     F = {f: m for f, m in F.items() if bool(m["data"]) != sim}
     for m in F.values(): k = m["sample"] if not sim else S[m["sample"]]["primary"] + m["select"]; tot[k] = tot.get(k, 0) + m["sumgenw"]
+    if sim:      # no process may be simulated twice: of the Z+jets samples only the inclusive one belongs here (mis/control.py)
+        for st in json.load(open("config/year_2018.json"))["stitch"].values(): assert not {S[m["sample"]]["primary"] for m in F.values()} & (set(st["samples"]) - {st["inclusive"]}), "samples that are parts of the inclusive one"
     R, G = [], []
     for f, m in F.items():
         r = np.load(f)["R"]; r = (r[~reg(r, drop)] if drop else r).astype(np.float64)

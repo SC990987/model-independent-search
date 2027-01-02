@@ -23,14 +23,18 @@ def num(x, d=3):
     return rf"${x / 10**e:.{max(d - 2, 0)}f}\times10^{{{e}}}$"
 def thin(s): return re.sub(r"(?<=\d),(?=\d{3})", r"\\,", s)                                  # thousands separators only, not commas in text
 def write(n, s): open(f"docs/tab/{n}.tex", "w").write(s.removesuffix(r"\\"))     # the guide adds the last line end
-# samples, one line per process
-g = {}
+# samples, one line per process. An output is not a data set: large data sets are in up to 8 outputs. Extensions have the cross section of the main sample, and the joined
+# Z+jets samples (config "stitch") all describe the process of the inclusive one: each cross section counts once.
+INC = {t["name"]: t["inclusive"] for t in json.load(open("config/year_2018.json"))["stitch"].values()}; g = {}
 for f, n in N.items(): g.setdefault((n["group"], n["process"]), []).append(n)
 r = []
 for (gr, p), v in sorted(g.items()):
-    ev = sum(n["events"] for n in v); w = [n["wevent"] for n in v if n.get("wevent")]; src = X[v[0]["sample"]]["source"]; s = "missing" if src.startswith("MISSING") else ("generator" if "GenXSec" in src else "published"); xs = sum(X[n["sample"]]["xsec_pb"] or 0 for n in v if not n["sample"].endswith("ext1") or not any(m["sample"] == n["sample"][:-5] for m in v)); u = max((n["rel_unc"] or 0) for n in v)
-    r.append(f"{tex(gr)} & {tex(p)} & {len(v)} & {ev/1e6:.2f} & {num(xs) if xs else '--'} & {s} & {f'{100*u:.0f}' if u else '--'} & {num(max(w), 2) if w else '--'} \\\\")
-write("samples", "\n".join(r)); M["Events"] = f"{sum(n['events'] for n in N.values())/1e9:.2f}"; M["Outputs"] = len(N); M["Datasets"] = len({n["sample"] for n in N.values()}); M["DataEvents"] = f"{sum(n['events'] for n in DATA)/1e9:.2f}"; M["DataSets"] = len({n["sample"] for n in DATA})      # collision data: sideband prediction only
+    ev = sum(n["events"] for n in v); w = [n["wevent"] for n in v if n.get("wevent")]; src = X[v[0]["sample"]]["source"]; s = "missing" if src.startswith("MISSING") else ("generator" if "GenXSec" in src else "published"); sm = {n["sample"] for n in v}; xs = sum(X[s]["xsec_pb"] or 0 for s in {INC.get(n["primary"]) or re.sub(r"_ext\d$", "", n["sample"]) for n in v}); u = max((n["rel_unc"] or 0) for n in v)
+    r.append(f"{tex(gr)} & {tex(p)} & {len(sm)} & {ev/1e6:.2f} & {num(xs) if xs else '--'} & {s} & {f'{100*u:.0f}' if u else '--'} & {num(max(w), 2) if w else '--'} \\\\")
+write("samples", "\n".join(r)); rd = {}
+for n in N.values(): k = rd.setdefault(n["sample"], {}); k[n.get("select")] = k.get(n.get("select"), 0) + n["events"]
+assert all(len(set(v.values())) == 1 for v in rd.values())                                  # both passes of a Z+jets sample (tautau, notautau) read the same events: count them once
+M["Events"] = f"{sum(max(v.values()) for v in rd.values())/1e9:.2f}"; M["Outputs"] = len(N); M["Datasets"] = len({n["sample"] for n in N.values()}); M["DataEvents"] = f"{sum(n['events'] for n in DATA)/1e9:.2f}"; M["DataSets"] = len({n["sample"] for n in DATA})      # collision data: sideband prediction only
 th = [n["rel_unc"] for n in N.values() if "scale" in str(n.get("unc_source", ""))]; M["ThN"] = len({n["sample"] for n in N.values() if "scale" in str(n.get("unc_source", ""))}); M["ThLo"] = f"{100*min(th):.0f}" if th else "--"; M["ThHi"] = f"{100*max(th):.0f}" if th else "--"
 # truth
 T = J("truth"); f3 = lambda x: "--" if x is None else (f"{x:.2f}" if x >= .005 else num(x, 1))

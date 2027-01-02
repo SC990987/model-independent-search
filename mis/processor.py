@@ -34,7 +34,7 @@ class Classifier(processor.ProcessorABC):
     """One instance per dataset. process(events) can be called on successive chunks; results accumulate in self."""
     def __init__(self, process, year="2018", select="", sample="", group="", data=None):
         """data: name of the primary data set if this is collision data (only the sideband prediction is filled then; mis/fakes.py), else None."""
-        self.group = group; self.data = data; self.Y = combos.new_table(1 << 16, W_.NSYS, np.float32); self.C = load(year); self.key = process; self.select = select; self.sample = sample; self.T = combos.new_table(); self.R = combos.new_table(1 << 12)
+        self.group = group; self.data = data; self.Y = combos.new_table(1 << 16, W_.NSYS, np.float32); self.C = load(year); self.key = process; self.select = select; self.sample = sample; self.T = combos.new_table(); self.R = combos.new_table(1 << 12); self.Z = combos.new_table(1 << 16, 1)
         self.out = (np.zeros(objects.ND), np.zeros(4), np.zeros((NC, 6)), np.zeros((NC, 6)), np.zeros((NC, 3)), np.zeros((NC, 3)), np.zeros((NC, NC)), np.zeros(200), np.zeros(8), np.zeros((NC, 2, 100)), np.zeros((NK, 3, 101)))
         self.meta = dict(events=0, sumgenw=0.0, sumgenw2=0.0, kept=0, overlap_removed=0, filter_removed=0, sumw_kept=0.0, trig=0.0, vetoed_map=0, vetoed_hem=0, sideband_copies=0, sumw_factor=0.0, scale_events=0, pdf_events=0, pdf_n=0, pdf_doc="")
         self.sum_scale = np.zeros(9); self.sum_pdf = np.zeros(103)
@@ -84,24 +84,24 @@ class Classifier(processor.ProcessorABC):
         if not len(e): return None
         vm, new = FK.promote(mats, e, kind, pos); off, typ, X, iso, col, src = objects.build_src(*vm, np.zeros(objects.ND)); ok = FK.survived(kind, new, off, col, src)
         O = TR_.Objects(off, typ, X, iso, vm[8]); t, _, lf = TR_.decide({p: v[e] for p, v in hlt.items()}, C, O, len(e)); ok &= t         # only triggered events: nothing else is ever compared with data
-        f = np.ones(len(e)); need = ~trig0[e]
+        f = np.ones(len(e)); need = ~trig0[e]; num = np.full((len(e), 2), -1); rel = np.zeros((len(e), 2))          # number and relative uncertainty of the factor of each promoted object
         for c in range(2):
             q = np.nonzero(kind[:, c] >= 0)[0]
             for k in range(3):
                 j = q[kind[q, c] == k]
-                if len(j): m = vm[FK.MATS[k]][1][new[j, c]]; f[j] *= FK.factor(C, np.full(len(j), k), m[:, 0], m[:, 1], need[j])
+                if len(j): m = vm[FK.MATS[k]][1][new[j, c]]; f[j] *= FK.factor(C, np.full(len(j), k), m[:, 0], m[:, 1], need[j]); num[j, c], rel[j, c] = FK.factor_number(C, np.full(len(j), k), m[:, 0], m[:, 1], need[j])
         f *= np.where(kind[:, 1] >= 0, -1.0, 1.0) * (w[e] if real is None else -w[e] * lf); ok &= f != 0
-        return (off, typ, X, iso, vm[8], np.where(ok, f, 0.0), half[e], ok, len(e)) if ok.any() else None
+        return (off, typ, X, iso, vm[8], np.where(ok, f, 0.0), half[e], ok, len(e), num, rel) if ok.any() else None
 
-    def fill(self, A, w, half, trig, extra, WS, c0, mode, gen, only=None):
-        """Run the compiled loop in steps; the hash tables are grown between steps, never inside compiled code."""
+    def fill(self, A, w, half, trig, extra, WS, c0, mode, gen, tab="Y"):
+        """Run the compiled loop in steps; the hash tables are grown between steps, never inside compiled code. tab: table for the systematics (Y) or the factor uncertainties (Z)."""
         off, typ, X, iso, met = A; O = self.C["objects"]; consts = (float(O["met_w"]), float(O["softpair_mmax"])); tabs = (self.F, self.cdf, self.TT, self.ks, self.ds, self.PD, self.smin); n = len(off) - 1; step = 5000
         out = self.out if mode == 0 else (np.zeros(objects.ND), np.zeros(4)) + self.out[2:]
         for a in range(0, n, step):
             if mode != 1: self.T = combos.grow(self.T, step * 400)
             if mode == 0: self.R = combos.grow(self.R, step)
-            if mode != 2: self.Y = combos.grow(self.Y, step * 8)
-            core.loop(off, typ, X, iso, met, w, half, trig, consts, tabs, gen, *self.T, *self.R, out, a, min(a + step, n), extra, *self.Y, WS, c0, mode)
+            if mode != 2: setattr(self, tab, combos.grow(getattr(self, tab), step * 8))
+            core.loop(off, typ, X, iso, met, w, half, trig, consts, tabs, gen, *self.T, *self.R, out, a, min(a + step, n), extra, *getattr(self, tab), WS, c0, mode)
 
     def process(self, ev):
         if self.data: return self.process_data(ev)
@@ -139,10 +139,13 @@ class Classifier(processor.ProcessorABC):
     def nogen(self, n): z = np.zeros(0); return (np.zeros(n + 1, np.int64), z.astype(np.int64), z.astype(np.int64), z.astype(np.int64), z, z, z, np.zeros(n + 1, np.int64), z.astype(np.int64), np.zeros((0, 3)))
 
     def fill_prediction(self, P):
-        off, typ, X, iso, met, f, half, ok, n = P; self.meta["sideband_copies"] += int(ok.sum()); keep = np.nonzero(ok)[0]
+        off, typ, X, iso, met, f, half, ok, n, num, rel = P; self.meta["sideband_copies"] += int(ok.sum()); keep = np.nonzero(ok)[0]
         # drop the virtual events that do not count before the (slow) classification
         cnt = np.diff(off)[keep]; idx = np.concatenate([np.arange(off[i], off[i + 1]) for i in keep]) if len(keep) else np.zeros(0, np.int64); o2 = np.concatenate([[0], np.cumsum(cnt)]).astype(np.int64)
-        self.fill((o2, typ[idx], np.ascontiguousarray(X[idx]), iso[idx], np.ascontiguousarray(met[keep])), f[keep], half[keep], np.ones(len(keep), np.int64), np.full(len(keep), 1 << 18, np.int64), np.zeros((len(keep), 1), np.float32), 0, 2, self.nogen(len(keep)))
+        A = (o2, typ[idx], np.ascontiguousarray(X[idx]), iso[idx], np.ascontiguousarray(met[keep])); q = lambda c: ((1 << 18) | (np.maximum(num[keep, c], 0) << FK.FBIT), (f[keep] * rel[keep, c])[:, None])
+        # the predicted yields, and for the first promoted object the shift of the yield when its factor is one standard deviation larger; then the same shift for the second object
+        ex, ws = q(0); self.fill(A, f[keep], half[keep], np.ones(len(keep), np.int64), ex, ws, 0, 3, self.nogen(len(keep)), "Z"); two = num[keep, 1] >= 0
+        if two.any(): ex, ws = q(1); self.fill(A, f[keep], half[keep], two.astype(np.int64), ex, ws, 0, 1, self.nogen(len(keep)), "Z")          # mode 1 skips copies with trig = 0
 
     def trigger_factor(self, ev, only_mu):
         """Official factor for the isolated single-muon trigger, applied where it is the only path that triggers the event (leading isolated muon). The other
@@ -177,7 +180,7 @@ class Classifier(processor.ProcessorABC):
 
     def save(self, path, extra=None):
         import json
-        K, V, u, _ = self.T; KS, VS, uS, _ = self.Y; KR, VR, uR, _ = self.R; d, st, TR, TRn, LA, LAn, CONF, DS, TAU, SCO, BSC = self.out
-        meta = dict(self.meta, sum_scale=self.sum_scale.tolist(), sum_pdf=self.sum_pdf.tolist(), process=self.key + ("_" + self.select if self.select else ""), drop=dict(zip(objects.DROP, d.tolist())),
+        K, V, u, _ = self.T; KS, VS, uS, _ = self.Y; KR, VR, uR, _ = self.R; KF, VF, uF, _ = self.Z; d, st, TR, TRn, LA, LAn, CONF, DS, TAU, SCO, BSC = self.out
+        meta = dict(self.meta, sum_scale=self.sum_scale.tolist(), sum_pdf=self.sum_pdf.tolist(), factors=FK.factor_table(self.C["fakes"])[1] if self.C["fakes"] else [], process=self.key + ("_" + self.select if self.select else ""), drop=dict(zip(objects.DROP, d.tolist())),
                     limits=dict(zip(["events with more objects than the grouping considers", "candidate list full", "candidates beyond the best 40 ignored", "search stopped at node limit"], st.tolist())), **(extra or {}))
-        np.savez_compressed(path, K=K[u], V=V[u].astype(np.float64), KS=KS[uS], VS=VS[uS], KR=KR[uR], VR=VR[uR], TR=TR, TRn=TRn, LA=LA, LAn=LAn, CONF=CONF, DS=DS, TAU=TAU, SCO=SCO, BSC=BSC, meta=json.dumps(meta))
+        np.savez_compressed(path, K=K[u], V=V[u].astype(np.float64), KS=KS[uS], VS=VS[uS], KR=KR[uR], VR=VR[uR], KF=KF[uF], VF=VF[uF], TR=TR, TRn=TRn, LA=LA, LAn=LAn, CONF=CONF, DS=DS, TAU=TAU, SCO=SCO, BSC=BSC, meta=json.dumps(meta))

@@ -131,3 +131,24 @@ only the peak finder is used, which needs no simulated background.
   used contain only electrons from heavy quarks and from unfiltered QCD with few events.
 - 2027-01-01: **where the prediction is used** was corrected (`mis/store.py: covered`, `docs/audit.md` Section 6): it now replaces all simulated QCD, photon+jets and diphoton events, and only in exclusive classes with an isolated lepton or tau, without soft
   leptons and without a possible pair of electrons or muons. The factors, the stored prediction and the uncertainties are unchanged; no new collision data were read.
+- 2027-01-01: **correction of the Z subtraction** (`docs/audit2.md`, finding 2; batch `ctl5`, one job). The simulated Z+jets events of the control regions carried the weight that joins ten Z+jets samples,
+  although only the inclusive sample is used here; the Z subtraction was three times too small. `mis/control.py` no longer applies that weight, and it and `scripts/fake_fit.py` refuse any other Z+jets
+  sample. No definition, range or assigned uncertainty was changed, and no collision data were read again. The old inputs reproduce the old file exactly (kept in `.cache/fakes_2018_before_audit2.json`).
+  New factors: unchanged (below 2%) under 20 GeV and for taus; electrons 20-25 GeV -2% (G) and -4% (B). Above that, central / forward:
+
+  | | before | now |
+  |---|---|---|
+  | muon that fired the trigger, 26-35 GeV | 1.17 / 1.90 | 1.10 / 1.83 |
+  | the same, above 50 GeV | -58% / -14% | 0.65 / 1.76 |
+  | electron that fired the trigger, 43-60 GeV | 0.83 / 1.10 | 0.58 / 0.90 |
+  | electron that fired the trigger, above 60 GeV | -28% / -10% | 0.74 / 0.95 |
+
+  Region N, data / simulation: 0.82-0.83 (`Mu17`), 0.77-0.87 (electrons), 0.56-0.57 (`Mu8`).
+  **Weakest point, worse than before:** for central muons above 50 GeV that fired the trigger nearly all passing ones are real, and a 30% error of the W and Z simulation changes F by several times its own
+  size: uncertainty 440% in the file (180% before). The scan does not use the uncertainty per bin but the flat 50% (muons, taus) and 100% (electrons).
+- 2027-01-01: **how much depends on that bin** (`.cache/results_p9/hipt`): one file each of SingleMuon 2018A-D (2.8 M events), W+0/1/2 jets, semileptonic top pairs and Z+jets, run with all factors and with this one set to 0; only prediction rows were written.
+  Share of the net prediction: 1% (one muon, no jet), 7-9% (one jet or b jet), 15-24% (2-3 jets), 20-50% (classes with a W->mu nu label). In S_T: nothing below 100 GeV, about a third at 150-400 GeV. The assigned 50% is too small there:
+  with F = 1.76 (the value for forward muons) the whole background of `1 mu+ + 1 b` at 150-250 GeV would rise by 39% (assigned: 31%), that of `1 W+(mu) + 1 b` at 250-400 GeV by 42% (assigned: 25%); with the full 440% by 2.6 times as much.
+  No factor and no uncertainty was changed.
+- 2027-01-02: **the uncertainty of every factor is now used by the region scan** (owner's decision; `docs/audit2.md`, Section 8). All collision data were read again for the prediction only (batches `side3`, `test19`); the prediction is identical to
+  the earlier one, and only the shift per factor was added. No factor, region or flat uncertainty was changed. The flat 50%/100% stays in addition. Classes with one muon and jets at S_T of 150-400 GeV can now be scanned validly, but with little sensitivity.

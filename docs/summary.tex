@@ -1,26 +1,26 @@
 \begin{colourbox}{black!55}{black!3}{In one page: what works, what fails, what is uncertain}
 \footnotesize \textbf{What was read.} Simulation: \NEvents{} billion events from \NDatasets{} datasets, \NKept{} billion after removing double counting; each ends in exactly one class. Collision data: only the control regions for QCD and the prediction made from them (\NDataEvents{} billion events). \textbf{The search classes of the data are still closed.}
 
-\textbf{New in version 5:} the reduced scale-up (896 jobs) is complete and every test was repeated with it. It uncovered two mistakes, both corrected: the $J/\psi$ and $\Upsilon$ samples were counted 17 and 40--52 times too often, and simulated QCD was not fully taken out where data replace it (Sections~\ref{sec:samples} and~\ref{sec:qcddata}).
+\textbf{New in version 7:} three weak points of version 6 were repaired. (1) The region scan now knows how well every single QCD factor is measured (195 jobs, Section~\ref{sec:qcddata}). For one muon with jets this raises the uncertainty of the background up to three times; without it a wrong factor could have looked like a signal. (2) The peak finder tells close peaks apart: all three $\Upsilon$ states in 79 of 80 random samples (version 6: 42, Section~\ref{sec:nullpeak}). (3) The $Z$+jets samples above a $Z$ momentum of 50\,GeV were 1--9\% too low compared with the inclusive sample and are corrected (Section~\ref{sec:samples}). The main conclusions are unchanged.
 
 \textbf{Works}
 \begin{itemize}[itemsep=0pt]
 \item \textbf{Region scan, strict method, all samples, QCD from data:} no false alarm in the null test. In a real search it can look at \NCovRawS{} ungrouped and \NCovGrpS{} grouped classes; before the scale-up it could scan almost nothing. Removed top pairs or $Z\to\tau\tau$ are found.
 \item \textbf{Region scan where no simulated event stands for more than 10 real ones:} \NNullFloorXAny\% of the histograms below $p=0.05$ (chance: 5\%); a removed $WZ$, $J/\psi$ or $Z\to\tau\tau$ is found with almost no false alarm beside it.
 \item \textbf{Bitmask:} identical to brute-force counting in all 16\,000 events checked.
-\item \textbf{Lepton compounds:} real $J/\psi\to\mu\mu$ and $\Upsilon\to\mu\mu$ decays get the right label in 94--96\% of cases, on-shell $Z\to ee,\mu\mu$ in 89\%.
-\item \textbf{Peak finder:} $J/\psi$, all three $\Upsilon$ states and the $Z$ are found at the right masses without being told where to look. \NPeakLow\% of \NPeakN{} spectra have a global $p<0.05$ (chance: 5\%).
+\item \textbf{Lepton compounds:} real $J/\psi\to\mu\mu$ and $\Upsilon\to\mu\mu$ decays get the right label in 94--96\% of cases, on-shell $Z\to ee,\mu\mu$ in 88\%.
+\item \textbf{Peak finder:} $J/\psi$, $\Upsilon$ and the $Z$ are found without being told where to look. \NPeakLow\% of \NPeakN{} spectra have a global $p<0.05$ (chance: 5\%).
 \end{itemize}
 \textbf{Fails}
 \begin{itemize}[itemsep=0pt]
 \item \textbf{Rare classes stay out of reach of the strict region scan:} it covers \NCovRawP\% of the ungrouped classes it may be used for. They hold \NCovRawE\% of the events, but a new signal may well sit in the others. Classes with only jets and photons, or with a pair of electrons or muons, still depend on simulated QCD and cannot be scanned. Small processes (single top, $WW$) are not seen.
 \item \textbf{$H\to4\ell$ is not found at the threshold of the search:} \NHzzS{} Higgs events on a background of \NHzzB{} $\pm$ \NHzzBerr{}, \NHzzZnow$\sigma$ (\NHzzZexact$\sigma$ if the background were known exactly).
-\item \textbf{Peak finder:} \NPeakFalse{} false narrow peaks above 5$\sigma$ in \NPeakAllN{} spectra (Section~\ref{sec:null}).
+\item \textbf{Peak finder:} \NPeakFalse{} false narrow peaks above 5$\sigma$ in \NPeakAllN{} spectra; a sharp step in a spectrum leaves a false narrow peak in half of the cases, and close peaks with few events are not told apart (Section~\ref{sec:nullpeak}).
 \item \textbf{Tau pairs:} the score is weak. \textbf{Labels made of jets} ($W/Z\to qq$, $H\to bb$, top) and $H\to\tau\tau$ are mostly coincidences at real event rates. No threshold can change this.
 \end{itemize}
 \textbf{Uncertain}
 \begin{itemize}[itemsep=0pt]
-\item The QCD prediction: 50\% for muons and taus, 100\% for electrons; worse for one tau with few jets.
+\item The QCD prediction: 50\% for muons and taus, 100\% for electrons, plus the uncertainty of every factor. \textbf{In classes with one muon and a b jet at $S_T$ of 150--250\,GeV the background is known only to about 100\%} (Section~\ref{sec:qcddata}): the scan is valid there, but nearly blind.
 \item $J/\psi$ and $\Upsilon$ rates: leading-order calculation; $\Upsilon(1S)$ is about twice the CMS measurement.
 \item No official corrections exist for soft leptons, electrons below 10\,GeV and boosted taus.
 \item The list of detector-noise filters was written from memory and needs your check.

@@ -152,6 +152,7 @@ def join_block(r, miny):
     I["a"], I["b"], I["layer"], I["i0"], I["i1"], I["y"], I["n"] = q["a"][cs][keep], q["b"][cs][keep], L[cs][keep], e - ln, e, y[keep], nn[keep]
     return d, I, stat
 
+TAB = ("", "R", "S", "F")     # tables of an output: histograms, truth, systematics, shifts of the sideband prediction per factor (mis/fakeunc.py)
 CHUNK = 24_000_000          # rows kept in memory before a sum is reduced (48 bytes each)
 NUM = ("events", "sumgenw", "sumgenw2", "kept", "overlap_removed", "filter_removed", "sumw_kept", "trig", "scale_events", "pdf_events", "seconds", "vetoed_map", "vetoed_hem", "sideband_copies", "sumw_factor", "bad_variation_weights")
 def sum_outputs(files, out, name, groups):
@@ -165,7 +166,7 @@ def sum_outputs(files, out, name, groups):
     for k in ("drop", "limits"): m0[k] = {q: sum(m[k].get(q, 0) for m in M) for q in M[0][k]}
     m0["files_done"] = sum((m.get("files_done", []) for m in M), []); m0["files_failed"] = sum((m.get("files_failed", []) for m in M), []); m0["maxrss_mb"] = max(m.get("maxrss_mb", 0) for m in M)
     m0["summed_outputs"] = sum(m.get("summed_outputs", 1) for m in M if not m.get("part")); m0["pdf_doc"] = next((m["pdf_doc"] for m in M if m.get("pdf_doc")), ""); m0["pdf_n"] = max(m.get("pdf_n", 0) for m in M)
-    C = {k: sum(np.load(f)[k].astype(np.float64) for f in files) for k in z0.files if k not in ("K", "V", "KR", "VR", "KS", "VS", "meta")}
+    C = {k: sum(np.load(f)[k].astype(np.float64) for f in files) for k in z0.files if k not in ("meta", *(x + t for x in "KV" for t in TAB))}
     def red(K, V):
         if not len(K): return K, V
         o = np.lexsort((K[:, 2], K[:, 1], K[:, 0])); K = K[o]; V = V[o]; new = np.ones(len(K), bool); new[1:] = (K[1:] != K[:-1]).any(1); st = np.nonzero(new)[0]; return K[st], np.add.reduceat(V, st, axis=0)
@@ -173,21 +174,22 @@ def sum_outputs(files, out, name, groups):
     # Files that are already sums with the same groups are added group by group: only one group is in memory then.
     own = [m.get("sum_group") == f"{m.get('part', 0)}/{groups}" for m in M]
     for G in ([[g] for g in range(groups)] if all(own) else [list(range(groups))]):
-        T = {(t, g): [] for t in ("", "R", "S") for g in G}; new_rows = dict.fromkeys(T, 0)
+        T = {(t, g): [] for t in TAB for g in G}; new_rows = dict.fromkeys(T, 0)
         def squeeze(q):
             if T[q]: T[q] = [red(np.concatenate([a for a, _ in T[q]]), np.concatenate([b for _, b in T[q]]))]
             new_rows[q] = 0
         for f, m, o in zip(files, M, own):
             if o and m["part"] not in G: continue
             z = np.load(f)
-            for t in ("", "R", "S"):
+            for t in TAB:
+                if "K" + t not in z.files: T[t, G[0]].append((np.zeros((0, 3), np.uint64), np.zeros((0, 1)))); continue      # outputs from before this table existed
                 K = z["K" + t]; V = z["V" + t].astype(np.float64); h = None if o else part(K[:, 0], K[:, 1]) % np.uint64(groups)
                 for g in ([m["part"]] if o else G):
                     c = slice(None) if o else h == np.uint64(g); T[t, g].append((K[c], V[c])); new_rows[t, g] += len(T[t, g][-1][0])
                     if new_rows[t, g] > CHUNK // groups: squeeze((t, g))
         for g in G:
             r = {}
-            for t in ("", "R", "S"):
+            for t in TAB:
                 squeeze((t, g)); K, V = T.pop((t, g))[0]; r["K" + t] = K; r["V" + t] = V.astype(np.float32) if t == "S" else V
             mg = dict(m0, part=g, sum_group=f"{g}/{groups}")
             if g:

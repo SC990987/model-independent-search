@@ -15,9 +15,18 @@ P.update({"GluGluHToGG": (gg * BR["gg"], dg, YR), "GluGluHToMuMu": (gg * BR["mm"
           "VBFHToTauTau": (vbf * BR["tt"], dv, YR), "VBFHToBB": (vbf * BR["bb"], dv, YR), "VBF_HToZZTo4L": (vbf * 2.745e-4, dv, YR + "; BR(H->4l)=2.745e-4"), "VHToNonbb": ((wh + zh) * (1 - BR["bb"]), dz, YR),
           "WplusH_HToBB": (0.8400 * BR["bb"] * WL, dw, YR + " x " + PDG), "WminusH_HToBB": (0.5328 * BR["bb"] * WL, dw, YR + " x " + PDG), "ZH_HToBB_ZToLL": ((zh - 0.1227) * BR["bb"] * ZLL3, dz, YR + ", qq->ZH part x " + PDG),
           "ttHTobb": (tth * BR["bb"], dt, YR), "ttHToNonbb": (tth * (1 - BR["bb"]), dt, YR)})
-# The MiniAOD of the 0-50 GeV range of the Z+jets samples binned in pT(Z) is not readable. Its cross section is the inclusive one minus the other five
-# ranges, all from GenXSecAnalyzer. Check: the fraction of generator weights below 50 GeV in the inclusive sample gives 5930 +- 8 pb (.cache/audit/dy_one.py).
+# Z+jets samples that are joined (config "stitch"). All of them describe parts of the inclusive sample, so each gets the inclusive cross section (GenXSecAnalyzer) x the fraction of
+# the inclusive sample's generator weights that lies in its own range of partons and pT(Z), from all files (config/dy_cells_2018.json). Zero does not belong to the 0-50 GeV sample:
+# none of its events has LHE_Vpt = 0, where the inclusive sample has 69% of its cross section.
+# Reasons. (a) 0-50 GeV: its MiniAOD is not readable. Until 2027-01-01 it was "inclusive minus the other five ranges", 3.97 times too large (docs/audit2.md, finding 1); McM gives
+# 1437 pb (SMP-RunIISummer20UL18wmLHEGEN-00314). (b) The other samples have a GenXSecAnalyzer value, but these disagree with the inclusive sample by more than the
+# statistics allow: the part with two partons is too small by one constant factor per sample, whatever pT(Z) is: 0.980 +- 0.001 (50-100 GeV), 0.957 +- 0.002 (100-250), 0.936 +- 0.006 (250-400),
+# 0.904 +- 0.015 (400-650); the part with one parton agrees to 1%. Generator version, run card, parameters and process are the same in the unpacked gridpacks; only the cut on the pair pT
+# differs. So each gridpack carries a normalisation error of its two-parton part. Where in the generator it arises is NOT known, nor is there a proof that the inclusive
+# sample is the right one; it is the common reference because it alone covers everything and all other ranges are compared with it. The GenXSecAnalyzer values stay in the file (genxsec_pb).
+# Statistical error of the fractions: 0.1% or less below 250 GeV, 0.6% (250-400), 1.4% (400-650), 4.6% (above 650).
 DYP = "DYJetsToLL_LHEFilterPtZ-%s_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8"; DYI = "DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8"
+STITCH = {**{f"DYJetsToLL_{m}J_TuneCP5_13TeV-amcatnloFXFX-pythia8": ((None, None), m) for m in range(3)}, **{DYP % f"{a}To{'Inf' if b == math.inf else b}": ((a, b), None) for a, b in ((0, 50), (50, 100), (100, 250), (250, 400), (400, 650), (650, math.inf))}}
 gen = {}
 for f in glob.glob(".cache/xsec/logs/*.log"):
     t = open(f, errors="replace").read(); m = re.findall(r"After filter: final cross section = ([\d.e+-]+) \+- ([\d.e+-]+) (\w+)", t); e = re.findall(r"Filter efficiency \(event-level\)= \(([\d.e+]+)\) / \(([\d.e+]+)\)", t)
@@ -30,8 +39,11 @@ for n, s in S.items():
     elif g and g[0] > 0: lo = any(k in n for k in LO); d.update(xsec_pb=g[0], rel_unc=0.5 if lo else 0.1, source="GenXSecAnalyzer on MiniAOD parent" + ("; LO, 50% uncertainty as MUSiC arXiv:2010.02984 Sec. 6 and Table 4" if lo else "; NLO matrix element. Uncertainty: the 10% here is a PLACEHOLDER without source; the scan replaces it by the sample's own scale and PDF variations (mis/theory.py) where the job outputs carry them"))
     else: d.update(xsec_pb=None, rel_unc=None, source="MISSING: MiniAOD not readable (tape only) and no published value found")
     X[n] = d
-if DYP % "0To50" in X and X[DYP % "0To50"]["xsec_pb"] is None:
-    X[DYP % "0To50"].update(xsec_pb=X[DYI]["genxsec_pb"] - sum(X[DYP % r]["genxsec_pb"] for r in ("50To100", "100To250", "250To400", "400To650", "650ToInf")), rel_unc=X[DYI]["rel_unc"], source="inclusive sample minus the other five pT(Z) ranges, all GenXSecAnalyzer; " + X[DYI]["source"].split("; ", 1)[1])
+for n, rng in STITCH.items():
+    G = json.load(open("config/dy_cells_2018.json")); q = G["samples"][DYI]["signed"]; (lo, hi), parton = rng
+    fr = sum(x for e, r in zip(G["edges"], q) for m, x in enumerate(r) if (lo is None or (e > 0 and lo <= e < hi)) and (parton is None or m == parton)) / sum(map(sum, q))
+    what = f"{parton} partons (LHE_NpNLO)" if lo is None else f"{max(lo, 0)} < LHE_Vpt < {hi} GeV".replace(" < inf GeV", "")
+    X[n].update(xsec_pb=float(f"{X[DYI]['genxsec_pb'] * fr:.6g}"), rel_unc=X[DYI]["rel_unc"], source=f"inclusive sample (GenXSecAnalyzer) x fraction {fr:.6g} of its generator weights with {what}, all files (scripts/dy_cells.py); " + X[DYI]["source"].split("; ", 1)[1])
 # MCFM writes femtobarns into its event files (MCFM manual, mcfm.fnal.gov/manual.pdf: "The units of the reported cross-sections are femtobarns"),
 # while CMSSW reads the number as pb: divide by 1000. Cross-check: read as pb, gg->ZZ->2e2mu alone would exceed all of qq->ZZ->4l.
 # K factors gg->ZZ 1.7 (NLO/LO, MCFM 7.0) and qq->ZZ 1.1 (NNLO/NLO, POWHEG): arXiv:2009.01186 Sec. 3.

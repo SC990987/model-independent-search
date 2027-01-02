@@ -463,7 +463,7 @@
  "forced_decays": {"_source": "J/psi sample: '443:onMode = off', '443:onIfMatch = 13 -13' (generator settings stored in its MiniAOD); branching fraction PDG 2024, 5.961(33)%. See mis/overlap.py: forced", "JpsiPrompt": {"pdg": 443, "daughter": 13, "br": 0.05961}},
  "stitch": {
   "DY_M50": {
-   "_source": "lumi: effective luminosity in 1/fb, events x (1-2f)^2 / cross section; events: DAS; f and cross sections: GenXSecAnalyzer (f of the 0-50 GeV range: 300,000 events of the NanoAOD)",
+   "_source": "lumi: effective luminosity in 1/fb, events x (1-2f)^2 / cross section; events: DAS; f and cross sections: GenXSecAnalyzer (0-50 GeV range: f and cross section from all its files and those of the inclusive sample, scripts/dy_cells.py). The 0-50 GeV range starts just above zero: this sample has no event with LHE_Vpt = 0 exactly, where 69% of the inclusive cross section is (docs/audit2.md, finding 1; tests/test_stitch.py)",
    "name": "DYJetsToLL_M-50_joined",
    "inclusive": "DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8",
    "samples": {
@@ -480,9 +480,9 @@
      "np": 2
     },
     "DYJetsToLL_LHEFilterPtZ-0To50_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8": {
-     "lumi": 8.5967,
+     "lumi": 34.2088,
      "pt": [
-      0.0,
+      1e-06,
       50.0
      ]
     },

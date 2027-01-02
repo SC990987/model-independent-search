@@ -6,16 +6,17 @@
 \item \textbf{$H\to4\ell$} is visible but not found at the threshold of the search once the $Z$+jets background is known (Section~\ref{sec:h4l}). All ten $Z$+jets samples that exist are now read completely (850 million events). More simulation does not exist; what is left is a better rejection of misidentified leptons.
 \item \textbf{Tau pairs.} The purity now rises with the score for $\ell\tau_h$ pairs, for $e\mu$ only above 1.5; it is weak evidence; for $\tau_h\tau_h$ the purity falls above a score of 1; labels $H\to\tau\tau$ are right in less than 1\% of cases and take 18\% of the real $Z\to\tau\tau$ decays (Section~\ref{sec:truth}).
 \item \textbf{Labels made of jets} are mostly coincidences at real event rates. No threshold can change that: a real $W\to qq$ is one in $10^3$--$10^4$ multijet events, and the mass of two jets cannot separate better than about a factor 20.
-\item \textbf{Peak finder:} local significances about 0.3$\sigma$ too high near 3$\sigma$; peaks at the maximum of a jet spectrum ($W\to qq$, top) not found; \NPeakFalse{} false narrow peaks above 5$\sigma$ in \NPeakAllN{} spectra (Section~\ref{sec:null}). Possible repairs: leave out the last bins below a limit that the selection sets itself, take the shape of the $Z$ and $J/\psi$ from simulation, and allow more flexible curves where a spectrum has very many events.
-\item \textbf{One p-value for the whole search} exists now (number of histograms times the smallest global p-value). It is valid for any correlation between histograms and conservative: with 3000 histograms a search-wide 5$\sigma$ needs a local excess of about 7$\sigma$.
+\item \textbf{Peak finder:} local significances about 0.3$\sigma$ too high near 3$\sigma$; peaks at the maximum of a jet spectrum ($W\to qq$, top) not found; \NPeakFalse{} false narrow peaks above 5$\sigma$ in \NPeakAllN{} spectra (Section~\ref{sec:nullpeak}). Close peaks are told apart since version 7 if each of them is strong enough, but a sharp step in a spectrum still leaves a false narrow peak of about 5$\sigma$ in half of the cases. Possible repairs: choose the order of the smooth curve without the step, leave out the last bins below a limit that the selection sets itself, take the shape of the $Z$ and $J/\psi$ from simulation, and allow more flexible curves where a spectrum has very many events.
+\item \textbf{One p-value for the whole search} exists now (number of histograms times the smallest global p-value). It is valid for any correlation between histograms. With 3000 histograms a search-wide 5$\sigma$ needs a local excess of about 7$\sigma$ in the region scan and 8--9$\sigma$ in the peak finder. \emph{Corrected after the second audit:} beyond the reach of the pseudo-experiments the peak finder's global p-value used to be 2 to 25 times too small, because it assumed a fixed number of independent masses. It now follows the measured tail of the pseudo-experiments and is 1.2 to 2.2 times the direct count, which is the safe side (\texttt{tests/test\_search\_peak.py}).
 \item \textbf{Inputs for the comparison with data (added in version 4, Section~\ref{sec:samples} ff.):} efficiency corrections, energy scales and resolutions, scale and PDF variations per histogram, trigger thresholds, bad detector regions and the 2018 HEM failure are in the jobs. No official corrections exist for soft leptons, low-$p_T$ electrons and boosted taus (missing).
-\item \textbf{QCD from data:} the uncertainty is 50\% for muons and taus and 100\% for electrons. Weakest: endcap electrons of 10--15\,GeV and leptons above 50\,GeV that fired the trigger. Not described: pairs of electrons or muons from one source, soft leptons, photons.
+\item \textbf{QCD from data:} the uncertainty is 50\% for muons and taus and 100\% for electrons, and since version 7 in addition the uncertainty of every single factor. Weakest: muons above 50\,GeV that fired the trigger (440\%). With one muon and a b jet at $S_T$ of 150--250\,GeV the background is therefore known only to about 100\% (Section~\ref{sec:qcddata}). Not described: pairs of electrons or muons from one source, soft leptons, photons.
 \item \textbf{$J/\psi$ and $\Upsilon$ rates} come from a leading-order calculation with an uncertainty of 50\%. $\Upsilon(1S)$ is about twice the CMS measurement, more than the uncertainty allows. I did not scale it, because the measurement covers only part of the range.
 \item \textbf{Triggers (solved after version 3):} a \emph{prescaled} trigger keeps only one out of every $N$ events that pass it. CMS does this for processes that are too frequent to record. Its events cannot be used for a search without losing a factor $N$ of the data. I looked up the prescales of all paths in 16 runs spread over 2018. One path of the list, \code{DoubleMu4\_3\_Jpsi}, had $N=10$ all year and was removed. The others were never prescaled.
 \item \textbf{Detector-noise filters:} the list of flags was written from memory and needs your check against the JetMET recommendation.
 \item \textbf{No cross section (left out of the background, your decision):} $B\to J/\psi$, $B^+\to\psi(2S)K^+$, $B_s\to\psi(2S)\phi$ and hadronic $t\bar t\gamma$. The effect is negligible: the $B$ decays are already in the QCD simulation, and hadronic $t\bar t\gamma$ is covered by hadronic $t\bar t$ events with a radiated photon, except for up to about 8\% in classes with a photon, at least five jets and a b jet. The $t\bar t\gamma$ samples are leading order and no correction factor to next-to-leading order is applied (its value is not printed in the papers I could read).
 \item \textbf{Samples that do not exist in NanoAODv9 2018:} $J/\psi$, $\psi(2S)$, $\Upsilon\to ee$; prompt $\psi(2S)$; prompt $J/\psi$ below 8\,GeV; QCD below $H_T=50$\,GeV; photon+jets below $H_T=40$\,GeV; diphotons below a pair mass of 40\,GeV; Drell-Yan below 10\,GeV with $H_T<70$\,GeV.
 \item \textbf{Photons radiated by electrons} are not added back (NanoAODv9 stores such photons for muons only).
+\item \textbf{Rate of $Z$+jets with two or more generated partons:} the samples of CMS disagree by 2--10\% (Section~\ref{sec:samples}). All are scaled to the inclusive sample since version 7. The reason is inside the generator and not known; the assigned uncertainty is 4.2\%.
 \item \textbf{Two descriptions of the same events} (for example $W$+jets with a radiated photon and the $W\gamma$ sample) differ in rate by 20--30\%. This modelling uncertainty is not in the scan.
 \item \textbf{Counts are limited} to 7 for jets and 3 for leptons, taus, photons, tagged large jets and compounds; very crowded events are grouped with a limited number of objects (Table~\ref{tab:limits}).
 \end{itemize}
@@ -31,19 +32,25 @@
 \item \emph{Measure QCD in data control regions:} done (Section~\ref{sec:qcddata}).
 \item \emph{Add the inputs for the comparison with data:} done.
 \item \emph{Leave out the four samples without a cross section:} done.
-\item \emph{Report $\Upsilon(2S)$ separately:} done (Section~\ref{sec:null}).
+\item \emph{Report $\Upsilon(2S)$ separately:} done in version 7. All three $\Upsilon$ states are reported in 79 of 80 random choices of pseudo-data (Section~\ref{sec:nullpeak}).
 \item \emph{Use only triggers that are not prescaled:} done; one path was removed.
-\item \emph{Then the reduced scale-up:} done. 896 jobs, 4.93 billion simulated events in 198 dataset parts, nothing missing and nothing counted twice. Two input files were damaged at the sites that the jobs tried first; they were read again from other sites. One event with invalid theory weights had spoiled a whole sample; such events now keep their normal weight.
+\item \emph{Then the reduced scale-up:} done. 896 jobs; after the second audit 1\,009 jobs were run again with the corrections. \NEvents{} billion simulated events in \NDatasets{} datasets, each read once. 60 of the last jobs failed, 51 of them because EOS did not accept files for ten minutes; all were repeated and nothing is missing.
+\end{itemize}
+\subsection{Your decisions of 1 January}
+\begin{itemize}
+\item \emph{Give the scan the uncertainty of each factor $F$:} done, 195 jobs (Section~\ref{sec:qcddata}).
+\item \emph{Repair the peak finder for close peaks:} done for peaks that are strong enough (Section~\ref{sec:nullpeak}).
+\item \emph{Repair $Z$+jets above 250\,GeV:} done; the samples agree, the origin of the difference is not known (Section~\ref{sec:samples}).
 \end{itemize}
 \subsection{Open decisions}
 \begin{enumerate}
-\item \textbf{When to open the search classes of the data.} The simulation and the strict scan are now ready for the \NCovRawS{} + \NCovGrpS{} classes listed above. My advice: first confirm the noise filters (item 3), fix which classes, cuts and thresholds are used, write that down, and only then look.
+\item \textbf{When to open the search classes of the data.} The strict scan can look at the \NCovRawS{} + \NCovGrpS{} classes listed above. The obstacle named in version 6, the missing uncertainty of the single factors, is removed. My advice: first confirm the noise filters, fix which classes, cuts and thresholds are used, write that down, and only then look.
+\item \textbf{Measure $F$ for muons above 50\,GeV better?} It is now the largest single uncertainty in classes with one muon. The region where it is measured is nearly pure real $W$ and $Z$ there. Two ways: one factor for central and forward muons together, or a region with a stronger cut against $W$ bosons. Both change the prediction, so all jobs that carry the factors (about 1\,000) would have to run again. Without it the scan is valid, but nearly blind in these classes at $S_T$ of 150--400\,GeV.
 \item \textbf{Keep the minimum-score rule and the jet-based labels?} Both are inside the jobs.
 \item \textbf{Confirm the list of detector-noise filters} (\code{config/year\_2018.json}).
 \item \textbf{Extend the strict scan?} The two steps with the largest effect would be a prediction of $J/\psi$ and low-mass pairs from data, and the repairs of the peak finder listed above.
-\item \textbf{Space on EOS.} Your area is 97\% full. That is enough for now, but not for another large batch. The outputs of earlier passes that are no longer used take about 45\,GB; only you can delete them.
 \end{enumerate}
-The audit report with every finding, its evidence and its file and line is \code{docs/audit.md}.
+The two audit reports with every finding, its evidence and its file and line are \code{docs/audit.md} and \code{docs/audit2.md}.
 
 \section{How to run it again}
 Everything runs from the repository; \code{./env.sh} starts the container.
@@ -75,7 +82,7 @@ A job that could not read one of its files ends with exit code 3 and the word IN
 \begin{tabular}{llrrr}\toprule Method & classes & trusted by the rule & pseudo-data light & pseudo-data heavy \\\midrule
 \input{tab/trust}
 \\\bottomrule\end{tabular}\end{table}
-\begin{table}[H]\centering\small\caption{Objects dropped, by reason, over all \NKept{} million kept events. One particle can be counted more than once because it can appear in several collections.}\label{tab:drops}
+\begin{table}[H]\centering\small\caption{Objects dropped, by reason, over all \NKept{} billion kept events. One particle can be counted more than once because it can appear in several collections.}\label{tab:drops}
 \begin{tabular}{lr}\toprule Reason & objects \\\midrule
 \input{tab/drops}
 \\\bottomrule\end{tabular}\end{table}
@@ -83,7 +90,7 @@ A job that could not read one of its files ends with exit code 3 and the word IN
 \begin{tabular}{lr}\toprule Limit & events \\\midrule
 \input{tab/limits}
 \\\bottomrule\end{tabular}\end{table}
-{\footnotesize\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrrr}\caption{Samples by process. $\sigma$: sum over the datasets of the process. ``Weight'': real events per simulated event for the heaviest dataset. Sources: ``published'' (LHC Top and Higgs working groups, with PDG branching fractions) or ``generator'' (GenXSecAnalyzer).}\label{tab:samples}\\\toprule Group & Process & datasets & events [M] & $\sigma$ [pb] & source & unc.\ [\%] & weight \\\midrule\endfirsthead\toprule Group & Process & datasets & events [M] & $\sigma$ [pb] & source & unc.\ [\%] & weight \\\midrule\endhead
+{\footnotesize\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrrr}\caption{Samples by process. $\sigma$: sum over the datasets of the process. The ten joined Z+jets samples describe the same events, so their line gives the cross section of the inclusive one (both decay parts together). ``Weight'': real events per simulated event for the heaviest dataset. Sources: ``published'' (LHC Top and Higgs working groups, with PDG branching fractions) or ``generator'' (GenXSecAnalyzer).}\label{tab:samples}\\\toprule Group & Process & datasets & events [M] & $\sigma$ [pb] & source & unc.\ [\%] & weight \\\midrule\endfirsthead\toprule Group & Process & datasets & events [M] & $\sigma$ [pb] & source & unc.\ [\%] & weight \\\midrule\endhead
 \input{tab/samples}
 \\\bottomrule\end{longtable}}
 

@@ -65,7 +65,7 @@ if mode.startswith("closure"):
         if not sm:
             L = X.run(O, [(i, v, dict(drop=dr, trig=tr)) for i in t for v in VAR3], X.needed_lumi, np_); out[name]["lumi"] = L; k3 = ("as simulated", "unlimited simulation", "unlimited simulation, no systematics")
             for a in sorted(L, key=lambda a: min(a[k3[1]] or 1e9, a[k3[0]] or 1e9))[:3]: print(f"   luminosity for local 5 sigma, {S.label(a['i']):30s} {a['var']:4s}: " + "; ".join(f"{k}: {('%.3g/fb' % a[k]) if a[k] else 'never (up to 60 /ab)'}" for k in k3) + f"  (removed {a['signal']:.3g}, other {a['background']:.3g} events)", flush=True)
-def show_peaks(a): return "; ".join(f"{q['mass']:.4g} GeV Z={q['Z']:.1f} {q['kind']}" + (f" x{q['width_ratio']:g}" if q['kind'] != "edge" else "") + f" p{'<' if q['p_global_is_limit'] else '='}{q['p_global']:.2g}" for q in a["peaks"][:5])
+def show_peaks(a): return "; ".join(f"{q['mass']:.4g} GeV Z={q['Z']:.1f} {q['kind']}" + (f" x{q['width_ratio']:g}" if q['kind'] != "edge" else "") + f" p{'<' if q['p_global_is_limit'] else '='}{q['p_global']:.2g}" for q in sorted(a["peaks"], key=lambda q: -q["Z"])[:7])
 def claimed(a): return [q for q in a["peaks"] if q["kind"] == "narrow" and q["p_global"] < 0.05]       # what the peak finder claims: narrow and globally significant
 if mode == "peaks":
     # peak finder on every ungrouped inclusive mass spectrum with visible objects only, all processes in: it should find J/psi, Upsilon and Z and little else

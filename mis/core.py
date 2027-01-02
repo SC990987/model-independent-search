@@ -36,7 +36,8 @@ def loop(off, typ, X, iso, met, w, half, trig, consts, tabs, gen, K, V, used, cn
     """Process events i0..i1. out: dict-like tuple of counter arrays (see processor.new_counters).
     extra: further bits of the small key per event (bit 17: an isolated lepton or tau of a simulated event is not real, bit 18: prediction from the
     sideband of the lepton identification). WS[event, :]: values for the systematics table, written from column c0 on (triggered events only).
-    mode 0: everything. mode 1: the systematics table only (energy variations). mode 2: the histograms only (sideband prediction)."""
+    mode 0: everything. mode 1: the systematics table only (energy variations). mode 2: the histograms only. mode 3: both for the sideband prediction; the table is then the
+    one of the factor uncertainties, whose key has the number of the factor in the bits from 19 on (mis/fakes.py); the histograms never carry these bits."""
     F, cdf, T, ks, ds, PD, smin = tabs; metmin, mcut = consts
     goff, pdg, mom, flags, gpt, geta, gphi, voff, vmom, vX = gen
     drop, stat, TR, TRn, LA, LAn, CONF, DS, TAU, SCO, BSC = out
@@ -45,7 +46,7 @@ def loop(off, typ, X, iso, met, w, half, trig, consts, tabs, gen, K, V, used, cn
     top = np.empty(NK); topm = np.zeros(NK, np.uint64); H = np.empty(40, np.int64); NL = np.empty(40, np.int64); LV = np.empty((40, ML, 5)); METBIT = U(1) << U(63); one = U(1)
     for i in range(i0, i1):
         a, b = off[i], off[i + 1]; wi = w[i]
-        s0 = (U(half[i]) << U(13)) | (U(trig[i]) << U(14)) | U(extra[i]); ssys = (U(trig[i]) << U(14)) | U(extra[i]); dosys = mode < 2 and trig[i] > 0
+        s0 = (U(half[i]) << U(13)) | (U(trig[i]) << U(14)) | (U(extra[i]) & U(0x7FFFF)); ssys = (U(trig[i]) << U(14)) | U(extra[i]); dosys = mode != 2 and trig[i] > 0
         if mode == 1 and not dosys: continue
         E = base_mask(typ, iso, a, b, drop)
         # ungrouped layer

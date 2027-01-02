@@ -81,3 +81,31 @@ def factor(C, kind, pt, eta, needed):
             if d is None: f[m] = 0.0; continue
             i = np.clip(np.digitize(pt[m], d["pt"]) - 1, 0, len(d["pt"]) - 2); j = np.clip(np.digitize(np.abs(eta[m]), d["eta"]) - 1, 0, len(d["eta"]) - 2); f[m] = np.array(d["F"])[j, i]
     return f
+
+FBIT = 19          # first bit of the small key that holds the number of the factor in the table of factor uncertainties
+def factor_table(fakes):
+    """Number of every factor, {set: array[eta bin][pT bin]}, and the list of (name, F, relative uncertainty) by number. Neighbouring pT bins that were measured together (same
+    F, same uncertainty in config/fakes_<year>.json) have one number: one measurement, one uncertainty. Different numbers are treated as independent."""
+    N, L = {}, []
+    for name in [k + t for k in KINDS for t in ("", "_trig")]:
+        d = fakes.get(name)
+        if not d: continue
+        a = np.zeros((len(d["eta"]) - 1, len(d["pt"]) - 1), np.int64)
+        for j, (F, U_) in enumerate(zip(d["F"], d.get("unc") or [[0.0] * len(r) for r in d["F"]])):
+            for i, (f, u) in enumerate(zip(F, U_)):
+                if i and f == F[i - 1] and u == U_[i - 1]: a[j, i] = a[j, i - 1]; q = L[a[j, i]]; L[a[j, i]] = (q[0].rsplit("-", 1)[0] + f"-{d['pt'][i + 1]:g}", f, u); continue
+                a[j, i] = len(L); L.append((f"{name} |eta| {d['eta'][j]:g}-{d['eta'][j + 1]:g} pT {d['pt'][i]:g}-{d['pt'][i + 1]:g}", float(f), float(u)))
+        N[name] = a
+    assert len(L) < 1 << (32 - FBIT); return N, L
+
+def factor_number(C, kind, pt, eta, needed):
+    """Number of the factor that factor() uses for each promoted object, and its relative uncertainty."""
+    N, L = factor_table(C["fakes"]); u = np.array([x[2] for x in L]); out = np.zeros(len(kind), np.int64)
+    for k, name in enumerate(KINDS):
+        for t in (False, True):
+            m = (kind == k) & (needed == t)
+            if not m.any(): continue
+            s = name + "_trig" if t and name + "_trig" in C["fakes"] else name; d = C["fakes"].get(s)
+            if d is None: continue
+            i = np.clip(np.digitize(pt[m], d["pt"]) - 1, 0, len(d["pt"]) - 2); j = np.clip(np.digitize(np.abs(eta[m]), d["eta"]) - 1, 0, len(d["eta"]) - 2); out[m] = N[s][j, i]
+    return out, u[out]
